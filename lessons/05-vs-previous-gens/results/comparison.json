@@ -1,0 +1,54 @@
+[
+  {
+    "chip": "A100 SXM",
+    "year": 2020,
+    "FP32": 19.5,
+    "TF32": 156,
+    "BF16": 312,
+    "FP8": "-",
+    "FP4": "-",
+    "best TFLOPS/W": 0.78,
+    "mem GB": 80,
+    "GB/s": 2039,
+    "70B@4bit tok/s (upper bound)": 58.3
+  },
+  {
+    "chip": "H100 SXM",
+    "year": 2022,
+    "FP32": 67,
+    "TF32": 495,
+    "BF16": 989,
+    "FP8": 1979,
+    "FP4": "-",
+    "best TFLOPS/W": 2.83,
+    "mem GB": 80,
+    "GB/s": 3350,
+    "70B@4bit tok/s (upper bound)": 95.7
+  },
+  {
+    "chip": "B200 (HGX)",
+    "year": 2024,
+    "FP32": 75,
+    "TF32": 1100,
+    "BF16": 2250,
+    "FP8": 4500,
+    "FP4": 9000,
+    "best TFLOPS/W": 9.0,
+    "mem GB": 180,
+    "GB/s": 7700,
+    "70B@4bit tok/s (upper bound)": 220.0
+  },
+  {
+    "chip": "GB10 (DGX Spark) MEASURED",
+    "year": 2025,
+    "FP32": 16.4,
+    "TF32": 21.4,
+    "BF16": 84.1,
+    "FP8": 166.5,
+    "FP4": 296.4,
+    "best TFLOPS/W": 3.53,
+    "mem GB": 128,
+    "GB/s": 217,
+    "70B@4bit tok/s (upper bound)": 6.2
+  }
+]

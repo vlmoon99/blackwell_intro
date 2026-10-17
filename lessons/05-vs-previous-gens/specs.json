@@ -1,0 +1,25 @@
+{
+  "_note": "Peak DENSE tensor TFLOPS from NVIDIA datasheets (sparse numbers are 2x these and are what marketing slides often show). Approximate; B200 varies by board power (HGX ~1000 W). GB10 rows are MEASURED in lesson 04, not spec. null = format not supported by that chip's tensor cores.",
+  "chips": [
+    {"name": "A100 SXM", "arch": "Ampere", "year": 2020, "watts": 400,
+     "FP32": 19.5, "TF32": 156, "BF16": 312, "FP8": null, "FP4": null,
+     "mem_GB": 80, "bw_GBs": 2039,
+     "new_in_gen": "TF32 + BF16 tensor cores, 2:4 sparsity, MIG",
+     "source": "https://www.nvidia.com/content/dam/en-zz/Solutions/Data-Center/a100/pdf/nvidia-a100-datasheet-us-nvidia-1758950-r4-web.pdf"},
+    {"name": "H100 SXM", "arch": "Hopper", "year": 2022, "watts": 700,
+     "FP32": 67, "TF32": 495, "BF16": 989, "FP8": 1979, "FP4": null,
+     "mem_GB": 80, "bw_GBs": 3350,
+     "new_in_gen": "FP8 tensor cores + Transformer Engine, TMA, warpgroup MMA (wgmma), thread-block clusters",
+     "source": "https://www.nvidia.com/en-us/data-center/h100/"},
+    {"name": "B200 (HGX)", "arch": "Blackwell (sm_100)", "year": 2024, "watts": 1000,
+     "FP32": 75, "TF32": 1100, "BF16": 2250, "FP8": 4500, "FP4": 9000,
+     "mem_GB": 180, "bw_GBs": 7700,
+     "new_in_gen": "FP4/FP6 + hardware block scaling (MX, NVFP4), tcgen05 + Tensor Memory (TMEM), 2 dies acting as one GPU, NVLink 5",
+     "source": "https://images.nvidia.com/aem-dam/Solutions/documents/HGX-B200-PCF-Summary.pdf"},
+    {"name": "GB10 (DGX Spark) MEASURED", "arch": "Blackwell (sm_121)", "year": 2025, "watts": null,
+     "FP32": null, "TF32": null, "BF16": null, "FP8": null, "FP4": null,
+     "mem_GB": 128, "bw_GBs": null,
+     "new_in_gen": "Same FP4/FP6/block-scaling formats, but consumer-style tensor cores (mma.sync, no TMEM); CPU+GPU on one package sharing 128 GB",
+     "source": "measured: lessons 02 and 04 (NVIDIA spec: 1 PFLOP FP4 *sparse*, 273 GB/s)"}
+  ]
+}
