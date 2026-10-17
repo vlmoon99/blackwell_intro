@@ -1,0 +1,14 @@
+[
+  {
+    "test": "copy (read+write)",
+    "GB/s": 211.4145912851109
+  },
+  {
+    "test": "read only (sum)",
+    "GB/s": 216.79928417576983
+  },
+  {
+    "test": "NVIDIA spec (LPDDR5x)",
+    "GB/s": 273.0
+  }
+]
