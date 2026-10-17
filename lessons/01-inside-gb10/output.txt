@@ -1,0 +1,28 @@
+Uninstalled 1 package in 0.40ms
+Installed 1 package in 2ms
+=== GPU (Blackwell, sm_121) ===
+Streaming Multiprocessors (SMs): 48
+CUDA cores  (128 per SM)       : 6144
+Tensor cores (4 per SM, 5th gen): 192
+L2 cache                       : 24 MiB
+Max threads per SM             : 1536
+Threads that can be resident   : 73,728
+Registers per SM               : 65,536 x 32-bit = 256 KiB
+Shared memory per SM           : 100 KiB
+Warp size                      : 32
+max SM clock, current clock, power, temp: 3003 MHz, 552 MHz, 7.00 W, 45
+
+=== CPU (Grace, Arm) ===
+  Model name: Cortex-X925
+  Core(s) per socket: 10
+  CPU max MHz: 3900.0000
+  Model name: Cortex-A725
+  Core(s) per socket: 10
+  CPU max MHz: 2808.0000
+  total CPU cores: 20
+
+=== Unified memory: CPU and GPU share ONE pool ===
+GPU says free:   48.8 GiB | Linux says MemAvailable:  111.6 GiB
+after a 16 GiB GPU tensor:
+GPU says free:   32.5 GiB | Linux says MemAvailable:   95.3 GiB
+-> both numbers dropped: there is no separate 'VRAM', the GPU allocation came out of system RAM.
