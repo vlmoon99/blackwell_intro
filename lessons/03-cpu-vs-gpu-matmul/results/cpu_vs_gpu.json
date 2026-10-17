@@ -1,0 +1,50 @@
+[
+  {
+    "engine": "pure Python, 1 core",
+    "N": 128,
+    "GFLOPS": 0.07969145189513985,
+    "time ms": 52.63179299981857
+  },
+  {
+    "engine": "NumPy BLAS, Grace CPU 20 cores",
+    "N": 1024,
+    "GFLOPS": 364.57492778610987,
+    "time ms": 5.890376666987625
+  },
+  {
+    "engine": "NumPy BLAS, Grace CPU 20 cores",
+    "N": 4096,
+    "GFLOPS": 704.4484547004537,
+    "time ms": 195.10150466643003
+  },
+  {
+    "engine": "NumPy BLAS, Grace CPU 20 cores",
+    "N": 8192,
+    "GFLOPS": 761.4379218125277,
+    "time ms": 1443.9937863335217
+  },
+  {
+    "engine": "GPU FP32 (CUDA cores)",
+    "N": 1024,
+    "GFLOPS": 16473.283319100196,
+    "time ms": 0.13036160469055177
+  },
+  {
+    "engine": "GPU FP32 (CUDA cores)",
+    "N": 4096,
+    "GFLOPS": 16894.767089190922,
+    "time ms": 8.135001373291015
+  },
+  {
+    "engine": "GPU FP32 (CUDA cores)",
+    "N": 8192,
+    "GFLOPS": 17817.677100154597,
+    "time ms": 61.709033203125
+  },
+  {
+    "engine": "GPU FP32 (CUDA cores)",
+    "N": 16384,
+    "GFLOPS": 17722.695349909223,
+    "time ms": 496.318017578125
+  }
+]
