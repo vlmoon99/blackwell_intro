@@ -1,0 +1,22 @@
+[project]
+name = "blackwell-intro"
+version = "0.1.0"
+description = "Hands-on intro to NVIDIA Blackwell (DGX Spark / GB10): matmul, tensor cores, FP8/NVFP4, quantization"
+requires-python = ">=3.12"
+dependencies = [
+  "torch>=2.14",
+  "numpy",
+  "matplotlib",
+  "tabulate",
+]
+
+[tool.uv]
+package = false
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu130" }
+
+[[tool.uv.index]]
+name = "pytorch-cu130"
+url = "https://download.pytorch.org/whl/cu130"
+explicit = true

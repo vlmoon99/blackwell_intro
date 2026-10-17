@@ -1,0 +1,12 @@
+.venv/
+__pycache__/
+*.pyc
+# model weights and big artifacts never go in git
+models/
+*.safetensors
+*.gguf
+*.bin
+checkpoints/
+*.ncu-rep
+*.nsys-rep
+build/
