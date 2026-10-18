@@ -1,0 +1,29 @@
+{
+ "name": "bf16-repeat",
+ "path": "Qwen/Qwen3-8B",
+ "checkpoint_gb": 16.381516776,
+ "weights_gib_vllm": 15.27,
+ "versions": {
+  "vllm": "0.23.1rc1.dev727+gec0ffaacc.d20260702",
+  "torch": "2.11.0+cu130"
+ },
+ "load_seconds": 112.5,
+ "vllm_kwargs": {
+  "model": "/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "gpu_memory_utilization": 0.4,
+  "max_model_len": 4096,
+  "max_logprobs": 100,
+  "enable_prefix_caching": false,
+  "seed": 0
+ },
+ "perplexity": 10.192028761475436,
+ "kl": {
+  "kl_mean": 0.0,
+  "kl_p99": 0.0,
+  "kl_max": 0.0,
+  "top1_agree": 1.0,
+  "ref_mass_in_topk": 0.979804277420044,
+  "mass_missing_in_model_topk": 0.0
+ },
+ "kl_k20": 0.0
+}

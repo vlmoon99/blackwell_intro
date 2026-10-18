@@ -1,0 +1,38 @@
+[
+  {
+    "model": "fp8-qwen",
+    "task": "gsm8k",
+    "n": 500,
+    "accuracy": "95.0%",
+    "vs BF16 (paired)": "+1.0 \u00b1 1.8 pts",
+    "BF16 right, model wrong": 8,
+    "BF16 wrong, model right": 13
+  },
+  {
+    "model": "fp8-qwen",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "70.8%",
+    "vs BF16 (paired)": "-0.4 \u00b1 1.1 pts",
+    "BF16 right, model wrong": 24,
+    "BF16 wrong, model right": 20
+  },
+  {
+    "model": "nvfp4-nvidia",
+    "task": "gsm8k",
+    "n": 500,
+    "accuracy": "93.4%",
+    "vs BF16 (paired)": "-0.6 \u00b1 1.8 pts",
+    "BF16 right, model wrong": 12,
+    "BF16 wrong, model right": 9
+  },
+  {
+    "model": "nvfp4-nvidia",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "67.4%",
+    "vs BF16 (paired)": "-3.8 \u00b1 1.8 pts",
+    "BF16 right, model wrong": 80,
+    "BF16 wrong, model right": 37
+  }
+]

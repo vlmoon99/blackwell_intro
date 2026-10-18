@@ -1,0 +1,8 @@
+{
+  "reference": "smoke-bf16",
+  "settings": {"k": 100, "n_seq": 4, "seq_len": 1024, "gsm8k_n": 10, "gpu_mem": 0.40},
+  "models": [
+    {"name": "smoke-bf16", "path": "Qwen/Qwen3-8B"},
+    {"name": "smoke-bf16-repeat", "path": "Qwen/Qwen3-8B", "metrics": "logprobs"}
+  ]
+}
