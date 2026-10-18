@@ -1,0 +1,8 @@
+CHECK cuBLAS vs FP64 CPU (256 entries): max rel err 1.52e-06
+RESULT cuBLAS 7.781 17664.3 0
+RESULT 1_naive 618.392 222.3 0.00e+00
+RESULT 2_coalesced 124.782 1101.4 0.00e+00
+RESULT 3_smem_tiling 74.008 1857.1 0.00e+00
+RESULT 4_blocktile_1d 22.179 6196.9 0.00e+00
+RESULT 5_blocktile_2d 13.610 10098.4 0.00e+00
+RESULT 6_vectorized 9.933 13836.1 0.00e+00
