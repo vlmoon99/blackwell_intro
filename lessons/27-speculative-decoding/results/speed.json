@@ -1,0 +1,572 @@
+[
+  {
+    "prompt": "code",
+    "method": "plain decoding",
+    "k": 0,
+    "acceptance": null,
+    "tokens / target forward": 1.0,
+    "tok/s": 13.54042169007216,
+    "speed-up": 1.0,
+    "predicted (iid model)": null
+  },
+  {
+    "prompt": "code",
+    "method": "draft model (0.6B), greedy",
+    "k": 1,
+    "acceptance": 0.7655172413793103,
+    "tokens / target forward": 1.7655172413793103,
+    "tok/s": 18.97768429426858,
+    "speed-up": 1.4015578486882003,
+    "predicted (iid model)": 1.589166291568669
+  },
+  {
+    "prompt": "code",
+    "method": "n-gram lookup, greedy",
+    "k": 1,
+    "acceptance": 0.2627118644067797,
+    "tokens / target forward": 1.1377777777777778,
+    "tok/s": 14.983371121409483,
+    "speed-up": 1.1065660630344545,
+    "predicted (iid model)": 1.3007810832791207
+  },
+  {
+    "prompt": "code",
+    "method": "draft model, sampling t=0.8",
+    "k": 1,
+    "acceptance": 0.7847222222222222,
+    "tokens / target forward": 1.7777777777777777,
+    "tok/s": 19.066732871347266,
+    "speed-up": 1.4081343482328175,
+    "predicted (iid model)": 1.6064529583145195
+  },
+  {
+    "prompt": "code",
+    "method": "draft model (0.6B), greedy",
+    "k": 2,
+    "acceptance": 0.6743119266055045,
+    "tokens / target forward": 2.3486238532110093,
+    "tok/s": 23.084354120569877,
+    "speed-up": 1.7048475039367001,
+    "predicted (iid model)": 1.6963570806504078
+  },
+  {
+    "prompt": "code",
+    "method": "n-gram lookup, greedy",
+    "k": 2,
+    "acceptance": 0.17117117117117117,
+    "tokens / target forward": 1.1743119266055047,
+    "tok/s": 15.451721166835517,
+    "speed-up": 1.1411550925452139,
+    "predicted (iid model)": 1.231791444956995
+  },
+  {
+    "prompt": "code",
+    "method": "draft model, sampling t=0.8",
+    "k": 2,
+    "acceptance": 0.6517857142857143,
+    "tokens / target forward": 2.2857142857142856,
+    "tok/s": 22.435480913798592,
+    "speed-up": 1.6569263075645784,
+    "predicted (iid model)": 1.6546071273155067
+  },
+  {
+    "prompt": "code",
+    "method": "draft model (0.6B), greedy",
+    "k": 3,
+    "acceptance": 0.6148148148148148,
+    "tokens / target forward": 2.8444444444444446,
+    "tok/s": 25.81296624353299,
+    "speed-up": 1.9063635412816622,
+    "predicted (iid model)": 1.5911271242771203
+  },
+  {
+    "prompt": "code",
+    "method": "n-gram lookup, greedy",
+    "k": 3,
+    "acceptance": 0.11926605504587157,
+    "tokens / target forward": 1.1797235023041475,
+    "tok/s": 15.502295456832055,
+    "speed-up": 1.1448901527341901,
+    "predicted (iid model)": 1.160959643607631
+  },
+  {
+    "prompt": "code",
+    "method": "draft model, sampling t=0.8",
+    "k": 3,
+    "acceptance": 0.608058608058608,
+    "tokens / target forward": 2.8131868131868134,
+    "tok/s": 25.23982208511987,
+    "speed-up": 1.8640351580501893,
+    "predicted (iid model)": 1.5749701006044043
+  },
+  {
+    "prompt": "code",
+    "method": "draft model (0.6B), greedy",
+    "k": 4,
+    "acceptance": 0.560126582278481,
+    "tokens / target forward": 3.240506329113924,
+    "tok/s": 27.210547015843375,
+    "speed-up": 2.0095789952977725,
+    "predicted (iid model)": 1.395312736051298
+  },
+  {
+    "prompt": "code",
+    "method": "n-gram lookup, greedy",
+    "k": 4,
+    "acceptance": 0.09302325581395349,
+    "tokens / target forward": 1.1851851851851851,
+    "tok/s": 15.554279109303181,
+    "speed-up": 1.1487292984905766,
+    "predicted (iid model)": 1.1267615444890364
+  },
+  {
+    "prompt": "code",
+    "method": "draft model, sampling t=0.8",
+    "k": 4,
+    "acceptance": 0.5462962962962963,
+    "tokens / target forward": 3.1604938271604937,
+    "tok/s": 26.208457550190904,
+    "speed-up": 1.9355717384641684,
+    "predicted (iid model)": 1.3620552672391308
+  },
+  {
+    "prompt": "code",
+    "method": "draft model (0.6B), greedy",
+    "k": 6,
+    "acceptance": 0.42592592592592593,
+    "tokens / target forward": 3.5555555555555554,
+    "tok/s": 25.91187996327443,
+    "speed-up": 1.913668610651397,
+    "predicted (iid model)": 0.9539393694082503
+  },
+  {
+    "prompt": "code",
+    "method": "n-gram lookup, greedy",
+    "k": 6,
+    "acceptance": 0.06946688206785137,
+    "tokens / target forward": 1.2018779342723005,
+    "tok/s": 15.74731310143182,
+    "speed-up": 1.1629854270327307,
+    "predicted (iid model)": 1.0966094116386425
+  },
+  {
+    "prompt": "code",
+    "method": "draft model, sampling t=0.8",
+    "k": 6,
+    "acceptance": 0.5621468926553672,
+    "tokens / target forward": 4.338983050847458,
+    "tok/s": 30.70357488312921,
+    "speed-up": 2.2675493855291875,
+    "predicted (iid model)": 1.231665043623231
+  },
+  {
+    "prompt": "code",
+    "method": "draft model (0.6B), greedy",
+    "k": 8,
+    "acceptance": 0.4194915254237288,
+    "tokens / target forward": 4.338983050847458,
+    "tok/s": 27.455427623845683,
+    "speed-up": 2.027664149040204,
+    "predicted (iid model)": 0.8178257888214184
+  },
+  {
+    "prompt": "code",
+    "method": "n-gram lookup, greedy",
+    "k": 8,
+    "acceptance": 0.05269607843137255,
+    "tokens / target forward": 1.2018779342723005,
+    "tok/s": 15.734844781432892,
+    "speed-up": 1.162064604898508,
+    "predicted (iid model)": 1.073221982596547
+  },
+  {
+    "prompt": "code",
+    "method": "draft model, sampling t=0.8",
+    "k": 8,
+    "acceptance": 0.4353448275862069,
+    "tokens / target forward": 4.413793103448276,
+    "tok/s": 27.389705273422397,
+    "speed-up": 2.022810359998207,
+    "predicted (iid model)": 0.8406530254156868
+  },
+  {
+    "prompt": "prose",
+    "method": "plain decoding",
+    "k": 0,
+    "acceptance": null,
+    "tokens / target forward": 1.0,
+    "tok/s": 13.587812880781492,
+    "speed-up": 1.0,
+    "predicted (iid model)": null
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model (0.6B), greedy",
+    "k": 1,
+    "acceptance": 0.49707602339181284,
+    "tokens / target forward": 1.4970760233918128,
+    "tok/s": 16.62954803654659,
+    "speed-up": 1.223857598161902,
+    "predicted (iid model)": 1.347538668289222
+  },
+  {
+    "prompt": "prose",
+    "method": "n-gram lookup, greedy",
+    "k": 1,
+    "acceptance": 0.09411764705882353,
+    "tokens / target forward": 1.032258064516129,
+    "tok/s": 13.515929473779172,
+    "speed-up": 0.9947097146808673,
+    "predicted (iid model)": 1.1271039564078222
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model, sampling t=0.8",
+    "k": 1,
+    "acceptance": 0.5670731707317073,
+    "tokens / target forward": 1.5609756097560976,
+    "tok/s": 17.165277633458423,
+    "speed-up": 1.263284811475206,
+    "predicted (iid model)": 1.4105440609590902
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model (0.6B), greedy",
+    "k": 2,
+    "acceptance": 0.38275862068965516,
+    "tokens / target forward": 1.7655172413793103,
+    "tok/s": 17.975845191009878,
+    "speed-up": 1.3229388238363797,
+    "predicted (iid model)": 1.2184900849025242
+  },
+  {
+    "prompt": "prose",
+    "method": "n-gram lookup, greedy",
+    "k": 2,
+    "acceptance": 0.047058823529411764,
+    "tokens / target forward": 1.032258064516129,
+    "tok/s": 13.516417917314454,
+    "speed-up": 0.9947456618593844,
+    "predicted (iid model)": 1.0766492673930075
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model, sampling t=0.8",
+    "k": 2,
+    "acceptance": 0.4846153846153846,
+    "tokens / target forward": 1.9692307692307693,
+    "tok/s": 19.992015599745965,
+    "speed-up": 1.4713196137711415,
+    "predicted (iid model)": 1.3700418725265913
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model (0.6B), greedy",
+    "k": 3,
+    "acceptance": 0.3898305084745763,
+    "tokens / target forward": 2.169491525423729,
+    "tok/s": 20.23319013236308,
+    "speed-up": 1.4890689406667326,
+    "predicted (iid model)": 1.144816793023999
+  },
+  {
+    "prompt": "prose",
+    "method": "n-gram lookup, greedy",
+    "k": 3,
+    "acceptance": 0.0196078431372549,
+    "tokens / target forward": 1.024,
+    "tok/s": 13.411975675853332,
+    "speed-up": 0.987059197350527,
+    "predicted (iid model)": 1.0431574095272937
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model, sampling t=0.8",
+    "k": 3,
+    "acceptance": 0.3746556473829201,
+    "tokens / target forward": 2.115702479338843,
+    "tok/s": 19.61202486228915,
+    "speed-up": 1.4433540581080757,
+    "predicted (iid model)": 1.1209140362226342
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model (0.6B), greedy",
+    "k": 4,
+    "acceptance": 0.31140350877192985,
+    "tokens / target forward": 2.245614035087719,
+    "tok/s": 19.113646472371787,
+    "speed-up": 1.4066757203733646,
+    "predicted (iid model)": 0.9405703826496332
+  },
+  {
+    "prompt": "prose",
+    "method": "n-gram lookup, greedy",
+    "k": 4,
+    "acceptance": 0.014778325123152709,
+    "tokens / target forward": 1.024,
+    "tok/s": 13.418457020897183,
+    "speed-up": 0.9875361942815797,
+    "predicted (iid model)": 1.0372829394038114
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model, sampling t=0.8",
+    "k": 4,
+    "acceptance": 0.28781512605042014,
+    "tokens / target forward": 2.1512605042016806,
+    "tok/s": 18.502973586037264,
+    "speed-up": 1.3617330285882683,
+    "predicted (iid model)": 0.9102871108796271
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model (0.6B), greedy",
+    "k": 6,
+    "acceptance": 0.22839506172839505,
+    "tokens / target forward": 2.3703703703703702,
+    "tok/s": 17.393975015441015,
+    "speed-up": 1.2801158779602368,
+    "predicted (iid model)": 0.7115172374108728
+  },
+  {
+    "prompt": "prose",
+    "method": "n-gram lookup, greedy",
+    "k": 6,
+    "acceptance": 0.01,
+    "tokens / target forward": 1.024,
+    "tok/s": 13.396815777632716,
+    "speed-up": 0.9859434991617436,
+    "predicted (iid model)": 1.0307387706379976
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model, sampling t=0.8",
+    "k": 6,
+    "acceptance": 0.1859504132231405,
+    "tokens / target forward": 2.115702479338843,
+    "tok/s": 15.416201554745284,
+    "speed-up": 1.1345609252943019,
+    "predicted (iid model)": 0.6744353189374387
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model (0.6B), greedy",
+    "k": 8,
+    "acceptance": 0.17406542056074767,
+    "tokens / target forward": 2.392523364485981,
+    "tok/s": 15.391293881621014,
+    "speed-up": 1.1327278360883488,
+    "predicted (iid model)": 0.5750404400463301
+  },
+  {
+    "prompt": "prose",
+    "method": "n-gram lookup, greedy",
+    "k": 8,
+    "acceptance": 0.009485094850948509,
+    "tokens / target forward": 1.0281124497991967,
+    "tok/s": 13.434531089688898,
+    "speed-up": 0.9887191711839516,
+    "predicted (iid model)": 1.0264029219000645
+  },
+  {
+    "prompt": "prose",
+    "method": "draft model, sampling t=0.8",
+    "k": 8,
+    "acceptance": 0.18396226415094338,
+    "tokens / target forward": 2.4150943396226414,
+    "tok/s": 15.430749463185332,
+    "speed-up": 1.1356315838739932,
+    "predicted (iid model)": 0.5820144317014939
+  },
+  {
+    "prompt": "repetitive",
+    "method": "plain decoding",
+    "k": 0,
+    "acceptance": null,
+    "tokens / target forward": 1.0,
+    "tok/s": 13.510483251331895,
+    "speed-up": 1.0,
+    "predicted (iid model)": null
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model (0.6B), greedy",
+    "k": 1,
+    "acceptance": 0.8028169014084507,
+    "tokens / target forward": 1.8028169014084507,
+    "tok/s": 19.112266697853137,
+    "speed-up": 1.4146249502932478,
+    "predicted (iid model)": 1.6227402273060354
+  },
+  {
+    "prompt": "repetitive",
+    "method": "n-gram lookup, greedy",
+    "k": 1,
+    "acceptance": 0.4444444444444444,
+    "tokens / target forward": 1.2549019607843137,
+    "tok/s": 16.4408782141026,
+    "speed-up": 1.2168978642922947,
+    "predicted (iid model)": 1.4879926784117607
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model, sampling t=0.8",
+    "k": 1,
+    "acceptance": 0.8226950354609929,
+    "tokens / target forward": 1.8156028368794326,
+    "tok/s": 19.186713292664297,
+    "speed-up": 1.4201352339319784,
+    "predicted (iid model)": 1.6406328084914246
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model (0.6B), greedy",
+    "k": 2,
+    "acceptance": 0.7238095238095238,
+    "tokens / target forward": 2.4380952380952383,
+    "tok/s": 23.540742874102687,
+    "speed-up": 1.7424056886922965,
+    "predicted (iid model)": 1.7909361793941205
+  },
+  {
+    "prompt": "repetitive",
+    "method": "n-gram lookup, greedy",
+    "k": 2,
+    "acceptance": 0.3415841584158416,
+    "tokens / target forward": 1.3617021276595744,
+    "tok/s": 17.774603070734038,
+    "speed-up": 1.3156156400979793,
+    "predicted (iid model)": 1.496310513736818
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model, sampling t=0.8",
+    "k": 2,
+    "acceptance": 0.7238095238095238,
+    "tokens / target forward": 2.4380952380952383,
+    "tok/s": 23.61270534407654,
+    "speed-up": 1.7477321058629598,
+    "predicted (iid model)": 1.7909361793941205
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model (0.6B), greedy",
+    "k": 3,
+    "acceptance": 0.6254681647940075,
+    "tokens / target forward": 2.8764044943820224,
+    "tok/s": 25.468192403480277,
+    "speed-up": 1.885068944589348,
+    "predicted (iid model)": 1.616981655323378
+  },
+  {
+    "prompt": "repetitive",
+    "method": "n-gram lookup, greedy",
+    "k": 3,
+    "acceptance": 0.26618705035971224,
+    "tokens / target forward": 1.4065934065934067,
+    "tok/s": 18.31664905319133,
+    "speed-up": 1.355736039374138,
+    "predicted (iid model)": 1.3866871699325063
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model, sampling t=0.8",
+    "k": 3,
+    "acceptance": 0.7028112449799196,
+    "tokens / target forward": 3.0843373493975905,
+    "tok/s": 27.25293390136643,
+    "speed-up": 2.017169437568399,
+    "predicted (iid model)": 1.8190076531436525
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model (0.6B), greedy",
+    "k": 4,
+    "acceptance": 0.5844155844155844,
+    "tokens / target forward": 3.324675324675325,
+    "tok/s": 26.877826549019446,
+    "speed-up": 1.9894052676738834,
+    "predicted (iid model)": 1.4564849818511225
+  },
+  {
+    "prompt": "repetitive",
+    "method": "n-gram lookup, greedy",
+    "k": 4,
+    "acceptance": 0.2005420054200542,
+    "tokens / target forward": 1.4065934065934067,
+    "tok/s": 18.30121937158858,
+    "speed-up": 1.3545939868423584,
+    "predicted (iid model)": 1.2778934753868827
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model, sampling t=0.8",
+    "k": 4,
+    "acceptance": 0.55625,
+    "tokens / target forward": 3.2,
+    "tok/s": 26.08293268981581,
+    "speed-up": 1.9305699288916622,
+    "predicted (iid model)": 1.385877845741103
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model (0.6B), greedy",
+    "k": 6,
+    "acceptance": 0.48737373737373735,
+    "tokens / target forward": 3.878787878787879,
+    "tok/s": 27.513063648092185,
+    "speed-up": 2.0364233563133194,
+    "predicted (iid model)": 1.064014654545262
+  },
+  {
+    "prompt": "repetitive",
+    "method": "n-gram lookup, greedy",
+    "k": 6,
+    "acceptance": 0.16532258064516128,
+    "tokens / target forward": 1.471264367816092,
+    "tok/s": 19.105989381907904,
+    "speed-up": 1.4141603247259413,
+    "predicted (iid model)": 1.2225416848540025
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model, sampling t=0.8",
+    "k": 6,
+    "acceptance": 0.7395833333333334,
+    "tokens / target forward": 5.333333333333333,
+    "tok/s": 35.21686305869744,
+    "speed-up": 2.6066323760273846,
+    "predicted (iid model)": 1.8530940899496615
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model (0.6B), greedy",
+    "k": 8,
+    "acceptance": 0.36730769230769234,
+    "tokens / target forward": 3.9384615384615387,
+    "tok/s": 24.015667689519447,
+    "speed-up": 1.7775580075680806,
+    "predicted (iid model)": 0.7505829448347905
+  },
+  {
+    "prompt": "repetitive",
+    "method": "n-gram lookup, greedy",
+    "k": 8,
+    "acceptance": 0.13782542113323124,
+    "tokens / target forward": 1.5421686746987953,
+    "tok/s": 20.015544713146234,
+    "speed-up": 1.4814825155253462,
+    "predicted (iid model)": 1.1791896902387091
+  },
+  {
+    "prompt": "repetitive",
+    "method": "draft model, sampling t=0.8",
+    "k": 8,
+    "acceptance": 0.3246527777777778,
+    "tokens / target forward": 3.5555555555555554,
+    "tok/s": 21.83439518962089,
+    "speed-up": 1.6161076390415867,
+    "predicted (iid model)": 0.7032335501560188
+  }
+]

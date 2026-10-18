@@ -1,0 +1,122 @@
+[
+  {
+    "prompt": "code",
+    "drafter": "none (plain greedy)",
+    "tokens identical to plain greedy": "-",
+    "tokens = target's argmax given own prefix": "95 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": null,
+    "acceptance": null,
+    "tokens per target forward": 1.0
+  },
+  {
+    "prompt": "code",
+    "drafter": "draft = same model",
+    "tokens identical to plain greedy": "77 / 96",
+    "tokens = target's argmax given own prefix": "95 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.25,
+    "acceptance": 0.975,
+    "tokens per target forward": 4.8
+  },
+  {
+    "prompt": "code",
+    "drafter": "draft = 8-layer copy",
+    "tokens identical to plain greedy": "77 / 96",
+    "tokens = target's argmax given own prefix": "95 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.25,
+    "acceptance": 0.002631578947368421,
+    "tokens per target forward": 1.0105263157894737
+  },
+  {
+    "prompt": "code",
+    "drafter": "n-gram (no draft)",
+    "tokens identical to plain greedy": "77 / 96",
+    "tokens = target's argmax given own prefix": "95 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.25,
+    "acceptance": 0.15126050420168066,
+    "tokens per target forward": 1.2307692307692308
+  },
+  {
+    "prompt": "prose",
+    "drafter": "none (plain greedy)",
+    "tokens identical to plain greedy": "-",
+    "tokens = target's argmax given own prefix": "91 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": null,
+    "acceptance": null,
+    "tokens per target forward": 1.0
+  },
+  {
+    "prompt": "prose",
+    "drafter": "draft = same model",
+    "tokens identical to plain greedy": "1 / 96",
+    "tokens = target's argmax given own prefix": "93 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.125,
+    "acceptance": 0.9047619047619048,
+    "tokens per target forward": 4.571428571428571
+  },
+  {
+    "prompt": "prose",
+    "drafter": "draft = 8-layer copy",
+    "tokens identical to plain greedy": "1 / 96",
+    "tokens = target's argmax given own prefix": "93 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.125,
+    "acceptance": 0.008064516129032258,
+    "tokens per target forward": 1.032258064516129
+  },
+  {
+    "prompt": "prose",
+    "drafter": "n-gram (no draft)",
+    "tokens identical to plain greedy": "23 / 96",
+    "tokens = target's argmax given own prefix": "93 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.0,
+    "acceptance": 0.44761904761904764,
+    "tokens per target forward": 1.8823529411764706
+  },
+  {
+    "prompt": "repetitive",
+    "drafter": "none (plain greedy)",
+    "tokens identical to plain greedy": "-",
+    "tokens = target's argmax given own prefix": "95 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": null,
+    "acceptance": null,
+    "tokens per target forward": 1.0
+  },
+  {
+    "prompt": "repetitive",
+    "drafter": "draft = same model",
+    "tokens identical to plain greedy": "13 / 96",
+    "tokens = target's argmax given own prefix": "92 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.0,
+    "acceptance": 1.0,
+    "tokens per target forward": 4.8
+  },
+  {
+    "prompt": "repetitive",
+    "drafter": "draft = 8-layer copy",
+    "tokens identical to plain greedy": "13 / 96",
+    "tokens = target's argmax given own prefix": "92 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.0,
+    "acceptance": 0.010869565217391304,
+    "tokens per target forward": 1.0434782608695652
+  },
+  {
+    "prompt": "repetitive",
+    "drafter": "n-gram (no draft)",
+    "tokens identical to plain greedy": "13 / 96",
+    "tokens = target's argmax given own prefix": "91 / 96",
+    "mismatches with gap >= 0.5": 0,
+    "top-2 logit gap at first difference": 0.0,
+    "acceptance": 0.53,
+    "tokens per target forward": 2.1333333333333333
+  }
+]

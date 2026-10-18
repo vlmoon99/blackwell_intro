@@ -1,0 +1,50 @@
+[
+  {
+    "model": "target",
+    "tokens in one forward (T)": 1,
+    "ms": 77.09706217447916,
+    "\u00d7 one token": 1.0
+  },
+  {
+    "model": "target",
+    "tokens in one forward (T)": 2,
+    "ms": 74.84070638020833,
+    "\u00d7 one token": 0.9707335697284489
+  },
+  {
+    "model": "target",
+    "tokens in one forward (T)": 3,
+    "ms": 75.13671875,
+    "\u00d7 one token": 0.9745730463757142
+  },
+  {
+    "model": "target",
+    "tokens in one forward (T)": 4,
+    "ms": 75.385546875,
+    "\u00d7 one token": 0.9778005120920715
+  },
+  {
+    "model": "target",
+    "tokens in one forward (T)": 5,
+    "ms": 75.44086100260418,
+    "\u00d7 one token": 0.9785179729919304
+  },
+  {
+    "model": "target",
+    "tokens in one forward (T)": 7,
+    "ms": 75.55340169270833,
+    "\u00d7 one token": 0.9799777003398995
+  },
+  {
+    "model": "target",
+    "tokens in one forward (T)": 9,
+    "ms": 75.83312174479167,
+    "\u00d7 one token": 0.983605854827165
+  },
+  {
+    "model": "draft",
+    "tokens in one forward (T)": 1,
+    "ms": 10.811873372395834,
+    "\u00d7 one token": 0.14023716426350166
+  }
+]

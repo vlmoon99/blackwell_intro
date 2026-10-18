@@ -1,0 +1,30 @@
+[
+  {
+    "case": 0,
+    "TV(draft q, target p)": 0.5495327115058899,
+    "acceptance = 1 - TV": 0.448324978351593,
+    "TV(output, p)": 0.002197029534727335,
+    "TV(n samples of p, p) (noise level)": 0.002111135283485055
+  },
+  {
+    "case": 1,
+    "TV(draft q, target p)": 0.24124057590961456,
+    "acceptance = 1 - TV": 0.758234977722168,
+    "TV(output, p)": 0.0019631958566606045,
+    "TV(n samples of p, p) (noise level)": 0.001000372925773263
+  },
+  {
+    "case": 2,
+    "TV(draft q, target p)": 0.7939255237579346,
+    "acceptance = 1 - TV": 0.20610499382019043,
+    "TV(output, p)": 0.0016735580284148455,
+    "TV(n samples of p, p) (noise level)": 0.0017802149523049593
+  },
+  {
+    "case": "engine function, 20k samples",
+    "TV(draft q, target p)": 0.7939255237579346,
+    "acceptance = 1 - TV": null,
+    "TV(output, p)": 0.003985830986127248,
+    "TV(n samples of p, p) (noise level)": null
+  }
+]
