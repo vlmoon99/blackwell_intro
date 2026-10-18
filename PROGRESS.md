@@ -2,7 +2,7 @@
 
 Where the series stands, and how to pick it up again after a break. Updated after every batch of lessons.
 
-**Last update:** 2026-10-18 · **Done:** lessons 00-13 (14 of 39) · **In progress:** lessons 14-19 · **Then:** 20-22
+**Last update:** 2026-10-18 · **Done:** lessons 00-16 (17 of 39) · **In progress:** lessons 17-19 · **Then:** 20-22
 
 ## Status
 
@@ -13,8 +13,8 @@ Where the series stands, and how to pick it up again after a break. Updated afte
 | 3 · Math toolkit | 06 | ✅ done |
 | 4 · Triton | 07-09 | ✅ done |
 | 5 · CUDA C++ | 10-13 | ✅ done (one manual step open, see below) |
-| 6 · Business | 14 | 🔨 in progress |
-| 7 · Quantization | 15-22 | 🔨 15-19 in progress, 20-22 after |
+| 6 · Business | 14 | ✅ done |
+| 7 · Quantization | 15-22 | 🔨 15-16 done, 17-19 running, 20-22 after |
 | 8 · Custom inference | 23-27 | ⏳ |
 | 9 · Training and fine-tuning | 28-33 | ⏳ |
 | 10 · Beyond LLMs | 34 | ⏳ |
