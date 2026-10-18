@@ -1,0 +1,9 @@
+[
+  {
+    "registers per thread": 28,
+    "spilled registers": 0,
+    "PTX target": "sm_121a",
+    "vector loads (ld.global.v4)": 4,
+    "PTX lines": 248
+  }
+]

@@ -1,0 +1,18 @@
+[
+  {
+    "kernel": "vector add (FP32, n=1,000,003)",
+    "max rel error": "0.0e+00 ok"
+  },
+  {
+    "kernel": "SiLU(x)*y (BF16)",
+    "max rel error": "2.4e-03 ok"
+  },
+  {
+    "kernel": "softmax 1000x3000 (FP32)",
+    "max rel error": "8.6e-08 ok"
+  },
+  {
+    "kernel": "softmax of 1e4 (overflow test)",
+    "max rel error": "0.0e+00 ok"
+  }
+]

@@ -1,0 +1,26 @@
+[
+  {
+    "shape": "4096 x 256",
+    "Triton GB/s": 932.316165059129,
+    "torch.softmax GB/s": 1022.0437460200511,
+    "torch.compile GB/s": 566.1674149000995
+  },
+  {
+    "shape": "4096 x 1024",
+    "Triton GB/s": 237.0236392527583,
+    "torch.softmax GB/s": 230.97481045470317,
+    "torch.compile GB/s": 213.29037718505754
+  },
+  {
+    "shape": "4096 x 4096",
+    "Triton GB/s": 229.25206039282278,
+    "torch.softmax GB/s": 243.67826799500148,
+    "torch.compile GB/s": 120.52297349714232
+  },
+  {
+    "shape": "4096 x 16384",
+    "Triton GB/s": 234.99816719419135,
+    "torch.softmax GB/s": 237.05439640724632,
+    "torch.compile GB/s": 110.8424981076956
+  }
+]

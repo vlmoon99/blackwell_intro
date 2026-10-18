@@ -93,7 +93,10 @@ def save_table(rows: list[dict], path: pathlib.Path, title: str = "") -> str:
     """Print rows as a markdown table, and save them as .md and .json next to the script."""
     from tabulate import tabulate
 
-    md = tabulate(rows, headers="keys", tablefmt="github", floatfmt=".1f")
+    # Columns holding text (e.g. "1.2e-07") are printed as written, not re-parsed as numbers.
+    keys = list(rows[0].keys()) if rows else []
+    text_cols = [i for i, k in enumerate(keys) if any(isinstance(r.get(k), str) for r in rows)]
+    md = tabulate(rows, headers="keys", tablefmt="github", floatfmt=".1f", disable_numparse=text_cols or False)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.with_suffix(".md").write_text((f"### {title}\n\n" if title else "") + md + "\n")
     path.with_suffix(".json").write_text(json.dumps(rows, indent=2))

@@ -1,0 +1,83 @@
+[
+  {
+    "elements": "2^12",
+    "MB moved": 0.049152,
+    "add Triton GB/s": 5.673758993940417,
+    "add torch GB/s": 14.34173661366418,
+    "SiLU*y fused Triton GB/s": 2.081329038133154,
+    "SiLU*y eager torch GB/s": 3.3690121927107297,
+    "SiLU*y torch.compile GB/s": 1.843915432614601
+  },
+  {
+    "elements": "2^14",
+    "MB moved": 0.196608,
+    "add Triton GB/s": 22.35726431129713,
+    "add torch GB/s": 55.42625224581069,
+    "SiLU*y fused Triton GB/s": 8.384279567911056,
+    "SiLU*y eager torch GB/s": 13.666392098742026,
+    "SiLU*y torch.compile GB/s": 6.803986620242592
+  },
+  {
+    "elements": "2^16",
+    "MB moved": 0.786432,
+    "add Triton GB/s": 89.11451163421751,
+    "add torch GB/s": 223.67236046964257,
+    "SiLU*y fused Triton GB/s": 32.92648615398252,
+    "SiLU*y eager torch GB/s": 53.513338337614414,
+    "SiLU*y torch.compile GB/s": 27.7181260117135
+  },
+  {
+    "elements": "2^18",
+    "MB moved": 3.145728,
+    "add Triton GB/s": 352.0727794386227,
+    "add torch GB/s": 901.7887977002373,
+    "SiLU*y fused Triton GB/s": 132.62101170761568,
+    "SiLU*y eager torch GB/s": 212.1547010656585,
+    "SiLU*y torch.compile GB/s": 108.65201963318101
+  },
+  {
+    "elements": "2^20",
+    "MB moved": 12.582912,
+    "add Triton GB/s": 1463.1021016414397,
+    "add torch GB/s": 1533.1254067037362,
+    "SiLU*y fused Triton GB/s": 529.0281069096197,
+    "SiLU*y eager torch GB/s": 513.3234319052,
+    "SiLU*y torch.compile GB/s": 437.1252192249574
+  },
+  {
+    "elements": "2^22",
+    "MB moved": 50.331648,
+    "add Triton GB/s": 231.7392375099554,
+    "add torch GB/s": 231.4526214497159,
+    "SiLU*y fused Triton GB/s": 427.91336656687315,
+    "SiLU*y eager torch GB/s": 174.20984225437883,
+    "SiLU*y torch.compile GB/s": 423.81206742832006
+  },
+  {
+    "elements": "2^24",
+    "MB moved": 201.326592,
+    "add Triton GB/s": 229.47363917380045,
+    "add torch GB/s": 229.833544748419,
+    "SiLU*y fused Triton GB/s": 242.84647762560598,
+    "SiLU*y eager torch GB/s": 141.91723052409364,
+    "SiLU*y torch.compile GB/s": 242.63730636290023
+  },
+  {
+    "elements": "2^26",
+    "MB moved": 805.306368,
+    "add Triton GB/s": 237.36790549302367,
+    "add torch GB/s": 233.193445060236,
+    "SiLU*y fused Triton GB/s": 246.3061766456586,
+    "SiLU*y eager torch GB/s": 143.623829430948,
+    "SiLU*y torch.compile GB/s": 243.6122235638635
+  },
+  {
+    "elements": "2^28",
+    "MB moved": 3221.225472,
+    "add Triton GB/s": 236.4755326176781,
+    "add torch GB/s": 238.02772345361754,
+    "SiLU*y fused Triton GB/s": 246.05174851999408,
+    "SiLU*y eager torch GB/s": 146.59001319316903,
+    "SiLU*y torch.compile GB/s": 245.18606591349032
+  }
+]
