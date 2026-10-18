@@ -1,0 +1,32 @@
+[
+  {
+    "weights": "BF16",
+    "activations": "NVFP4",
+    "KL select": 0.0675622932612896,
+    "KL check": 0.05492066591978073
+  },
+  {
+    "weights": "NVFP4",
+    "activations": "BF16",
+    "KL select": 0.07421066984534264,
+    "KL check": 0.06486450135707855
+  },
+  {
+    "weights": "NVFP4",
+    "activations": "NVFP4",
+    "KL select": 0.13282828778028488,
+    "KL check": 0.12122222036123276
+  },
+  {
+    "weights": "NVFP4 importance-weighted",
+    "activations": "BF16",
+    "KL select": 0.05305925011634827,
+    "KL check": 0.04501897655427456
+  },
+  {
+    "weights": "NVFP4 importance-weighted",
+    "activations": "NVFP4",
+    "KL select": 0.11557918787002563,
+    "KL check": 0.0956946313381195
+  }
+]

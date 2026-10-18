@@ -41,6 +41,9 @@ HF_HOME = pathlib.Path(os.environ.get("HF_HOME", pathlib.Path.home() / ".cache" 
 BW_GBS = 245.0  # measured read bandwidth, lesson 16
 EMBED_GB = 151936 * 4096 * 2 / 1e9  # embed_tokens (BF16): loaded, but only one row is read per token
 ALL_METRICS = ["logprobs", "gsm8k", "mmlu", "speed"]
+# engine -> (image, command). Lesson 21 adds exllamav3 for EXL3 checkpoints, with a worker that writes the same files.
+ENGINES = {"vllm": [IMAGE, "python3", "lessons/19-eval-harness/worker.py"],
+           "exl3": [os.environ.get("EXL3_IMAGE", "bi-exl3:local"), "python3", "lessons/21-shootout/worker_exl3.py"]}
 
 
 # ---------------------------------------------------------------- running models
@@ -79,8 +82,8 @@ def run_model(m: dict, settings: dict):
     cmd = ["docker", "run", "--rm", "--name", f"bi-eval-{name}", "--gpus", "all", "--ipc=host",
            "--user", f"{os.getuid()}:{os.getgid()}",
            "-e", "HOME=/work/models/eval_cache/home", "-e", "HF_HOME=/hf", "-e", "HF_HUB_OFFLINE=1",
-           "-v", f"{HF_HOME}:/hf", "-v", f"{ROOT}:/work", "-w", "/work", IMAGE,
-           "python3", "lessons/19-eval-harness/worker.py", "--name", name, "--model", model_arg,
+           "-v", f"{HF_HOME}:/hf", "-v", f"{ROOT}:/work", "-w", "/work",
+           *ENGINES[m.get("engine", "vllm")], "--name", name, "--model", model_arg,
            "--metrics", ",".join(todo), "--vllm", json.dumps(m.get("vllm", {}))]
     for k, v in settings.items():
         cmd += [f"--{k.replace('_', '-')}", str(v)]
@@ -221,7 +224,12 @@ def main():
     ap.add_argument("--config", default=str(HERE / "models.json"))
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--compare-only", action="store_true")
+    ap.add_argument("--out", help="results folder (default: this lesson's results/); lessons 20-21 pass their own")
     args = ap.parse_args()
+    if args.out:
+        global RES, RAW
+        RES = pathlib.Path(args.out).resolve()
+        RAW = RES / "raw"
     cfg = json.loads(pathlib.Path(args.config).read_text())
     # The reference runs first: it also builds the shared token set.
     models = sorted(cfg["models"], key=lambda m: m["name"] != cfg["reference"])

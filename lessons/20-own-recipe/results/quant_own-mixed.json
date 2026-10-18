@@ -1,0 +1,9 @@
+{
+  "name": "own-mixed",
+  "checkpoint": "models/qwen3-8b-own-mixed",
+  "nvfp4 linears": 176,
+  "fp8 linears": 76,
+  "weight observer (nvfp4)": "imatrix_mse",
+  "quantize s": 815.8,
+  "size on disk GB": 6.69
+}

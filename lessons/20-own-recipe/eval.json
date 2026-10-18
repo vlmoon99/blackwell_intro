@@ -1,0 +1,36 @@
+{
+ "reference": "bf16",
+ "settings": {
+  "k": 100,
+  "n_seq": 128,
+  "seq_len": 1024,
+  "gsm8k_n": 500,
+  "gpu_mem": 0.4
+ },
+ "models": [
+  {
+   "name": "bf16",
+   "path": "Qwen/Qwen3-8B"
+  },
+  {
+   "name": "llmc-nvfp4",
+   "path": "models/qwen3-8b-nvfp4"
+  },
+  {
+   "name": "own-imatrix",
+   "path": "models/qwen3-8b-own-imatrix"
+  },
+  {
+   "name": "own-mixed",
+   "path": "models/qwen3-8b-own-mixed"
+  },
+  {
+   "name": "llmc-nvfp4a16",
+   "path": "models/qwen3-8b-nvfp4a16"
+  },
+  {
+   "name": "own-imatrix-a16",
+   "path": "models/qwen3-8b-own-imatrix-a16"
+  }
+ ]
+}

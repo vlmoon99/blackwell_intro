@@ -1,0 +1,107 @@
+[
+  {
+    "rank": 1,
+    "layer": "L6.down_proj",
+    "KL alone in NVFP4": 0.005379723850637674,
+    "M params": 50.331648,
+    "share of all 252": 0.0188478906142067
+  },
+  {
+    "rank": 2,
+    "layer": "L16.down_proj",
+    "KL alone in NVFP4": 0.002414664952084422,
+    "M params": 50.331648,
+    "share of all 252": 0.008459791273756784
+  },
+  {
+    "rank": 3,
+    "layer": "L6.up_proj",
+    "KL alone in NVFP4": 0.002008478273637593,
+    "M params": 50.331648,
+    "share of all 252": 0.007036714123912684
+  },
+  {
+    "rank": 4,
+    "layer": "L35.gate_proj",
+    "KL alone in NVFP4": 0.001973675098270178,
+    "M params": 50.331648,
+    "share of all 252": 0.006914781017202321
+  },
+  {
+    "rank": 5,
+    "layer": "L9.down_proj",
+    "KL alone in NVFP4": 0.0019269671174697578,
+    "M params": 50.331648,
+    "share of all 252": 0.006751139362467119
+  },
+  {
+    "rank": 6,
+    "layer": "L2.gate_proj",
+    "KL alone in NVFP4": 0.001872774155344814,
+    "M params": 50.331648,
+    "share of all 252": 0.006561274036560156
+  },
+  {
+    "rank": 7,
+    "layer": "L10.down_proj",
+    "KL alone in NVFP4": 0.001855563372373581,
+    "M params": 50.331648,
+    "share of all 252": 0.006500975968511885
+  },
+  {
+    "rank": 8,
+    "layer": "L5.down_proj",
+    "KL alone in NVFP4": 0.001852644665632397,
+    "M params": 50.331648,
+    "share of all 252": 0.00649075026419692
+  },
+  {
+    "rank": 9,
+    "layer": "L4.gate_proj",
+    "KL alone in NVFP4": 0.001773643889464438,
+    "M params": 50.331648,
+    "share of all 252": 0.006213970632195062
+  },
+  {
+    "rank": 10,
+    "layer": "L4.up_proj",
+    "KL alone in NVFP4": 0.001771214185282588,
+    "M params": 50.331648,
+    "share of all 252": 0.006205458150901257
+  },
+  {
+    "rank": 11,
+    "layer": "L7.up_proj",
+    "KL alone in NVFP4": 0.0017529642791487277,
+    "M params": 50.331648,
+    "share of all 252": 0.0061415195094243775
+  },
+  {
+    "rank": 12,
+    "layer": "L10.up_proj",
+    "KL alone in NVFP4": 0.001732510980218649,
+    "M params": 50.331648,
+    "share of all 252": 0.006069861269775496
+  },
+  {
+    "rank": 13,
+    "layer": "L12.up_proj",
+    "KL alone in NVFP4": 0.0017293153796344995,
+    "M params": 50.331648,
+    "share of all 252": 0.006058665466435219
+  },
+  {
+    "rank": 14,
+    "layer": "L11.down_proj",
+    "KL alone in NVFP4": 0.0017226642812602222,
+    "M params": 50.331648,
+    "share of all 252": 0.006035363308535822
+  },
+  {
+    "rank": 15,
+    "layer": "L8.down_proj",
+    "KL alone in NVFP4": 0.0017206005286425352,
+    "M params": 50.331648,
+    "share of all 252": 0.0060281329404587814
+  }
+]

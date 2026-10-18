@@ -1,0 +1,10 @@
+{
+  "name": "own-imatrix-a16",
+  "checkpoint": "models/qwen3-8b-own-imatrix-a16",
+  "nvfp4 linears": 252,
+  "fp8 linears": 0,
+  "weight observer (nvfp4)": "imatrix_mse",
+  "activations": "BF16",
+  "quantize s": 834.4,
+  "size on disk GB": 6.4
+}

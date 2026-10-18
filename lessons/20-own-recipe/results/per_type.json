@@ -1,0 +1,44 @@
+[
+  {
+    "type": "q_proj",
+    "sum of KL over 36 layers": 0.03351792335161008,
+    "share": 0.11743021955887734,
+    "share of parameters": 0.08695652173913043
+  },
+  {
+    "type": "k_proj",
+    "sum of KL over 36 layers": 0.03226143104257062,
+    "share": 0.11302809219028376,
+    "share of parameters": 0.021739130434782608
+  },
+  {
+    "type": "v_proj",
+    "sum of KL over 36 layers": 0.03623825451359153,
+    "share": 0.12696091399579842,
+    "share of parameters": 0.021739130434782608
+  },
+  {
+    "type": "o_proj",
+    "sum of KL over 36 layers": 0.03593485205783509,
+    "share": 0.12589794190709144,
+    "share of parameters": 0.08695652173913043
+  },
+  {
+    "type": "gate_proj",
+    "sum of KL over 36 layers": 0.04544062816421501,
+    "share": 0.1592014781536502,
+    "share of parameters": 0.2608695652173913
+  },
+  {
+    "type": "up_proj",
+    "sum of KL over 36 layers": 0.048226255021290854,
+    "share": 0.16896093639943702,
+    "share of parameters": 0.2608695652173913
+  },
+  {
+    "type": "down_proj",
+    "sum of KL over 36 layers": 0.053809087112313136,
+    "share": 0.18852041779486184,
+    "share of parameters": 0.2608695652173913
+  }
+]

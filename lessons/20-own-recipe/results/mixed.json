@@ -1,0 +1,82 @@
+[
+  {
+    "FP8 budget (share of params)": 0.0,
+    "groups in FP8": 0,
+    "linear weights GB": 3.906994176,
+    "bits per weight": 4.5,
+    "KL select": 0.07028189301490784,
+    "KL check": 0.06377773731946945
+  },
+  {
+    "FP8 budget (share of params)": 0.02,
+    "groups in FP8": 5,
+    "linear weights GB": 3.962044416,
+    "bits per weight": 4.563405797101449,
+    "KL select": 0.06847093999385834,
+    "KL check": 0.06245053745806217
+  },
+  {
+    "FP8 budget (share of params)": 0.05,
+    "groups in FP8": 14,
+    "linear weights GB": 4.057464832,
+    "bits per weight": 4.673309178743962,
+    "KL select": 0.0654013492166996,
+    "KL check": 0.059327516704797745
+  },
+  {
+    "FP8 budget (share of params)": 0.1,
+    "groups in FP8": 26,
+    "linear weights GB": 4.204265472,
+    "bits per weight": 4.842391304347827,
+    "KL select": 0.057850657030940056,
+    "KL check": 0.04756651818752289
+  },
+  {
+    "FP8 budget (share of params)": 0.2,
+    "groups in FP8": 62,
+    "linear weights GB": 4.5088768,
+    "bits per weight": 5.193236714975845,
+    "KL select": 0.0498083159327507,
+    "KL check": 0.04143068753182888
+  },
+  {
+    "FP8 budget (share of params)": 0.4,
+    "groups in FP8": 90,
+    "linear weights GB": 5.118099456,
+    "bits per weight": 5.894927536231884,
+    "KL select": 0.03560313954949379,
+    "KL check": 0.028838761150836945
+  },
+  {
+    "FP8 budget (share of params)": 1.0,
+    "groups in FP8": 144,
+    "linear weights GB": 6.945767424,
+    "bits per weight": 8.0,
+    "KL select": 0.0070895247627049685,
+    "KL check": 0.005722434492781758
+  },
+  {
+    "FP8 budget (share of params)": "0.05 (random groups)",
+    "groups in FP8": 7,
+    "linear weights GB": 4.057464832,
+    "bits per weight": 4.673309178743962,
+    "KL select": null,
+    "KL check": 0.061222564429044724
+  },
+  {
+    "FP8 budget (share of params)": "0.1 (random groups)",
+    "groups in FP8": 16,
+    "linear weights GB": 4.207935488,
+    "bits per weight": 4.846618357487923,
+    "KL select": null,
+    "KL check": 0.057319676503539085
+  },
+  {
+    "FP8 budget (share of params)": "0.2 (random groups)",
+    "groups in FP8": 28,
+    "linear weights GB": 4.5088768,
+    "bits per weight": 5.193236714975845,
+    "KL select": null,
+    "KL check": 0.04816831648349762
+  }
+]

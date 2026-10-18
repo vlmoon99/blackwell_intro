@@ -1,0 +1,50 @@
+[
+  {
+    "model": "bf16",
+    "load s": 127.6,
+    "logprobs s": 30.5,
+    "GSM8K s": 123.3,
+    "MMLU s": 25.2,
+    "speed s": 134.4
+  },
+  {
+    "model": "llmc-nvfp4",
+    "load s": 126.7,
+    "logprobs s": 24.1,
+    "GSM8K s": 81.7,
+    "MMLU s": 12.5,
+    "speed s": 50.3
+  },
+  {
+    "model": "own-imatrix",
+    "load s": 130.6,
+    "logprobs s": 27.5,
+    "GSM8K s": 74.6,
+    "MMLU s": 16.8,
+    "speed s": 50.2
+  },
+  {
+    "model": "own-mixed",
+    "load s": 112.5,
+    "logprobs s": 26.9,
+    "GSM8K s": 80.5,
+    "MMLU s": 16.9,
+    "speed s": 53.1
+  },
+  {
+    "model": "llmc-nvfp4a16",
+    "load s": 79.7,
+    "logprobs s": 41.1,
+    "GSM8K s": 107.5,
+    "MMLU s": 35.0,
+    "speed s": 51.3
+  },
+  {
+    "model": "own-imatrix-a16",
+    "load s": 78.8,
+    "logprobs s": 41.4,
+    "GSM8K s": 368.2,
+    "MMLU s": 35.5,
+    "speed s": 51.8
+  }
+]

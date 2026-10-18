@@ -1,0 +1,9 @@
+{
+  "name": "own-imatrix",
+  "checkpoint": "models/qwen3-8b-own-imatrix",
+  "nvfp4 linears": 252,
+  "fp8 linears": 0,
+  "weight observer (nvfp4)": "imatrix_mse",
+  "quantize s": 843.1,
+  "size on disk GB": 6.4
+}

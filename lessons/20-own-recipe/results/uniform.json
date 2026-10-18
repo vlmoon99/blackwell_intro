@@ -1,0 +1,44 @@
+[
+  {
+    "format (all 252 linears)": "FP8",
+    "linear weights GB": 6.945767424,
+    "KL select": 0.0070895247627049685,
+    "KL check": 0.005722434492781758
+  },
+  {
+    "format (all 252 linears)": "NVFP4",
+    "linear weights GB": 3.906994176,
+    "KL select": 0.07421066984534264,
+    "KL check": 0.06486450135707855
+  },
+  {
+    "format (all 252 linears)": "NVFP4 + MSE scale search",
+    "linear weights GB": 3.906994176,
+    "KL select": 0.07028189301490784,
+    "KL check": 0.06377773731946945
+  },
+  {
+    "format (all 252 linears)": "NVFP4 + importance-weighted search",
+    "linear weights GB": 3.906994176,
+    "KL select": 0.05305925011634827,
+    "KL check": 0.04501897655427456
+  },
+  {
+    "format (all 252 linears)": "MXFP4",
+    "linear weights GB": 3.689938944,
+    "KL select": 0.17589112371206284,
+    "KL check": 0.1433079093694687
+  },
+  {
+    "format (all 252 linears)": "INT4 g128",
+    "linear weights GB": 3.581411328,
+    "KL select": 0.1720409318804741,
+    "KL check": 0.14455731958150864
+  },
+  {
+    "format (all 252 linears)": "sum of the 252 single-layer KLs (A)",
+    "linear weights GB": null,
+    "KL select": 0.2854284312634263,
+    "KL check": null
+  }
+]
