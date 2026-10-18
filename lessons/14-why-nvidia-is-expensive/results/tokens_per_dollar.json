@@ -1,0 +1,41 @@
+[
+  {
+    "chip": "H100 SXM",
+    "format": "FP8",
+    "1 user tok/s": "893",
+    "users that fit": 103,
+    "limit": "memory",
+    "all users tok/s": "4,794",
+    "own: $/h": "1.15",
+    "own: M tok per $": "15.0",
+    "rent: $/h (median)": "4.20",
+    "rent: M tok per $": "4.1",
+    "M tok per kWh (all users)": "24.7"
+  },
+  {
+    "chip": "B200",
+    "format": "NVFP4",
+    "1 user tok/s": "3,367",
+    "users that fit": 359,
+    "limit": "memory",
+    "all users tok/s": "17,094",
+    "own: $/h": "1.48",
+    "own: M tok per $": "41.5",
+    "rent: $/h (median)": "8.19",
+    "rent: M tok per $": "7.5",
+    "M tok per kWh (all users)": "61.5"
+  },
+  {
+    "chip": "DGX Spark (GB10)",
+    "format": "NVFP4",
+    "1 user tok/s": "109",
+    "users that fit": 242,
+    "limit": "memory",
+    "all users tok/s": "528",
+    "own: $/h": "0.20",
+    "own: M tok per $": "9.5",
+    "rent: $/h (median)": "-",
+    "rent: M tok per $": "-",
+    "M tok per kWh (all users)": "13.6"
+  }
+]

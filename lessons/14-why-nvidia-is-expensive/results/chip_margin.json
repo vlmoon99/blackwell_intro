@@ -1,0 +1,16 @@
+[
+  {
+    "chip": "H100",
+    "est. cost to make $": 3320,
+    "approx. price $": 27500,
+    "price / cost": "8.3x",
+    "margin on the chip": "88%"
+  },
+  {
+    "chip": "B200",
+    "est. cost to make $": 6400,
+    "approx. price $": 35000,
+    "price / cost": "5.5x",
+    "margin on the chip": "82%"
+  }
+]

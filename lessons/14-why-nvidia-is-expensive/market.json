@@ -1,0 +1,37 @@
+{
+  "_note": "Public numbers with sources and dates. Prices are approximate and move fast: treat them as order-of-magnitude inputs, not quotes. Spec TFLOPS are dense peaks from NVIDIA datasheets (lesson 05). GB10 performance is MEASURED in this repo.",
+  "nvidia_financials": {
+    "fy2025": {"period": "year to Jan 2025", "revenue_B": 130.5, "data_center_B": 115.2, "gaap_gross_margin_pct": 75.0,
+               "source": "NVIDIA Q4 FY2025 press release, Feb 2025"},
+    "fy2026": {"period": "year to Jan 2026", "revenue_B": 215.9, "data_center_B": 193.7, "gaap_gross_margin_pct": 71.1,
+               "q4_gaap_gross_margin_pct": 75.0,
+               "source": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000019/q4fy26pr.htm (Feb 25, 2026)"}
+  },
+  "bill_of_materials": {
+    "B200": {"total_usd": 6400, "range_usd": [5700, 7300], "hbm_usd": 2900, "packaging_usd": 1100, "packaging_yield_loss_usd": 1000,
+             "logic_die_share": "< 15%",
+             "source": "Epoch AI, 'NVIDIA's B200 costs around $6,400 to produce' https://epoch.ai/data-insights/b200-cost-breakdown"},
+    "H100": {"total_usd": 3320, "source": "Raymond James estimate (2023), widely reported; CoWoS-S packaging ~$750 per Silicon Analysts"}
+  },
+  "chips": [
+    {"name": "H100 SXM", "price_usd": 27500, "price_note": "street price ~$25-30k (2023-2025 reports)",
+     "cloud_usd_per_h": 4.20, "cloud_cheap_usd_per_h": 2.00,
+     "cloud_source": "median on-demand across 16 providers, Uvik GPU price index, Oct 2026; ~$2/h at specialist clouds",
+     "watts": 700, "BF16": 989, "FP8": 1979, "FP4": null, "bw_GBs": 3350, "mem_GB": 80, "perf": "spec"},
+    {"name": "B200", "price_usd": 35000, "price_note": "$30-40k, Jensen Huang to CNBC, Mar 2024",
+     "cloud_usd_per_h": 8.19, "cloud_cheap_usd_per_h": 4.00,
+     "cloud_source": "median on-demand across 19 providers, Uvik GPU price index, Oct 2026; ~$4/h at specialist clouds",
+     "watts": 1000, "BF16": 2250, "FP8": 4500, "FP4": 9000, "bw_GBs": 7700, "mem_GB": 180, "perf": "spec"},
+    {"name": "DGX Spark (GB10)", "price_usd": 4699, "price_note": "Founders Edition MSRP since Feb 23, 2026 (was $3,999 at launch); street prices higher. Price is the WHOLE computer (CPU, SSD, NIC), not just a GPU",
+     "cloud_usd_per_h": null, "cloud_cheap_usd_per_h": null, "cloud_source": "not rented in clouds",
+     "watts": 140, "watts_note": "measured GPU ~85-90 W (lessons 04, 12) + ~50 W assumed for CPU, memory, SSD, fans",
+     "BF16": 92, "FP8": 182, "FP4": 330, "FP4_ceiling": 471, "bw_GBs": 250, "mem_GB": 128,
+     "perf": "measured: BF16/FP8 lesson 09, NVFP4 cuBLAS + ceiling lesson 13, read bandwidth lesson 06.10"}
+  ],
+  "competitors": [
+    {"name": "AMD MI355X", "note": "288 GB HBM3E, 8 TB/s, FP4/FP6 support; software stack ROCm", "source": "AMD product page (2025)"},
+    {"name": "Google TPU (Ironwood, v7)", "note": "only rentable in Google Cloud; FP8; 192 GB HBM per chip", "source": "Google Cloud blog (2025)"},
+    {"name": "Custom ASICs (AWS Trainium, Meta MTIA, ...)", "note": "built by the hyperscalers to cut their NVIDIA bill", "source": "vendor announcements"}
+  ],
+  "assumptions": {"electricity_usd_per_kWh": 0.15, "amortization_years": 3, "utilisation": 1.0}
+}

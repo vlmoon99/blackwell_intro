@@ -1,0 +1,32 @@
+[
+  {
+    "chip": "H100 SXM",
+    "numbers": "spec",
+    "price $": 27500,
+    "$ per BF16 TFLOPS": 27.805864509605662,
+    "$ per best-format TFLOPS": 13.895907023749368,
+    "best format": "FP8",
+    "$ per GB/s": 8.208955223880597,
+    "$ per GB of memory": 343.75
+  },
+  {
+    "chip": "B200",
+    "numbers": "spec",
+    "price $": 35000,
+    "$ per BF16 TFLOPS": 15.555555555555555,
+    "$ per best-format TFLOPS": 3.888888888888889,
+    "best format": "NVFP4",
+    "$ per GB/s": 4.545454545454546,
+    "$ per GB of memory": 194.44444444444446
+  },
+  {
+    "chip": "DGX Spark (GB10)",
+    "numbers": "measured",
+    "price $": 4699,
+    "$ per BF16 TFLOPS": 51.07608695652174,
+    "$ per best-format TFLOPS": 14.23939393939394,
+    "best format": "NVFP4",
+    "$ per GB/s": 18.796,
+    "$ per GB of memory": 36.7109375
+  }
+]
