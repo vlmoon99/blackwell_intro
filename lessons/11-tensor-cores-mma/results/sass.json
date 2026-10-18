@@ -1,0 +1,44 @@
+[
+  {
+    "kernel": "1_wmma_naive",
+    "tensor-core op": "HMMA.16816.F32.BF16 \u00d710",
+    "ldmatrix (LDSM)": 0,
+    "cp.async (LDGSTS)": 0,
+    "example": "HMMA.16816.F32.BF16 R24, R8, R14, R24 ;"
+  },
+  {
+    "kernel": "2_wmma_smem",
+    "tensor-core op": "HMMA.16816.F32.BF16 \u00d716",
+    "ldmatrix (LDSM)": 0,
+    "cp.async (LDGSTS)": 0,
+    "example": "HMMA.16816.F32.BF16 R60, R76, R84, R60 ;"
+  },
+  {
+    "kernel": "3_mma_ldmatrix",
+    "tensor-core op": "HMMA.16816.F32.BF16 \u00d732",
+    "ldmatrix (LDSM)": 12,
+    "cp.async (LDGSTS)": 2,
+    "example": "HMMA.16816.F32.BF16 R52, R80, R72, R52 ;"
+  },
+  {
+    "kernel": "4_mma_pipelined",
+    "tensor-core op": "HMMA.16816.F32.BF16 \u00d732",
+    "ldmatrix (LDSM)": 12,
+    "cp.async (LDGSTS)": 4,
+    "example": "HMMA.16816.F32.BF16 R60, R76, R72, R60 ;"
+  },
+  {
+    "kernel": "5_mma_swizzled",
+    "tensor-core op": "HMMA.16816.F32.BF16 \u00d732",
+    "ldmatrix (LDSM)": 12,
+    "cp.async (LDGSTS)": 4,
+    "example": "HMMA.16816.F32.BF16 R52, R80, R72, R52 ;"
+  },
+  {
+    "kernel": "6_mma_fp8",
+    "tensor-core op": "QMMA.16832.F32.E4M3.E4M3 \u00d732",
+    "ldmatrix (LDSM)": 12,
+    "cp.async (LDGSTS)": 4,
+    "example": "QMMA.16832.F32.E4M3.E4M3 R52, R80, R72, R52 ;"
+  }
+]

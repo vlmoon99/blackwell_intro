@@ -1,0 +1,21 @@
+RESULT cuBLAS_bf16 4096 1.853 74.15 0
+RESULT 1_wmma_naive 4096 24.929 5.51 0.00e+00
+RESULT 2_wmma_smem 4096 3.532 38.91 0.00e+00
+OCCUPANCY stages=1 rowbytes=64 fp8=0 swizzle=0 smem=20480 blocks_per_SM=2
+RESULT 3_mma_ldmatrix 4096 3.374 40.73 0.00e+00
+OCCUPANCY stages=2 rowbytes=64 fp8=0 swizzle=0 smem=40960 blocks_per_SM=2
+RESULT 4_mma_pipelined 4096 3.017 45.55 0.00e+00
+OCCUPANCY stages=2 rowbytes=64 fp8=0 swizzle=1 smem=40960 blocks_per_SM=2
+RESULT 5_mma_swizzled 4096 2.188 62.82 0.00e+00
+OCCUPANCY stages=2 rowbytes=64 fp8=1 swizzle=1 smem=40960 blocks_per_SM=2
+RESULT 6_mma_fp8 4096 1.158 118.70 6.77e-08
+RESULT cuBLAS_bf16 8192 11.981 91.77 0
+RESULT 2_wmma_smem 8192 37.909 29.00 0.00e+00
+OCCUPANCY stages=1 rowbytes=64 fp8=0 swizzle=0 smem=20480 blocks_per_SM=2
+RESULT 3_mma_ldmatrix 8192 36.978 29.73 0.00e+00
+OCCUPANCY stages=2 rowbytes=64 fp8=0 swizzle=0 smem=40960 blocks_per_SM=2
+RESULT 4_mma_pipelined 8192 38.339 28.68 0.00e+00
+OCCUPANCY stages=2 rowbytes=64 fp8=0 swizzle=1 smem=40960 blocks_per_SM=2
+RESULT 5_mma_swizzled 8192 16.992 64.71 0.00e+00
+OCCUPANCY stages=2 rowbytes=64 fp8=1 swizzle=1 smem=40960 blocks_per_SM=2
+RESULT 6_mma_fp8 8192 8.477 129.70 1.74e-07

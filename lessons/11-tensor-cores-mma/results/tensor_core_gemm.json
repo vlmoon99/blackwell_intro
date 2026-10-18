@@ -1,0 +1,83 @@
+[
+  {
+    "kernel": "1_wmma_naive",
+    "what": "WMMA 16x16x16, fragments loaded from global memory",
+    "TFLOPS 4096\u00b3": 5.51,
+    "% of cuBLAS BF16 4096\u00b3": 7.4,
+    "TFLOPS 8192\u00b3": "skipped",
+    "% of cuBLAS BF16 8192\u00b3": "-",
+    "max rel err vs cuBLAS": "0.00e+00"
+  },
+  {
+    "kernel": "2_wmma_smem",
+    "what": "WMMA + 128x128 shared-memory tiles",
+    "TFLOPS 4096\u00b3": 38.91,
+    "% of cuBLAS BF16 4096\u00b3": 52.5,
+    "TFLOPS 8192\u00b3": 29.0,
+    "% of cuBLAS BF16 8192\u00b3": 31.6,
+    "max rel err vs cuBLAS": "0.00e+00"
+  },
+  {
+    "kernel": "3_mma_ldmatrix",
+    "what": "PTX mma.sync m16n8k16 + ldmatrix, cp.async, no overlap",
+    "TFLOPS 4096\u00b3": 40.73,
+    "% of cuBLAS BF16 4096\u00b3": 54.9,
+    "TFLOPS 8192\u00b3": 29.73,
+    "% of cuBLAS BF16 8192\u00b3": 32.4,
+    "max rel err vs cuBLAS": "0.00e+00"
+  },
+  {
+    "kernel": "4_mma_pipelined",
+    "what": "same + 2-stage cp.async pipeline (double buffering)",
+    "TFLOPS 4096\u00b3": 45.55,
+    "% of cuBLAS BF16 4096\u00b3": 61.4,
+    "TFLOPS 8192\u00b3": 28.68,
+    "% of cuBLAS BF16 8192\u00b3": 31.3,
+    "max rel err vs cuBLAS": "0.00e+00"
+  },
+  {
+    "kernel": "5_mma_swizzled",
+    "what": "same + grouped block order for L2 reuse",
+    "TFLOPS 4096\u00b3": 62.82,
+    "% of cuBLAS BF16 4096\u00b3": 84.7,
+    "TFLOPS 8192\u00b3": 64.71,
+    "% of cuBLAS BF16 8192\u00b3": 70.5,
+    "max rel err vs cuBLAS": "0.00e+00"
+  },
+  {
+    "kernel": "6_mma_fp8",
+    "what": "same kernel, FP8 E4M3 inputs (mma.sync m16n8k32)",
+    "TFLOPS 4096\u00b3": 118.7,
+    "% of cuBLAS BF16 4096\u00b3": 160.1,
+    "TFLOPS 8192\u00b3": 129.7,
+    "% of cuBLAS BF16 8192\u00b3": 141.3,
+    "max rel err vs cuBLAS": "6.77e-08"
+  },
+  {
+    "kernel": "cuBLAS_bf16",
+    "what": "cuBLAS BF16 (cublasGemmEx)",
+    "TFLOPS 4096\u00b3": 74.15,
+    "% of cuBLAS BF16 4096\u00b3": 100.0,
+    "TFLOPS 8192\u00b3": 91.77,
+    "% of cuBLAS BF16 8192\u00b3": 100.0,
+    "max rel err vs cuBLAS": "0"
+  },
+  {
+    "kernel": "torch BF16 a @ b.T",
+    "what": "PyTorch reference",
+    "TFLOPS 4096\u00b3": 95.0,
+    "% of cuBLAS BF16 4096\u00b3": 128.2,
+    "TFLOPS 8192\u00b3": 93.2,
+    "% of cuBLAS BF16 8192\u00b3": 101.5,
+    "max rel err vs cuBLAS": "-"
+  },
+  {
+    "kernel": "torch._scaled_mm FP8 (cuBLASLt)",
+    "what": "PyTorch reference",
+    "TFLOPS 4096\u00b3": 180.7,
+    "% of cuBLAS BF16 4096\u00b3": 243.7,
+    "TFLOPS 8192\u00b3": 190.4,
+    "% of cuBLAS BF16 8192\u00b3": 207.5,
+    "max rel err vs cuBLAS": "-"
+  }
+]

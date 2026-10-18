@@ -1,0 +1,30 @@
+[
+  {
+    "instruction family": "mma.sync BF16 (warp, Ampere+)",
+    "sm_121a (GB10)": "\u2705",
+    "sm_120a (RTX 50)": "\u2705",
+    "sm_100a (B200)": "\u2705",
+    "sm_90a (H100)": "\u2705"
+  },
+  {
+    "instruction family": "mma.sync FP8 (warp, Ada+)",
+    "sm_121a (GB10)": "\u2705",
+    "sm_120a (RTX 50)": "\u2705",
+    "sm_100a (B200)": "\u2705",
+    "sm_90a (H100)": "\u2705"
+  },
+  {
+    "instruction family": "wgmma (warpgroup, Hopper)",
+    "sm_121a (GB10)": "\u274c",
+    "sm_120a (RTX 50)": "\u274c",
+    "sm_100a (B200)": "\u274c",
+    "sm_90a (H100)": "\u2705"
+  },
+  {
+    "instruction family": "tcgen05 / TMEM (Blackwell datacenter)",
+    "sm_121a (GB10)": "\u274c",
+    "sm_120a (RTX 50)": "\u274c",
+    "sm_100a (B200)": "\u2705",
+    "sm_90a (H100)": "\u274c"
+  }
+]
