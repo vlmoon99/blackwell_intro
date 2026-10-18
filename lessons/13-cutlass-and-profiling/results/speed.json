@@ -1,0 +1,82 @@
+[
+  {
+    "size": "4096\u00b3",
+    "kernel": "cuBLAS NVFP4 (torch._scaled_mm)",
+    "TFLOPS": 321.09210642341407,
+    "watts": 84.1575,
+    "SM clock MHz": 2187.875,
+    "% of measured peak": 68.13637548555347,
+    "% of peak at its own clock": 74.6784693830453,
+    "% of 500 dense (spec)": 64.21842128468282
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "ours NVFP4 (lesson 12 v3)",
+    "TFLOPS": 178.85012525983598,
+    "watts": 90.018,
+    "SM clock MHz": 2339.8,
+    "% of measured peak": 37.952347773610164,
+    "% of peak at its own clock": 38.89544966088753,
+    "% of 500 dense (spec)": 35.770025051967195
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "CUTLASS NVFP4 (example 79a)",
+    "TFLOPS": 301.072,
+    "watts": null,
+    "SM clock MHz": null,
+    "% of measured peak": 63.88806959064714,
+    "% of peak at its own clock": null,
+    "% of 500 dense (spec)": 60.214400000000005
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "CUTLASS MXFP4 (example 79a)",
+    "TFLOPS": 313.073,
+    "watts": null,
+    "SM clock MHz": null,
+    "% of measured peak": 66.43313091631757,
+    "% of peak at its own clock": null,
+    "% of 500 dense (spec)": 62.614599999999996
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "cuBLAS NVFP4 (torch._scaled_mm)",
+    "TFLOPS": 330.3725179093681,
+    "watts": 83.31,
+    "SM clock MHz": 2151.0,
+    "% of measured peak": 70.10569702606362,
+    "% of peak at its own clock": 78.1541038300205,
+    "% of 500 dense (spec)": 66.07450358187363
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "ours NVFP4 (lesson 12 v3)",
+    "TFLOPS": 193.4230470479806,
+    "watts": 91.00555555555555,
+    "SM clock MHz": 2292.222222222222,
+    "% of measured peak": 41.044750392718015,
+    "% of peak at its own clock": 42.93779979127699,
+    "% of 500 dense (spec)": 38.68460940959611
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "CUTLASS NVFP4 (example 79a)",
+    "TFLOPS": 344.824,
+    "watts": null,
+    "SM clock MHz": null,
+    "% of measured peak": 73.17232990289801,
+    "% of peak at its own clock": null,
+    "% of 500 dense (spec)": 68.9648
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "CUTLASS MXFP4 (example 79a)",
+    "TFLOPS": 354.84,
+    "watts": null,
+    "SM clock MHz": null,
+    "% of measured peak": 75.29596028512879,
+    "% of peak at its own clock": null,
+    "% of 500 dense (spec)": 70.968
+  }
+]

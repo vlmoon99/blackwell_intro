@@ -1,0 +1,23 @@
+[
+  {
+    "launched by": "PyTorch (cuBLAS) + ours",
+    "kernel name (as the GPU sees it)": "void gemm_fp4_kernel<(int)16, (int)3, (int)3>(const unsigned char *, const unsigned char *, const...",
+    "calls": 10,
+    "avg \u00b5s": 726.4806,
+    "TFLOPS at 4096\u00b3": 189.18461617832602
+  },
+  {
+    "launched by": "PyTorch (cuBLAS) + ours",
+    "kernel name (as the GPU sees it)": "cutlass3x_sm120_bstensorop_s16864gemm_block_scaled_ue4m3xe2m1_ue4m3xe2m1_f32_bf16_bf16_128x128x25...",
+    "calls": 10,
+    "avg \u00b5s": 435.19329999999997,
+    "TFLOPS at 4096\u00b3": 315.81128080786175
+  },
+  {
+    "launched by": "CUTLASS example",
+    "kernel name (as the GPU sees it)": "void cutlass::device_kernel<cutlass::gemm::kernel::GemmUniversal<cute::tuple<int, int, int, int>,...",
+    "calls": 11,
+    "avg \u00b5s": 425.7828,
+    "TFLOPS at 4096\u00b3": 322.79122940616674
+  }
+]

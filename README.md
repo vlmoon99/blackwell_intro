@@ -29,14 +29,14 @@ But memory bandwidth is only ~217 GB/s ([lesson 02](lessons/02-roofline/)). Chat
 | **Part 3 · Math toolkit** ||||
 | 06 | [Math refresher](lessons/06-math-toolkit/): linear algebra, calculus, ODEs, probability, statistics, information theory, floating point, quantization, optimization, napkin maths | A | ✅ |
 | **Part 4 · Triton** ||||
-| 07 | First Triton kernel | B | ⏳ |
-| 08 | Tiled matmul in Triton vs cuBLAS | B | ⏳ |
-| 09 | FP8 and block-scaled FP4 in Triton (`tl.dot_scaled`) | B | ⏳ |
+| 07 | [First Triton kernel](lessons/07-first-triton-kernel/) | B | ✅ |
+| 08 | [Tiled matmul in Triton vs cuBLAS](lessons/08-triton-matmul/) | B | ✅ |
+| 09 | [FP8 and block-scaled FP4 in Triton (`tl.dot_scaled`)](lessons/09-triton-fp8-fp4/) | B | ✅ |
 | **Part 5 · CUDA C++** ||||
-| 10 | Naive CUDA matmul → shared-memory tiling | C | ⏳ |
-| 11 | Tensor cores by hand: WMMA → `mma.sync` PTX | C | ⏳ |
-| 12 | The FP4 block-scaled MMA instruction (`kind::mxf4nvf4`) | C | ⏳ |
-| 13 | CUTLASS NVFP4 GEMM + profiling with Nsight Compute | C | ⏳ |
+| 10 | [Naive CUDA matmul → shared-memory tiling](lessons/10-cuda-matmul-tiling/) | C | ✅ |
+| 11 | [Tensor cores by hand: WMMA → `mma.sync` PTX](lessons/11-tensor-cores-mma/) | C | ✅ |
+| 12 | [The FP4 block-scaled MMA instruction (`kind::mxf4nvf4`)](lessons/12-fp4-block-scaled-mma/) | C | ✅ |
+| 13 | [CUTLASS NVFP4 GEMM + profiling with Nsight Compute](lessons/13-cutlass-and-profiling/) | C | ✅ |
 | **Part 6 · Business** ||||
 | 14 | Why NVIDIA is so expensive | – | ⏳ |
 | **Part 7 · Quantization** ||||

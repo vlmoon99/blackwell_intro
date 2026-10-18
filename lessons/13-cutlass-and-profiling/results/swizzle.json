@@ -1,0 +1,32 @@
+[
+  {
+    "swizzle": 0,
+    "size": "8192\u00b3",
+    "CUTLASS NVFP4 TFLOPS": 96.38539999999999
+  },
+  {
+    "swizzle": 1,
+    "size": "8192\u00b3",
+    "CUTLASS NVFP4 TFLOPS": 90.82639999999999
+  },
+  {
+    "swizzle": 2,
+    "size": "8192\u00b3",
+    "CUTLASS NVFP4 TFLOPS": 160.987
+  },
+  {
+    "swizzle": 4,
+    "size": "8192\u00b3",
+    "CUTLASS NVFP4 TFLOPS": 267.326
+  },
+  {
+    "swizzle": 8,
+    "size": "8192\u00b3",
+    "CUTLASS NVFP4 TFLOPS": 352.104
+  },
+  {
+    "swizzle": 16,
+    "size": "8192\u00b3",
+    "CUTLASS NVFP4 TFLOPS": 356.844
+  }
+]

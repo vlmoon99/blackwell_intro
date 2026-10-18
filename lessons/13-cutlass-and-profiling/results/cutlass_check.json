@@ -1,0 +1,12 @@
+[
+  {
+    "kernel": "CUTLASS NVFP4",
+    "check": "vs CPU reference GEMM, 1024\u00b3",
+    "result": "Passed"
+  },
+  {
+    "kernel": "CUTLASS MXFP4",
+    "check": "vs CPU reference GEMM, 1024\u00b3",
+    "result": "Passed"
+  }
+]
