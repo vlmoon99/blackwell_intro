@@ -88,6 +88,7 @@ common/bench.py     timing with CUDA events, power sampling, result tables
 common/formats.py   FP4 / NVFP4 / MX formats written out by hand
 lessons/NN-name/    README.md + scripts + results/ (measured tables and charts)
 PLAN.md             how this series was planned and why
+PROGRESS.md         what is done, what is next, how to resume
 ```
 
 ## Hardware used
