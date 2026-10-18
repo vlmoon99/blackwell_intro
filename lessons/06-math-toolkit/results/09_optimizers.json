@@ -1,0 +1,86 @@
+[
+  {
+    "optimizer": "SGD",
+    "lr": "0.00024 (= 0.25/\u03bbmax)",
+    "steps to target": 4150,
+    "final gap": "7.17e-01"
+  },
+  {
+    "optimizer": "SGD",
+    "lr": "0.00049 (= 0.50/\u03bbmax)",
+    "steps to target": 2080,
+    "final gap": "7.16e-01"
+  },
+  {
+    "optimizer": "SGD",
+    "lr": "0.00098 (= 1.00/\u03bbmax)",
+    "steps to target": 1060,
+    "final gap": "6.90e-01"
+  },
+  {
+    "optimizer": "SGD",
+    "lr": "0.0019 (= 1.90/\u03bbmax)",
+    "steps to target": 570,
+    "final gap": "7.04e-01"
+  },
+  {
+    "optimizer": "SGD",
+    "lr": "0.0024 (= 2.50/\u03bbmax)",
+    "steps to target": "not reached (20000)",
+    "final gap": "diverged"
+  },
+  {
+    "optimizer": "SGD+momentum 0.9",
+    "lr": "9.8e-05 (= 0.10/\u03bbmax)",
+    "steps to target": 1030,
+    "final gap": "7.13e-01"
+  },
+  {
+    "optimizer": "SGD+momentum 0.9",
+    "lr": "0.00049 (= 0.50/\u03bbmax)",
+    "steps to target": 230,
+    "final gap": "6.13e-01"
+  },
+  {
+    "optimizer": "SGD+momentum 0.9",
+    "lr": "0.00098 (= 1.00/\u03bbmax)",
+    "steps to target": 160,
+    "final gap": "6.62e-01"
+  },
+  {
+    "optimizer": "SGD+momentum 0.9",
+    "lr": "0.002 (= 2.00/\u03bbmax)",
+    "steps to target": "not reached (20000)",
+    "final gap": "diverged"
+  },
+  {
+    "optimizer": "SGD+momentum 0.9",
+    "lr": "0.0029 (= 3.00/\u03bbmax)",
+    "steps to target": "not reached (20000)",
+    "final gap": "diverged"
+  },
+  {
+    "optimizer": "AdamW",
+    "lr": "0.003 (no \u03bb link)",
+    "steps to target": 1850,
+    "final gap": "7.19e-01"
+  },
+  {
+    "optimizer": "AdamW",
+    "lr": "0.01 (no \u03bb link)",
+    "steps to target": 590,
+    "final gap": "6.79e-01"
+  },
+  {
+    "optimizer": "AdamW",
+    "lr": "0.03 (no \u03bb link)",
+    "steps to target": 190,
+    "final gap": "4.92e-01"
+  },
+  {
+    "optimizer": "AdamW",
+    "lr": "0.1 (no \u03bb link)",
+    "steps to target": 90,
+    "final gap": "4.79e-01"
+  }
+]

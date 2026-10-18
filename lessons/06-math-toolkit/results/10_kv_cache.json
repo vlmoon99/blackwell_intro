@@ -1,0 +1,29 @@
+[
+  {
+    "model": "Qwen3-8B",
+    "KV bytes/token": "144 KiB",
+    "KV per 1k tokens": "0.147 GB",
+    "KV per 32k sequence": "4.83 GB",
+    "free after NVFP4 weights": "110 GB",
+    "max 32k seqs (BF16 KV)": 22,
+    "max 32k seqs (FP8 KV)": 45
+  },
+  {
+    "model": "Qwen3-30B-A3B",
+    "KV bytes/token": "96 KiB",
+    "KV per 1k tokens": "0.098 GB",
+    "KV per 32k sequence": "3.22 GB",
+    "free after NVFP4 weights": "98 GB",
+    "max 32k seqs (BF16 KV)": 30,
+    "max 32k seqs (FP8 KV)": 60
+  },
+  {
+    "model": "Llama-3-70B",
+    "KV bytes/token": "320 KiB",
+    "KV per 1k tokens": "0.328 GB",
+    "KV per 32k sequence": "10.74 GB",
+    "free after NVFP4 weights": "75 GB",
+    "max 32k seqs (BF16 KV)": 7,
+    "max 32k seqs (FP8 KV)": 14
+  }
+]

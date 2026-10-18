@@ -1,0 +1,74 @@
+[
+  {
+    "batch M (tokens)": 1,
+    "time (measured)": "29.35 ms",
+    "GB/s (measured)": "101",
+    "TFLOPS (measured)": "0.1",
+    "tokens/s if W were the whole model": "34",
+    "roofline prediction": "13.61 ms",
+    "bound": "memory"
+  },
+  {
+    "batch M (tokens)": 8,
+    "time (measured)": "21.75 ms",
+    "GB/s (measured)": "136",
+    "TFLOPS (measured)": "1.1",
+    "tokens/s if W were the whole model": "368",
+    "roofline prediction": "13.63 ms",
+    "bound": "memory"
+  },
+  {
+    "batch M (tokens)": 32,
+    "time (measured)": "27.00 ms",
+    "GB/s (measured)": "110",
+    "TFLOPS (measured)": "3.5",
+    "tokens/s if W were the whole model": "1,185",
+    "roofline prediction": "13.71 ms",
+    "bound": "memory"
+  },
+  {
+    "batch M (tokens)": 128,
+    "time (measured)": "29.18 ms",
+    "GB/s (measured)": "104",
+    "TFLOPS (measured)": "13.0",
+    "tokens/s if W were the whole model": "4,386",
+    "roofline prediction": "14.04 ms",
+    "bound": "memory"
+  },
+  {
+    "batch M (tokens)": 256,
+    "time (measured)": "41.43 ms",
+    "GB/s (measured)": "76",
+    "TFLOPS (measured)": "18.2",
+    "tokens/s if W were the whole model": "6,179",
+    "roofline prediction": "14.47 ms",
+    "bound": "memory"
+  },
+  {
+    "batch M (tokens)": 512,
+    "time (measured)": "38.61 ms",
+    "GB/s (measured)": "86",
+    "TFLOPS (measured)": "39.2",
+    "tokens/s if W were the whole model": "13,261",
+    "roofline prediction": "18.00 ms",
+    "bound": "compute"
+  },
+  {
+    "batch M (tokens)": 1024,
+    "time (measured)": "200.13 ms",
+    "GB/s (measured)": "18",
+    "TFLOPS (measured)": "15.1",
+    "tokens/s if W were the whole model": "5,117",
+    "roofline prediction": "36.00 ms",
+    "bound": "compute"
+  },
+  {
+    "batch M (tokens)": 2048,
+    "time (measured)": "125.42 ms",
+    "GB/s (measured)": "35",
+    "TFLOPS (measured)": "48.2",
+    "tokens/s if W were the whole model": "16,330",
+    "roofline prediction": "71.99 ms",
+    "bound": "compute"
+  }
+]

@@ -1,0 +1,29 @@
+[
+  {
+    "model": "Qwen3-8B",
+    "attention": "1.51 B",
+    "MLP / experts": "5.44 B",
+    "embed + LM head": "1.24 B",
+    "total (computed)": "8.19 B",
+    "active / token": "8.19 B",
+    "published": "8.2B"
+  },
+  {
+    "model": "Qwen3-30B-A3B",
+    "attention": "0.91 B",
+    "MLP / experts": "29.00 B",
+    "embed + LM head": "0.62 B",
+    "total (computed)": "30.53 B",
+    "active / token": "3.35 B",
+    "published": "30.5B total / 3.3B active"
+  },
+  {
+    "model": "Llama-3-70B",
+    "attention": "12.08 B",
+    "MLP / experts": "56.37 B",
+    "embed + LM head": "2.10 B",
+    "total (computed)": "70.55 B",
+    "active / token": "70.55 B",
+    "published": "70.6B"
+  }
+]

@@ -1,0 +1,32 @@
+[
+  {
+    "batch B": 8,
+    "|g_B - g| (mean of 200)": "986.093",
+    "relative to |g|": "2.438",
+    "predicted c/sqrt(B)": "986.093"
+  },
+  {
+    "batch B": 32,
+    "|g_B - g| (mean of 200)": "498.561",
+    "relative to |g|": "1.233",
+    "predicted c/sqrt(B)": "493.046"
+  },
+  {
+    "batch B": 128,
+    "|g_B - g| (mean of 200)": "255.012",
+    "relative to |g|": "0.631",
+    "predicted c/sqrt(B)": "246.523"
+  },
+  {
+    "batch B": 512,
+    "|g_B - g| (mean of 200)": "127.148",
+    "relative to |g|": "0.314",
+    "predicted c/sqrt(B)": "123.262"
+  },
+  {
+    "batch B": 2048,
+    "|g_B - g| (mean of 200)": "64.027",
+    "relative to |g|": "0.158",
+    "predicted c/sqrt(B)": "61.631"
+  }
+]

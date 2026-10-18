@@ -1,0 +1,38 @@
+[
+  {
+    "job": "TTFT, Qwen3-8B, 4k-token prompt",
+    "format": "BF16",
+    "FLOPs": "6.71\u00d710^13",
+    "time at 50% MFU": "1.60 s"
+  },
+  {
+    "job": "TTFT, Qwen3-8B, 4k-token prompt",
+    "format": "NVFP4",
+    "FLOPs": "6.71\u00d710^13",
+    "time at 50% MFU": "0.45 s"
+  },
+  {
+    "job": "TTFT, Qwen3-30B-A3B, 4k-token prompt",
+    "format": "NVFP4",
+    "FLOPs": "2.75\u00d710^13",
+    "time at 50% MFU": "0.19 s"
+  },
+  {
+    "job": "Pre-train 0.6B from scratch, Chinchilla 12B tokens (6\u00b7N\u00b7D)",
+    "format": "BF16",
+    "FLOPs": "4.32\u00d710^19",
+    "time at 50% MFU": "11.9 days"
+  },
+  {
+    "job": "Full fine-tune 0.6B on 100M tokens (6\u00b7N\u00b7D)",
+    "format": "BF16",
+    "FLOPs": "3.60\u00d710^17",
+    "time at 50% MFU": "2.4 h"
+  },
+  {
+    "job": "LoRA fine-tune Qwen3-8B on 100M tokens (\u22484\u00b7N\u00b7D)",
+    "format": "BF16",
+    "FLOPs": "3.28\u00d710^18",
+    "time at 50% MFU": "21.7 h"
+  }
+]

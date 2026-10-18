@@ -35,6 +35,6 @@ for name in ["float8_e4m3fn", "float8_e5m2", "float8_e8m0fnu", "float4_e2m1fn_x2
 nvcc = shutil.which("nvcc") or "/usr/local/cuda/bin/nvcc"
 try:
     v = subprocess.run([nvcc, "--version"], capture_output=True, text=True).stdout.strip().splitlines()[-1]
-    print(f"nvcc          : {v}  (needed from Part 4)")
+    print(f"nvcc          : {v}  (needed from Part 5)")
 except FileNotFoundError:
-    print("nvcc          : not found (needed from Part 4, CUDA C++)")
+    print("nvcc          : not found (needed from Part 5, CUDA C++)")

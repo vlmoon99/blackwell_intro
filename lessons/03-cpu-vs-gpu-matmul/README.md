@@ -35,7 +35,7 @@ Full table: [cpu_vs_gpu.md](results/cpu_vs_gpu.md).
 
 - **Many more maths units.** 6,144 CUDA cores at ~2.3 GHz, versus 20 CPU cores, each with a few SIMD units.
 - **Matmul is embarrassingly parallel.** All N² outputs are independent, so 73,728 threads can each work on their own piece.
-- **Reusing data.** Each loaded number of A and B gets used N times. Good kernels (NumPy's BLAS on the CPU, cuBLAS on the GPU) keep tiles of A and B in fast on-chip memory, so the arithmetic intensity is high (lesson 02). You'll write that tiling yourself in lessons 07 and 09.
+- **Reusing data.** Each loaded number of A and B gets used N times. Good kernels (NumPy's BLAS on the CPU, cuBLAS on the GPU) keep tiles of A and B in fast on-chip memory, so the arithmetic intensity is high (lesson 02). You'll write that tiling yourself in lessons 08 and 10.
 
 **Why pure Python is so slow:** every `+` and `*` is a Python object operation. That's ~50 ns of interpreter work for 1 FLOP of real work.
 

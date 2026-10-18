@@ -45,4 +45,4 @@ nvcc          : Build cuda_13.4 ...
 
 - The pyproject pins the PyTorch index to `download.pytorch.org/whl/cu130`, so `uv sync` gets the CUDA build and not the CPU one.
 - `uv` may print `~ nvidia-cusparselt-cu13` on every run. It's a harmless reinstall quirk. Add `-q` to hide it: `uv run -q ...`.
-- Part 4 (CUDA C++) uses the system `nvcc` in `/usr/local/cuda` (13.4 on this machine). Part 6 (quantization tools) runs in separate Docker containers, because those tools pin their own PyTorch versions.
+- Part 5 (CUDA C++) uses the system `nvcc` in `/usr/local/cuda` (13.4 on this machine). Part 7 (quantization tools) runs in separate Docker containers, because those tools pin their own PyTorch versions.

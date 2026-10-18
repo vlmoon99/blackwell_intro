@@ -1,0 +1,117 @@
+{
+  "(a) Low-rank approximation of a 4096\u00d74096 matrix (singular values \u221d i^-0.8)": [
+    {
+      "rank r": 8,
+      "energy kept %": 80.21673560142517,
+      "rel. error \u2016W\u2212W_r\u2016/\u2016W\u2016": 0.444774866104126,
+      "params (B\u00b7A)": 65536,
+      "% of full W": 0.390625
+    },
+    {
+      "rank r": 32,
+      "energy kept %": 91.42060875892639,
+      "rel. error \u2016W\u2212W_r\u2016/\u2016W\u2016": 0.2928534746170044,
+      "params (B\u00b7A)": 262144,
+      "% of full W": 1.5625
+    },
+    {
+      "rank r": 128,
+      "energy kept %": 96.51879668235779,
+      "rel. error \u2016W\u2212W_r\u2016/\u2016W\u2016": 0.18653109669685364,
+      "params (B\u00b7A)": 1048576,
+      "% of full W": 6.25
+    },
+    {
+      "rank r": 512,
+      "energy kept %": 98.76316785812378,
+      "rel. error \u2016W\u2212W_r\u2016/\u2016W\u2016": 0.11118090897798538,
+      "params (B\u00b7A)": 4194304,
+      "% of full W": 25.0
+    },
+    {
+      "rank r": 1024,
+      "energy kept %": 99.35319423675537,
+      "rel. error \u2016W\u2212W_r\u2016/\u2016W\u2016": 0.08039393275976181,
+      "params (B\u00b7A)": 8388608,
+      "% of full W": 50.0
+    },
+    {
+      "rank r": 2048,
+      "energy kept %": 99.74282383918762,
+      "rel. error \u2016W\u2212W_r\u2016/\u2016W\u2016": 0.05069227144122124,
+      "params (B\u00b7A)": 16777216,
+      "% of full W": 100.0
+    }
+  ],
+  "eckart_young_check": {
+    "rank": 128,
+    "measured": 0.28131160140037537,
+    "sqrt(sum dropped s^2)": 0.2814401142982475
+  },
+  "LoRA adapter size: \u0394W = B\u00b7A with B [d_out, r], A [r, d_in]": [
+    {
+      "layer": "Qwen3-8B q_proj 4096\u00d74096",
+      "rank": 8,
+      "LoRA params": 65536,
+      "% of layer": 0.390625
+    },
+    {
+      "layer": "Qwen3-8B q_proj 4096\u00d74096",
+      "rank": 16,
+      "LoRA params": 131072,
+      "% of layer": 0.78125
+    },
+    {
+      "layer": "Qwen3-8B q_proj 4096\u00d74096",
+      "rank": 64,
+      "LoRA params": 524288,
+      "% of layer": 3.125
+    },
+    {
+      "layer": "Qwen3-8B mlp up_proj 12288\u00d74096",
+      "rank": 8,
+      "LoRA params": 131072,
+      "% of layer": 0.2604166666666667
+    },
+    {
+      "layer": "Qwen3-8B mlp up_proj 12288\u00d74096",
+      "rank": 16,
+      "LoRA params": 262144,
+      "% of layer": 0.5208333333333334
+    },
+    {
+      "layer": "Qwen3-8B mlp up_proj 12288\u00d74096",
+      "rank": 64,
+      "LoRA params": 1048576,
+      "% of layer": 2.0833333333333335
+    }
+  ],
+  "(b) 4-bit W\u00b7x (W and X both quantized) with 8 outlier input channels \u00d750": [
+    {
+      "activations X": "plain",
+      "max |x|": 189.2364959716797,
+      "rms x": 2.4522128105163574,
+      "max/rms": 77.16968737792074,
+      "rotation error (fp32)": 0.0,
+      "INT4 per-row W\u00b7x error %": 43.79037320613861,
+      "NVFP4 W\u00b7x error %": 11.781136691570282
+    },
+    {
+      "activations X": "Hadamard-rotated",
+      "max |x|": 11.69663143157959,
+      "rms x": 2.4522128105163574,
+      "max/rms": 4.769827227644511,
+      "rotation error (fp32)": 1.6049432360887295e-06,
+      "INT4 per-row W\u00b7x error %": 20.465627312660217,
+      "NVFP4 W\u00b7x error %": 13.666090369224548
+    }
+  ],
+  "(c) Causal attention: einsum vs F.scaled_dot_product_attention": [
+    {
+      "shape [B,H,S,D]": "[2,8,256,64]",
+      "max |diff|": 1.3113021850585938e-06,
+      "rows of P sum to 1": true,
+      "matmul FLOPs (2 matmuls)": 268435456
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "(a) Hand-written backprop vs torch.autograd (float64)": [
+    {
+      "parameter": "W1",
+      "shape": "(256, 128)",
+      "max |manual \u2212 autograd|": 6.938893903907228e-18,
+      "max |grad|": 0.02499978329134287
+    },
+    {
+      "parameter": "b1",
+      "shape": "(256,)",
+      "max |manual \u2212 autograd|": 3.469446951953614e-18,
+      "max |grad|": 0.018586505901358116
+    },
+    {
+      "parameter": "W2",
+      "shape": "(10, 256)",
+      "max |manual \u2212 autograd|": 2.0816681711721685e-17,
+      "max |grad|": 0.11036649450057082
+    },
+    {
+      "parameter": "b2",
+      "shape": "(10,)",
+      "max |manual \u2212 autograd|": 1.3877787807814457e-17,
+      "max |grad|": 0.0860086533940845
+    }
+  ],
+  "(b) Central difference (L(w+h) \u2212 L(w\u2212h)) / 2h vs autograd": [
+    {
+      "W1 entry": "(0, 0)",
+      "h": 0.01,
+      "autograd": -0.006104905377900889,
+      "central diff": -0.006104838961751291,
+      "rel. diff": 1.087914480028841e-05
+    },
+    {
+      "W1 entry": "(0, 0)",
+      "h": 0.0001,
+      "autograd": -0.006104905377900889,
+      "central diff": -0.006104905370118985,
+      "rel. diff": 1.2746969820812091e-09
+    },
+    {
+      "W1 entry": "(0, 0)",
+      "h": 1e-06,
+      "autograd": -0.006104905377900889,
+      "central diff": -0.006104905247994452,
+      "rel. diff": 2.1279025493190505e-08
+    },
+    {
+      "W1 entry": "(17, 5)",
+      "h": 0.01,
+      "autograd": 0.00019528176531091734,
+      "central diff": 0.0001951702857105886,
+      "rel. diff": 0.0005708653859783818
+    },
+    {
+      "W1 entry": "(17, 5)",
+      "h": 0.0001,
+      "autograd": 0.00019528176531091734,
+      "central diff": 0.00019528175521088542,
+      "rel. diff": 5.17203022301734e-08
+    },
+    {
+      "W1 entry": "(17, 5)",
+      "h": 1e-06,
+      "autograd": 0.00019528176531091734,
+      "central diff": 0.00019528156869341728,
+      "rel. diff": 1.0068400382693423e-06
+    },
+    {
+      "W1 entry": "(100, 127)",
+      "h": 0.01,
+      "autograd": 0.0075846995815850695,
+      "central diff": 0.00758471664261684,
+      "rel. diff": 2.2494011248555146e-06
+    },
+    {
+      "W1 entry": "(100, 127)",
+      "h": 0.0001,
+      "autograd": 0.0075846995815850695,
+      "central diff": 0.007584699583951249,
+      "rel. diff": 3.1196743861157603e-10
+    },
+    {
+      "W1 entry": "(100, 127)",
+      "h": 1e-06,
+      "autograd": 0.0075846995815850695,
+      "central diff": 0.007584699313056831,
+      "rel. diff": 3.540393865557891e-08
+    }
+  ],
+  "(c) Quantizing a trained model's weights: measured loss increase vs Taylor (\u2016g\u2016 = 6.6e-08 at the optimum)": [
+    {
+      "grid step \u0394": 0.5,
+      "\u2016\u03b4\u2016": 1.6398749383006226,
+      "measured \u0394L": 0.06256211139634138,
+      "g\u1d40\u03b4 (1st order)": 1.2976935433589466e-08,
+      "\u00bd\u03b4\u1d40H\u03b4 (2nd order)": 0.0628507508121588,
+      "predicted / measured": 1.0046138531182904
+    },
+    {
+      "grid step \u0394": 0.25,
+      "\u2016\u03b4\u2016": 0.797500426759636,
+      "measured \u0394L": 0.017107701864612412,
+      "g\u1d40\u03b4 (1st order)": 4.880587978560445e-09,
+      "\u00bd\u03b4\u1d40H\u03b4 (2nd order)": 0.017135879518000132,
+      "predicted / measured": 1.0016473594290298
+    },
+    {
+      "grid step \u0394": 0.1,
+      "\u2016\u03b4\u2016": 0.32991228626123886,
+      "measured \u0394L": 0.003287682677830528,
+      "g\u1d40\u03b4 (1st order)": -2.9054734211121404e-10,
+      "\u00bd\u03b4\u1d40H\u03b4 (2nd order)": 0.003311397158750151,
+      "predicted / measured": 1.0072130411283882
+    },
+    {
+      "grid step \u0394": 0.05,
+      "\u2016\u03b4\u2016": 0.155581016563956,
+      "measured \u0394L": 0.0007476647203342179,
+      "g\u1d40\u03b4 (1st order)": -5.144385025510756e-10,
+      "\u00bd\u03b4\u1d40H\u03b4 (2nd order)": 0.0007476340103587497,
+      "predicted / measured": 0.9999582374116077
+    },
+    {
+      "grid step \u0394": 0.02,
+      "\u2016\u03b4\u2016": 0.06583676830236515,
+      "measured \u0394L": 0.00011959405231853903,
+      "g\u1d40\u03b4 (1st order)": 1.2327975904814174e-11,
+      "\u00bd\u03b4\u1d40H\u03b4 (2nd order)": 0.00011960107774510497,
+      "predicted / measured": 1.00005884702797
+    }
+  ],
+  "(d) Same-size weight error, different cost (\u03bb_max/\u03bb_min of H = 11165)": [
+    {
+      "error direction (\u2016\u03b4\u2016 = 0.01)": "top eigenvector (\u03bb_max)",
+      "output error \u03a3(\u03b4\u00b7x)\u00b2": 0.2187217046207591,
+      "\u00bd\u03b4\u1d40H\u03b4": 0.21872170462075902
+    },
+    {
+      "error direction (\u2016\u03b4\u2016 = 0.01)": "random direction",
+      "output error \u03a3(\u03b4\u00b7x)\u00b2": 0.020609612858455306,
+      "\u00bd\u03b4\u1d40H\u03b4": 0.020609612858455306
+    },
+    {
+      "error direction (\u2016\u03b4\u2016 = 0.01)": "bottom eigenvector (\u03bb_min)",
+      "output error \u03a3(\u03b4\u00b7x)\u00b2": 1.9589563990344266e-05,
+      "\u00bd\u03b4\u1d40H\u03b4": 1.9589563990344263e-05
+    }
+  ],
+  "(e) Gradient of round(x): plain vs straight-through estimator": [
+    {
+      "x": "[0.3, 1.6, -2.4]",
+      "d round/dx (autograd)": "[0.0, 0.0, 0.0]",
+      "STE gradient": "[1.0, 1.0, 1.0]"
+    }
+  ]
+}

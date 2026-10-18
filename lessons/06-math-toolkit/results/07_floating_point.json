@@ -1,0 +1,217 @@
+{
+  "(a) Range vs precision of every format": [
+    {
+      "format": "FP32",
+      "bits": "32",
+      "max": "3.4e+38",
+      "min normal": "1.18e-38",
+      "eps (1 ULP at 1.0)": "1.19e-07",
+      "decimal digits": "6.9",
+      "typical use": "master weights, optimizer state, accumulators"
+    },
+    {
+      "format": "TF32",
+      "bits": "19 (in 32)",
+      "max": "3.4e+38",
+      "min normal": "1.18e-38",
+      "eps (1 ULP at 1.0)": "0.000977",
+      "decimal digits": "3.0",
+      "typical use": "FP32 matmuls on tensor cores (input rounding only)"
+    },
+    {
+      "format": "FP16",
+      "bits": "16",
+      "max": "6.55e+04",
+      "min normal": "6.1e-05",
+      "eps (1 ULP at 1.0)": "0.000977",
+      "decimal digits": "3.0",
+      "typical use": "inference activations; training needs loss scaling"
+    },
+    {
+      "format": "BF16",
+      "bits": "16",
+      "max": "3.39e+38",
+      "min normal": "1.18e-38",
+      "eps (1 ULP at 1.0)": "0.00781",
+      "decimal digits": "2.1",
+      "typical use": "default for training + inference (FP32 range)"
+    },
+    {
+      "format": "FP8 E4M3",
+      "bits": "8",
+      "max": "448",
+      "min normal": "0.0156",
+      "eps (1 ULP at 1.0)": "0.125",
+      "decimal digits": "0.9",
+      "typical use": "weights + activations (more precision)"
+    },
+    {
+      "format": "FP8 E5M2",
+      "bits": "8",
+      "max": "5.73e+04",
+      "min normal": "6.1e-05",
+      "eps (1 ULP at 1.0)": "0.25",
+      "decimal digits": "0.6",
+      "typical use": "gradients (more range)"
+    },
+    {
+      "format": "FP6 E2M3",
+      "bits": "6",
+      "max": "7.5",
+      "min normal": "1",
+      "eps (1 ULP at 1.0)": "0.125",
+      "decimal digits": "0.9",
+      "typical use": "MXFP6 weights/activations"
+    },
+    {
+      "format": "FP6 E3M2",
+      "bits": "6",
+      "max": "28",
+      "min normal": "0.25",
+      "eps (1 ULP at 1.0)": "0.25",
+      "decimal digits": "0.6",
+      "typical use": "MXFP6, more range"
+    },
+    {
+      "format": "FP4 E2M1",
+      "bits": "4",
+      "max": "6",
+      "min normal": "1",
+      "eps (1 ULP at 1.0)": "0.5",
+      "decimal digits": "0.3",
+      "typical use": "NVFP4 / MXFP4 elements, only with block scales"
+    },
+    {
+      "format": "E8M0",
+      "bits": "8",
+      "max": "1.7e+38",
+      "min normal": "5.88e-39",
+      "eps (1 ULP at 1.0)": "1 (\u00d72 steps)",
+      "decimal digits": "0",
+      "typical use": "MX block scale: power of two only"
+    }
+  ],
+  "(a2) Every value a tiny float can hold": [
+    {
+      "format": "FP4 E2M1",
+      "non-negative values": "0, 0.5, 1, 1.5, 2, 3, 4, 6",
+      "distinct finite values": "15"
+    },
+    {
+      "format": "FP8 E4M3",
+      "non-negative values": "127 values, 0 \u2026 448",
+      "distinct finite values": "253 (+2 NaN codes, no inf)"
+    },
+    {
+      "format": "FP8 E5M2",
+      "non-negative values": "0 \u2026 57344",
+      "distinct finite values": "247 (+2 inf, 6 NaN codes)"
+    }
+  ],
+  "(a3) Rounding and overflow": [
+    {
+      "test": "1 + 2^-9 \u2192 BF16, round-to-nearest-even (mean of 1M)",
+      "result": "1.000000",
+      "exact": "1.001953"
+    },
+    {
+      "test": "1 + 2^-9 \u2192 BF16, stochastic rounding (mean of 1M)",
+      "result": "1.001958",
+      "exact": "1.001953"
+    },
+    {
+      "test": "500 and 1e6 \u2192 FP8 E4M3 (PyTorch cast saturates)",
+      "result": "[448.0, 448.0]",
+      "exact": "max is 448"
+    },
+    {
+      "test": "1e6 \u2192 FP8 E5M2 (cast)",
+      "result": "[inf]",
+      "exact": "max is 57344"
+    },
+    {
+      "test": "1e6 \u2192 FP16 (cast)",
+      "result": "inf",
+      "exact": "max is 65504"
+    }
+  ],
+  "(b) Summing many numbers: accumulator precision matters": [
+    {
+      "method (1M numbers in U(0,1), 1000 lanes \u00d7 1000 adds)": "BF16 running sum, BF16 accumulator",
+      "sum": "256,000.00",
+      "relative error": "4.88e-01"
+    },
+    {
+      "method (1M numbers in U(0,1), 1000 lanes \u00d7 1000 adds)": "BF16 inputs, FP32 accumulator (tensor-core style)",
+      "sum": "499,789.01",
+      "relative error": "1.09e-09"
+    },
+    {
+      "method (1M numbers in U(0,1), 1000 lanes \u00d7 1000 adds)": "FP32 running sum",
+      "sum": "499,790.62",
+      "relative error": "2.74e-08"
+    },
+    {
+      "method (1M numbers in U(0,1), 1000 lanes \u00d7 1000 adds)": "FP32 running sum, Kahan compensated",
+      "sum": "499,790.64",
+      "relative error": "4.10e-10"
+    },
+    {
+      "method (1M numbers in U(0,1), 1000 lanes \u00d7 1000 adds)": "FP32 torch.sum (tree reduction)",
+      "sum": "499,790.62",
+      "relative error": "2.23e-08"
+    },
+    {
+      "method (1M numbers in U(0,1), 1000 lanes \u00d7 1000 adds)": "FP64 torch.sum (reference)",
+      "sum": "499,790.64",
+      "relative error": "0.00e+00"
+    }
+  ],
+  "(c) Softmax: overflow and the online trick": [
+    {
+      "case": "FP16 naive exp(x)/\u03a3exp(x), x = [10, 12, 15]",
+      "result": "[0.0, nan, nan]",
+      "note": "exp(12) = inf > 65504 \u2192 inf/inf = NaN"
+    },
+    {
+      "case": "FP16 safe exp(x \u2212 max)/\u03a3",
+      "result": "[0.0064, 0.0471, 0.9463]",
+      "note": "max |err| vs FP64 = 2.1e-04"
+    },
+    {
+      "case": "online softmax, 32 chunks of 1024 vs full softmax (FP32)",
+      "result": "",
+      "note": "max |diff| = 1.5e-08"
+    }
+  ],
+  "(d) Order changes the answer": [
+    {
+      "expression": "(1e8 + \u22121e8) + 1",
+      "FP32 result": "1"
+    },
+    {
+      "expression": "1e8 + (\u22121e8 + 1)",
+      "FP32 result": "0"
+    },
+    {
+      "expression": "10M randn: torch.sum",
+      "FP32 result": "3912.350586"
+    },
+    {
+      "expression": "10M randn: sum of 1000 chunks",
+      "FP32 result": "3912.350830"
+    },
+    {
+      "expression": "10M randn: sum of reversed",
+      "FP32 result": "3912.350586"
+    },
+    {
+      "expression": "10M randn: sum after random shuffle",
+      "FP32 result": "3912.351074"
+    },
+    {
+      "expression": "10M randn: FP64 reference",
+      "FP32 result": "3912.351096"
+    }
+  ]
+}

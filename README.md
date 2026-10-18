@@ -1,6 +1,6 @@
 # Blackwell Intro
 
-A hands-on introduction to NVIDIA Blackwell, run on a **DGX Spark (GB10)**. It starts from a plain matrix multiplication and works down to tensor-core instructions, then up to NVFP4 quantization of open-weight LLMs and building your own quantization recipe.
+A hands-on introduction to NVIDIA Blackwell, run on a **DGX Spark (GB10)**. It starts from a plain matrix multiplication and works down to tensor-core instructions, then up to NVFP4 quantization of open-weight LLMs, building your own quantization recipe, custom inference, training and fine-tuning, and finally two Sparks working together.
 
 Every lesson is a short README plus scripts you can run. **Every number in this repo was measured on a real DGX Spark**, except spec-sheet numbers, which are marked.
 
@@ -26,27 +26,48 @@ But memory bandwidth is only ~217 GB/s ([lesson 02](lessons/02-roofline/)). Chat
 | 03 | [CPU vs GPU matmul](lessons/03-cpu-vs-gpu-matmul/) | A | ✅ |
 | 04 | [Precision ladder](lessons/04-precision-ladder/): FP32 → BF16 → FP8 → NVFP4 | A | ✅ |
 | 05 | [GB10 vs A100 / H100 / B200](lessons/05-vs-previous-gens/) | A | ✅ |
-| **Part 3 · Triton** ||||
-| 06 | First Triton kernel | B | ⏳ |
-| 07 | Tiled matmul in Triton vs cuBLAS | B | ⏳ |
-| 08 | FP8 and block-scaled FP4 in Triton (`tl.dot_scaled`) | B | ⏳ |
-| **Part 4 · CUDA C++** ||||
-| 09 | Naive CUDA matmul → shared-memory tiling | C | ⏳ |
-| 10 | Tensor cores by hand: WMMA → `mma.sync` PTX | C | ⏳ |
-| 11 | The FP4 block-scaled MMA instruction (`kind::mxf4nvf4`) | C | ⏳ |
-| 12 | CUTLASS NVFP4 GEMM + profiling with Nsight Compute | C | ⏳ |
-| **Part 5 · Business** ||||
-| 13 | Why NVIDIA is so expensive | – | ⏳ |
-| **Part 6 · Quantization** ||||
-| 14 | Number formats by hand: INT8, FP8, MXFP4, NVFP4 | A | ⏳ |
-| 15 | Why fewer bytes = faster tokens | A | ⏳ |
-| 16 | Quantize a model with NVIDIA ModelOpt | A | ⏳ |
-| 17 | Quantize with llm-compressor (+ GPTQ) | A | ⏳ |
-| 18 | Evaluation harness: KL divergence, perplexity, tasks, speed | A | ⏳ |
-| 19 | **Your own recipe**: layer sensitivity, mixed precision, calibration | A | ⏳ |
-| 20 | Shootout: NVFP4 vs FP8 vs EXL3 vs MXFP4 | A | ⏳ |
-| 21 | (optional) Publish to Hugging Face | – | ⏳ |
-| Bonus | Two Sparks over the CX7 link (tensor parallel) | – | ⏳ |
+| **Part 3 · Math toolkit** ||||
+| 06 | [Math refresher](lessons/06-math-toolkit/): linear algebra, calculus, ODEs, probability, statistics, information theory, floating point, quantization, optimization, napkin maths | A | ✅ |
+| **Part 4 · Triton** ||||
+| 07 | First Triton kernel | B | ⏳ |
+| 08 | Tiled matmul in Triton vs cuBLAS | B | ⏳ |
+| 09 | FP8 and block-scaled FP4 in Triton (`tl.dot_scaled`) | B | ⏳ |
+| **Part 5 · CUDA C++** ||||
+| 10 | Naive CUDA matmul → shared-memory tiling | C | ⏳ |
+| 11 | Tensor cores by hand: WMMA → `mma.sync` PTX | C | ⏳ |
+| 12 | The FP4 block-scaled MMA instruction (`kind::mxf4nvf4`) | C | ⏳ |
+| 13 | CUTLASS NVFP4 GEMM + profiling with Nsight Compute | C | ⏳ |
+| **Part 6 · Business** ||||
+| 14 | Why NVIDIA is so expensive | – | ⏳ |
+| **Part 7 · Quantization** ||||
+| 15 | Number formats by hand: INT8, FP8, MXFP4, NVFP4 | A | ⏳ |
+| 16 | Why fewer bytes = faster tokens | A | ⏳ |
+| 17 | Quantize a model with NVIDIA ModelOpt | A | ⏳ |
+| 18 | Quantize with llm-compressor (+ GPTQ) | A | ⏳ |
+| 19 | Evaluation harness: KL divergence, perplexity, tasks, speed | A | ⏳ |
+| 20 | **Your own recipe**: layer sensitivity, mixed precision, calibration | A | ⏳ |
+| 21 | Shootout: NVFP4 vs FP8 vs EXL3 vs MXFP4 | A | ⏳ |
+| 22 | (optional) Publish to Hugging Face | – | ⏳ |
+| **Part 8 · Custom inference** ||||
+| 23 | An inference engine from scratch: decode loop, KV cache, sampling | A | ⏳ |
+| 24 | Attention kernels: FlashAttention (online softmax), paged KV cache | B | ⏳ |
+| 25 | Serving engines on GB10: vLLM, SGLang, TensorRT-LLM, llama.cpp | A | ⏳ |
+| 26 | Batching and throughput: prefill vs decode, concurrency curves | A | ⏳ |
+| 27 | Speculative decoding: draft models, EAGLE, MTP | A | ⏳ |
+| **Part 9 · Training and fine-tuning** ||||
+| 28 | Train a tiny GPT from scratch, measure MFU | A | ⏳ |
+| 29 | Memory in practice: full fine-tune vs LoRA vs QLoRA on 128 GB | A | ⏳ |
+| 30 | LoRA fine-tune Qwen3-8B on your own data + evaluation | A | ⏳ |
+| 31 | Low-precision training: FP8 and NVFP4 | A/B | ⏳ |
+| 32 | Recover quantization loss: QAT and distillation | A | ⏳ |
+| 33 | Preference and RL tuning: DPO, GRPO | A | ⏳ |
+| **Part 10 · Beyond LLMs** ||||
+| 34 | Diffusion (image/video), embeddings, speech on the Spark | A | ⏳ |
+| **Part 11 · Two Sparks** ||||
+| 35 | The CX7 link: NCCL bandwidth and latency between two Sparks | A | ⏳ |
+| 36 | Tensor and pipeline parallel inference: when 2 Sparks beat 1 | A | ⏳ |
+| 37 | Distributed training and fine-tuning: DDP, FSDP | A | ⏳ |
+| 38 | Capstone: the biggest model across two Sparks, with your own recipe | A | ⏳ |
 
 Levels: **A** = PyTorch only · **B** = Triton (Python-like GPU kernels) · **C** = CUDA C++ / PTX.
 

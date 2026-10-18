@@ -57,11 +57,11 @@ max tokens/s ≈ 217 GB/s / bytes of weights read per token
   MoE with 3B active params, NVFP4 (~1.7 GB read per token) -> ~100+ tok/s
 ```
 
-This is why **quantization (Part 6) makes chat faster on a Spark**: fewer bytes per weight means fewer bytes to read per token. It's also why MoE models (only a few "experts" active per token) run so well on it.
+This is why **quantization (Part 7) makes chat faster on a Spark**: fewer bytes per weight means fewer bytes to read per token. It's also why MoE models (only a few "experts" active per token) run so well on it.
 
 ## Go deeper
 
 - **Why the copy test measures both read and write:** `dst.copy_(src)` reads 4 GiB and writes 4 GiB, so we count 8 GiB. The `sum` test only reads.
 - **Why 75-85% of spec:** DRAM loses time switching rows and between reads and writes, and the memory controller needs many requests in flight. Nobody reaches 100%.
 - **Why the dots bend before the ridge:** near M = 256-1024 the matmul kernel isn't perfectly efficient at either limit. cuBLAS picks different tile shapes for different M.
-- **Roofline model:** the original paper is Williams, Waterman and Patterson (2009), *"Roofline: an insightful visual performance model"*. Nsight Compute (lesson 12) draws a roofline for any kernel you profile.
+- **Roofline model:** the original paper is Williams, Waterman and Patterson (2009), *"Roofline: an insightful visual performance model"*. Nsight Compute (lesson 13) draws a roofline for any kernel you profile.

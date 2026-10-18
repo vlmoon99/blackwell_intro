@@ -1,0 +1,17 @@
+{
+  "bandwidth_GBps_measured": 217.0,
+  "peak_TFLOPS_measured": {
+    "BF16": 84.0,
+    "FP8": 167.0,
+    "NVFP4": 296.0
+  },
+  "bytes_per_param": {
+    "BF16": 2.0,
+    "FP8": 1.0,
+    "NVFP4": 0.5625
+  },
+  "usable_GB_assumed": 115.0,
+  "allreduce_latency_us_assumed": 20.0,
+  "link_GBps_spec": 25.0,
+  "crossover_batch_bf16": 387.0967741935484
+}

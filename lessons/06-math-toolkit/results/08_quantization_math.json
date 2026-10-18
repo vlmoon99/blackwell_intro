@@ -1,0 +1,201 @@
+{
+  "(a) Rounding noise: measured MSE vs \u0394\u00b2/12 (per-tensor absmax)": [
+    {
+      "data": "uniform U(\u22121,1)",
+      "bits": "8",
+      "step \u0394": "0.0079",
+      "predicted MSE \u0394\u00b2/12": "5.167e-06",
+      "measured MSE": "5.165e-06",
+      "measured/predicted": "1.00",
+      "SNR dB": "48.1"
+    },
+    {
+      "data": "uniform U(\u22121,1)",
+      "bits": "4",
+      "step \u0394": "0.1429",
+      "predicted MSE \u0394\u00b2/12": "1.701e-03",
+      "measured MSE": "1.701e-03",
+      "measured/predicted": "1.00",
+      "SNR dB": "22.9"
+    },
+    {
+      "data": "normal N(0,1)",
+      "bits": "8",
+      "step \u0394": "0.0419",
+      "predicted MSE \u0394\u00b2/12": "1.460e-04",
+      "measured MSE": "1.459e-04",
+      "measured/predicted": "1.00",
+      "SNR dB": "38.4"
+    },
+    {
+      "data": "normal N(0,1)",
+      "bits": "4",
+      "step \u0394": "0.7594",
+      "predicted MSE \u0394\u00b2/12": "4.806e-02",
+      "measured MSE": "4.805e-02",
+      "measured/predicted": "1.00",
+      "SNR dB": "13.2"
+    }
+  ],
+  "(b) INT4 on heavy-tailed weights (Student-t, \u03bd=4, 4096\u00d74096): smaller groups, less error": [
+    {
+      "INT4 granularity (FP16 scale)": "per-tensor",
+      "bits / weight": "4.000",
+      "relative error": "0.9669"
+    },
+    {
+      "INT4 granularity (FP16 scale)": "per-channel (4096)",
+      "bits / weight": "4.004",
+      "relative error": "0.4340"
+    },
+    {
+      "INT4 granularity (FP16 scale)": "group 128",
+      "bits / weight": "4.125",
+      "relative error": "0.1928"
+    },
+    {
+      "INT4 granularity (FP16 scale)": "group 64",
+      "bits / weight": "4.250",
+      "relative error": "0.1601"
+    },
+    {
+      "INT4 granularity (FP16 scale)": "group 32",
+      "bits / weight": "4.500",
+      "relative error": "0.1314"
+    },
+    {
+      "INT4 granularity (FP16 scale)": "group 16",
+      "bits / weight": "5.000",
+      "relative error": "0.1058"
+    }
+  ],
+  "(c) Clipping: INT4 per-channel, MSE relative to plain absmax (lower is better)": [
+    {
+      "data": "normal",
+      "clip ratio": "1.0",
+      "MSE vs no clipping": "1.000"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.9",
+      "MSE vs no clipping": "0.812"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.8",
+      "MSE vs no clipping": "0.654"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.7",
+      "MSE vs no clipping": "0.551"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.6",
+      "MSE vs no clipping": "0.573"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.5",
+      "MSE vs no clipping": "0.903"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.4",
+      "MSE vs no clipping": "1.955"
+    },
+    {
+      "data": "normal",
+      "clip ratio": "0.3",
+      "MSE vs no clipping": "4.566"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "1.0",
+      "MSE vs no clipping": "1.000"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.9",
+      "MSE vs no clipping": "0.843"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.8",
+      "MSE vs no clipping": "0.697"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.7",
+      "MSE vs no clipping": "0.565"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.6",
+      "MSE vs no clipping": "0.454"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.5",
+      "MSE vs no clipping": "0.372"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.4",
+      "MSE vs no clipping": "0.334"
+    },
+    {
+      "data": "heavy-tailed",
+      "clip ratio": "0.3",
+      "MSE vs no clipping": "0.378"
+    }
+  ],
+  "(c) best clip": {
+    "normal": 0.7,
+    "heavy-tailed": 0.4
+  },
+  "(d) Relative error: integer vs float 4-bit grids": [
+    {
+      "data": "uniform",
+      "INT4 g16 + FP8 scale (4.5 b)": "0.0662",
+      "NVFP4 (4.5 b)": "0.1016",
+      "MXFP4 (4.25 b)": "0.1441",
+      "INT4 per-channel (4 b)": "0.0714"
+    },
+    {
+      "data": "normal",
+      "INT4 g16 + FP8 scale (4.5 b)": "0.0863",
+      "NVFP4 (4.5 b)": "0.0951",
+      "MXFP4 (4.25 b)": "0.1150",
+      "INT4 per-channel (4 b)": "0.1570"
+    },
+    {
+      "data": "heavy-tailed (t, \u03bd=4)",
+      "INT4 g16 + FP8 scale (4.5 b)": "0.1072",
+      "NVFP4 (4.5 b)": "0.0918",
+      "MXFP4 (4.25 b)": "0.1314",
+      "INT4 per-channel (4 b)": "0.4340"
+    }
+  ],
+  "(e) GPTQ-lite vs round-to-nearest on a 512\u00d7512 layer (held-out inputs)": [
+    {
+      "bits (group 128)": "4",
+      "weight error RTN": "0.1175",
+      "weight error GPTQ": "0.2213",
+      "output error RTN \u2016WX\u2212\u0174X\u2016/\u2016WX\u2016": "0.1164",
+      "output error GPTQ": "0.0955",
+      "output error GPTQ act-order": "0.0811",
+      "best gain vs RTN": "1.44\u00d7"
+    },
+    {
+      "bits (group 128)": "3",
+      "weight error RTN": "0.2745",
+      "weight error GPTQ": "0.5422",
+      "output error RTN \u2016WX\u2212\u0174X\u2016/\u2016WX\u2016": "0.2737",
+      "output error GPTQ": "0.2381",
+      "output error GPTQ act-order": "0.1976",
+      "best gain vs RTN": "1.39\u00d7"
+    }
+  ]
+}

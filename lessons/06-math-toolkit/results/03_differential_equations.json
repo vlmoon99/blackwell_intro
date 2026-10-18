@@ -1,0 +1,237 @@
+{
+  "(a) Gradient descent on a quadratic with \u03bb = (1, 100): stability edge at lr = 2/\u03bb_max = 0.02": [
+    {
+      "lr / (2/\u03bb_max)": 0.5,
+      "lr": 0.01,
+      "steep factor |1 \u2212 lr\u00b7\u03bb_max|": 0.0,
+      "flat factor |1 \u2212 lr\u00b7\u03bb_min|": 0.99,
+      "loss after 200 steps": 0.008975276637522615,
+      "result": "converges"
+    },
+    {
+      "lr / (2/\u03bb_max)": 0.99,
+      "lr": 0.019799999999999998,
+      "steep factor |1 \u2212 lr\u00b7\u03bb_max|": 0.9799999999999998,
+      "flat factor |1 \u2212 lr\u00b7\u03bb_min|": 0.9802,
+      "loss after 200 steps": 0.015634615438106597,
+      "result": "converges"
+    },
+    {
+      "lr / (2/\u03bb_max)": 1.01,
+      "lr": 0.0202,
+      "steep factor |1 \u2212 lr\u00b7\u03bb_max|": 1.02,
+      "flat factor |1 \u2212 lr\u00b7\u03bb_min|": 0.9798,
+      "loss after 200 steps": 137733.22278521626,
+      "result": "diverges"
+    }
+  ],
+  "(b) Steps until \u2016\u03b8\u2016 < 1e-06 (\u03ba = 100)": [
+    {
+      "method": "plain GD, best lr = 2/(\u03bb_max+\u03bb_min)",
+      "lr": 0.019801980198019802,
+      "\u03b2": 0.0,
+      "steps": 709,
+      "theory ~ \u03ba\u00b7ln(1/tol)/2": 691
+    },
+    {
+      "method": "heavy ball, optimal lr and \u03b2",
+      "lr": 0.03305785123966942,
+      "\u03b2": 0.6694214876033059,
+      "steps": 95,
+      "theory ~ \u221a\u03ba\u00b7ln(1/tol)/2": 69
+    },
+    {
+      "method": "heavy ball, typical \u03b2 = 0.9",
+      "lr": 0.01,
+      "\u03b2": 0.9,
+      "steps": 264,
+      "theory ~ \u221a\u03ba\u00b7ln(1/tol)/2": ""
+    }
+  ],
+  "(c) m_t = \u03b2\u00b7m_{t\u22121} + (1\u2212\u03b2)\u00b7g_t with g_t = 1: start-up bias and Adam's fix": [
+    {
+      "\u03b2": 0.9,
+      "step t": 1,
+      "EMA m_t": 0.09999999999999998,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 10
+    },
+    {
+      "\u03b2": 0.9,
+      "step t": 10,
+      "EMA m_t": 0.6513215599,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 10
+    },
+    {
+      "\u03b2": 0.9,
+      "step t": 100,
+      "EMA m_t": 0.9999734386011124,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 10
+    },
+    {
+      "\u03b2": 0.9,
+      "step t": 1000,
+      "EMA m_t": 1.0,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 10
+    },
+    {
+      "\u03b2": 0.9,
+      "step t": 10000,
+      "EMA m_t": 1.0,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 10
+    },
+    {
+      "\u03b2": 0.999,
+      "step t": 1,
+      "EMA m_t": 0.0010000000000000009,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 1000
+    },
+    {
+      "\u03b2": 0.999,
+      "step t": 10,
+      "EMA m_t": 0.009955119790251765,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 1000
+    },
+    {
+      "\u03b2": 0.999,
+      "step t": 100,
+      "EMA m_t": 0.09520785288629108,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 1000
+    },
+    {
+      "\u03b2": 0.999,
+      "step t": 1000,
+      "EMA m_t": 0.6323045752290363,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 1000
+    },
+    {
+      "\u03b2": 0.999,
+      "step t": 10000,
+      "EMA m_t": 0.9999548266540229,
+      "bias-corrected m_t/(1\u2212\u03b2^t)": 1.0,
+      "memory \u2248 1/(1\u2212\u03b2) steps": 1000
+    }
+  ],
+  "(d) straight path: sampling N(0,1) \u2192 N(3, 0.2\u00b2) by integrating dx/dt = v(x,t)": [
+    {
+      "steps N": 1,
+      "Euler NFE": 1,
+      "Euler max error": 4.440892098500626e-16,
+      "Heun NFE": 2,
+      "Heun max error": 1.3322676295501878e-15
+    },
+    {
+      "steps N": 2,
+      "Euler NFE": 2,
+      "Euler max error": 4.440892098500626e-16,
+      "Heun NFE": 4,
+      "Heun max error": 8.881784197001252e-16
+    },
+    {
+      "steps N": 4,
+      "Euler NFE": 4,
+      "Euler max error": 4.440892098500626e-16,
+      "Heun NFE": 8,
+      "Heun max error": 4.440892098500626e-16
+    },
+    {
+      "steps N": 8,
+      "Euler NFE": 8,
+      "Euler max error": 4.440892098500626e-16,
+      "Heun NFE": 16,
+      "Heun max error": 8.881784197001252e-16
+    },
+    {
+      "steps N": 16,
+      "Euler NFE": 16,
+      "Euler max error": 8.881784197001252e-16,
+      "Heun NFE": 32,
+      "Heun max error": 8.881784197001252e-16
+    },
+    {
+      "steps N": 32,
+      "Euler NFE": 32,
+      "Euler max error": 1.3322676295501878e-15,
+      "Heun NFE": 64,
+      "Heun max error": 1.3322676295501878e-15
+    },
+    {
+      "steps N": 64,
+      "Euler NFE": 64,
+      "Euler max error": 3.1086244689504383e-15,
+      "Heun NFE": 128,
+      "Heun max error": 2.6645352591003757e-15
+    }
+  ],
+  "(d) curved path: sampling N(0,1) \u2192 N(3, 0.2\u00b2) by integrating dx/dt = v(x,t)": [
+    {
+      "steps N": 1,
+      "Euler NFE": 1,
+      "Euler max error": 6.487381144063885,
+      "Heun NFE": 2,
+      "Heun max error": 25.38391028311473
+    },
+    {
+      "steps N": 2,
+      "Euler NFE": 2,
+      "Euler max error": 2.404592535911791,
+      "Heun NFE": 4,
+      "Heun max error": 3.070536766331579,
+      "Euler ratio N/2\u2192N": 2.6979128676384887,
+      "Heun ratio N/2\u2192N": 8.266929274858125
+    },
+    {
+      "steps N": 4,
+      "Euler NFE": 4,
+      "Euler max error": 0.7862208233518122,
+      "Heun NFE": 8,
+      "Heun max error": 0.4000590391332737,
+      "Euler ratio N/2\u2192N": 3.0584187857815133,
+      "Heun ratio N/2\u2192N": 7.675209071600743
+    },
+    {
+      "steps N": 8,
+      "Euler NFE": 8,
+      "Euler max error": 0.30513058566284146,
+      "Heun NFE": 16,
+      "Heun max error": 0.0611908024968133,
+      "Euler ratio N/2\u2192N": 2.576669990797181,
+      "Heun ratio N/2\u2192N": 6.537894958218729
+    },
+    {
+      "steps N": 16,
+      "Euler NFE": 16,
+      "Euler max error": 0.13502064851560647,
+      "Heun NFE": 32,
+      "Heun max error": 0.01136301417342711,
+      "Euler ratio N/2\u2192N": 2.259880907234516,
+      "Heun ratio N/2\u2192N": 5.385085467895532
+    },
+    {
+      "steps N": 32,
+      "Euler NFE": 32,
+      "Euler max error": 0.06370993913337264,
+      "Heun NFE": 64,
+      "Heun max error": 0.002427253948593222,
+      "Euler ratio N/2\u2192N": 2.119302739136973,
+      "Heun ratio N/2\u2192N": 4.681427825058371
+    },
+    {
+      "steps N": 64,
+      "Euler NFE": 64,
+      "Euler max error": 0.030975681310410064,
+      "Heun NFE": 128,
+      "Heun max error": 0.0005605475758621026,
+      "Euler ratio N/2\u2192N": 2.05677281138483,
+      "Heun ratio N/2\u2192N": 4.330147971579737
+    }
+  ]
+}

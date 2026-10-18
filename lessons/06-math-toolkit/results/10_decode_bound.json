@@ -1,0 +1,92 @@
+[
+  {
+    "model": "Qwen3-8B",
+    "format": "BF16",
+    "weights": "16 GB",
+    "1 Spark @4k": "14",
+    "2 Sparks TP=2 @4k": "27",
+    "1 Spark @32k": "11",
+    "2 Sparks TP=2 @32k": "21",
+    "TP comm/token": "1.46 ms"
+  },
+  {
+    "model": "Qwen3-8B",
+    "format": "FP8",
+    "weights": "8 GB",
+    "1 Spark @4k": "27",
+    "2 Sparks TP=2 @4k": "49",
+    "1 Spark @32k": "17",
+    "2 Sparks TP=2 @32k": "33",
+    "TP comm/token": "1.46 ms"
+  },
+  {
+    "model": "Qwen3-8B",
+    "format": "NVFP4",
+    "weights": "5 GB",
+    "1 Spark @4k": "45",
+    "2 Sparks TP=2 @4k": "79",
+    "1 Spark @32k": "24",
+    "2 Sparks TP=2 @32k": "45",
+    "TP comm/token": "1.46 ms"
+  },
+  {
+    "model": "Qwen3-30B-A3B",
+    "format": "BF16",
+    "weights": "61 GB",
+    "1 Spark @4k": "33",
+    "2 Sparks TP=2 @4k": "59",
+    "1 Spark @32k": "23",
+    "2 Sparks TP=2 @32k": "43",
+    "TP comm/token": "1.94 ms"
+  },
+  {
+    "model": "Qwen3-30B-A3B",
+    "format": "FP8",
+    "weights": "31 GB",
+    "1 Spark @4k": "63",
+    "2 Sparks TP=2 @4k": "101",
+    "1 Spark @32k": "35",
+    "2 Sparks TP=2 @32k": "61",
+    "TP comm/token": "1.94 ms"
+  },
+  {
+    "model": "Qwen3-30B-A3B",
+    "format": "NVFP4",
+    "weights": "17 GB",
+    "1 Spark @4k": "103",
+    "2 Sparks TP=2 @4k": "147",
+    "1 Spark @32k": "44",
+    "2 Sparks TP=2 @32k": "75",
+    "TP comm/token": "1.94 ms"
+  },
+  {
+    "model": "Llama-3-70B",
+    "format": "BF16",
+    "weights": "141 GB",
+    "1 Spark @4k": "doesn't fit",
+    "2 Sparks TP=2 @4k": "3",
+    "1 Spark @32k": "doesn't fit",
+    "2 Sparks TP=2 @32k": "3",
+    "TP comm/token": "3.30 ms"
+  },
+  {
+    "model": "Llama-3-70B",
+    "format": "FP8",
+    "weights": "71 GB",
+    "1 Spark @4k": "3",
+    "2 Sparks TP=2 @4k": "6",
+    "1 Spark @32k": "3",
+    "2 Sparks TP=2 @32k": "5",
+    "TP comm/token": "3.30 ms"
+  },
+  {
+    "model": "Llama-3-70B",
+    "format": "NVFP4",
+    "weights": "40 GB",
+    "1 Spark @4k": "5",
+    "2 Sparks TP=2 @4k": "10",
+    "1 Spark @32k": "4",
+    "2 Sparks TP=2 @32k": "8",
+    "TP comm/token": "3.30 ms"
+  }
+]

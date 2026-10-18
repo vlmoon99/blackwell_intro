@@ -42,4 +42,4 @@ The pattern: **each generation adds a smaller number format and doubles throughp
 - Spec sheets are *peaks*. A real H100 reaches ~70-80% of 989 TFLOPS in BF16. Our GB10 numbers are real measurements, which flatters the other chips.
 - "Watts" are datasheet board power for the big chips, but measured GPU power for GB10. That's close enough for the trend, not exact.
 - The "70B@4-bit tok/s" column is an upper bound (bandwidth / 35 GB). Real numbers are lower.
-- Lesson 13 can include an optional run of these same scripts on a rented H100 or B200 for a true side-by-side.
+- Lesson 14 can include an optional run of these same scripts on a rented H100 or B200 for a true side-by-side.

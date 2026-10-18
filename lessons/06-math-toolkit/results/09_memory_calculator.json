@@ -1,0 +1,57 @@
+[
+  {
+    "model": "0.6B (Qwen3-0.6B)",
+    "params (B)": "0.60",
+    "LoRA params (M)": "10 (1.69%)",
+    "full FT, AdamW (16 B/p)": "9.5 GB \u2705",
+    "full FT, 8-bit Adam (10 B/p)": "6.0 GB \u2705",
+    "LoRA r=16, BF16 base": "1.4 GB \u2705",
+    "QLoRA r=16, 4-bit base": "0.5 GB \u2705",
+    "inference BF16": "1.2 GB \u2705",
+    "inference NVFP4": "0.3 GB \u2705"
+  },
+  {
+    "model": "8B (Qwen3-8B)",
+    "params (B)": "8.19",
+    "LoRA params (M)": "44 (0.53%)",
+    "full FT, AdamW (16 B/p)": "131 GB \u274c",
+    "full FT, 8-bit Adam (10 B/p)": "82 GB \u2705",
+    "LoRA r=16, BF16 base": "17 GB \u2705",
+    "QLoRA r=16, 4-bit base": "5.3 GB \u2705",
+    "inference BF16": "16 GB \u2705",
+    "inference NVFP4": "4.6 GB \u2705"
+  },
+  {
+    "model": "14B (Qwen3-14B)",
+    "params (B)": "14.77",
+    "LoRA params (M)": "64 (0.43%)",
+    "full FT, AdamW (16 B/p)": "236 GB \u274c",
+    "full FT, 8-bit Adam (10 B/p)": "148 GB \u274c",
+    "LoRA r=16, BF16 base": "31 GB \u2705",
+    "QLoRA r=16, 4-bit base": "9.3 GB \u2705",
+    "inference BF16": "30 GB \u2705",
+    "inference NVFP4": "8.3 GB \u2705"
+  },
+  {
+    "model": "32B (Qwen3-32B)",
+    "params (B)": "32.76",
+    "LoRA params (M)": "134 (0.41%)",
+    "full FT, AdamW (16 B/p)": "524 GB \u274c",
+    "full FT, 8-bit Adam (10 B/p)": "328 GB \u274c",
+    "LoRA r=16, BF16 base": "68 GB \u2705",
+    "QLoRA r=16, 4-bit base": "21 GB \u2705",
+    "inference BF16": "66 GB \u2705",
+    "inference NVFP4": "18 GB \u2705"
+  },
+  {
+    "model": "70B (Llama-3-70B)",
+    "params (B)": "70.55",
+    "LoRA params (M)": "207 (0.29%)",
+    "full FT, AdamW (16 B/p)": "1129 GB \u274c",
+    "full FT, 8-bit Adam (10 B/p)": "706 GB \u274c",
+    "LoRA r=16, BF16 base": "144 GB \u274c",
+    "QLoRA r=16, 4-bit base": "43 GB \u2705",
+    "inference BF16": "141 GB \u274c",
+    "inference NVFP4": "40 GB \u2705"
+  }
+]

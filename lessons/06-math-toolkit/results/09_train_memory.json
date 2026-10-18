@@ -1,0 +1,16 @@
+[
+  {
+    "gradient checkpointing": "off",
+    "params N": "168 M",
+    "formula 16\u00b7N": "2.69 GB",
+    "measured static (weights+grads+Adam)": "2.75 GB",
+    "measured extra at peak (activations, temps)": "7.99 GB"
+  },
+  {
+    "gradient checkpointing": "on",
+    "params N": "168 M",
+    "formula 16\u00b7N": "2.69 GB",
+    "measured static (weights+grads+Adam)": "2.75 GB",
+    "measured extra at peak (activations, temps)": "1.87 GB"
+  }
+]

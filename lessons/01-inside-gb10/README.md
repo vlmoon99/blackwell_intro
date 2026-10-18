@@ -40,7 +40,7 @@ Almost all LLM time is spent in matrix multiplications. So **tensor cores are wh
 | SMs | 48 | Each block of work (a "thread block") runs on one SM |
 | Resident threads | 73,728 | The GPU hides memory waits by switching between many threads |
 | Registers per SM | 256 KiB | The fastest storage. Tiled matmuls keep their partial sums here |
-| Shared memory per SM | 100 KiB | A programmer-controlled cache. Used for tiling (lessons 07 and 09) |
+| Shared memory per SM | 100 KiB | A programmer-controlled cache. Used for tiling (lessons 08 and 10) |
 | L2 cache | 24 MiB | Shared by all SMs |
 | Max clock | 3.0 GHz (about 2.3 GHz under full matmul load) | |
 
@@ -76,7 +76,7 @@ GPU says free:   32.5 GiB | Linux says MemAvailable:   95.3 GiB
 
 ## Go deeper
 
-- **Warp:** 32 threads that execute the same instruction together. Tensor-core instructions on GB10 are *warp-level*: all 32 threads hold pieces of the matrices in their registers. Lesson 10 shows this.
+- **Warp:** 32 threads that execute the same instruction together. Tensor-core instructions on GB10 are *warp-level*: all 32 threads hold pieces of the matrices in their registers. Lesson 11 shows this.
 - **The B200 is two chips glued together:** two dies (208 billion transistors in total) joined by a 10 TB/s link so software sees one GPU. GB10 also uses NVLink-C2C, but to join the CPU die and the GPU die. The CPU side was co-designed with MediaTek.
 - **Why Grace is Arm:** NVIDIA builds its own CPU so the CPU-to-GPU link is NVLink, not PCIe. On GB200 that gives 900 GB/s between CPU and GPU, which a PCIe CPU can't match.
 - **NVIDIA's DGX Spark hardware page:** https://docs.nvidia.com/dgx/dgx-spark/hardware.html
