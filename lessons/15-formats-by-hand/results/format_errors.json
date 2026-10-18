@@ -1,0 +1,242 @@
+[
+  {
+    "tensor": "L0.q_proj",
+    "format (bits/value)": "INT8 per-tensor (8)",
+    "weight rel. error": "4.81%",
+    "SNR dB": 26.360710798504428,
+    "cosine": "0.99885",
+    "output rel. error (W\u00b7x)": "4.81%"
+  },
+  {
+    "tensor": "L0.q_proj",
+    "format (bits/value)": "INT8 per-channel (8)",
+    "weight rel. error": "0.91%",
+    "SNR dB": 40.85226171990064,
+    "cosine": "0.99996",
+    "output rel. error (W\u00b7x)": "0.91%"
+  },
+  {
+    "tensor": "L0.q_proj",
+    "format (bits/value)": "FP8 E4M3 per-tensor (8)",
+    "weight rel. error": "2.65%",
+    "SNR dB": 31.531100746880533,
+    "cosine": "0.99965",
+    "output rel. error (W\u00b7x)": "2.65%"
+  },
+  {
+    "tensor": "L0.q_proj",
+    "format (bits/value)": "FP8 E5M2 per-tensor (8)",
+    "weight rel. error": "5.27%",
+    "SNR dB": 25.57046495443755,
+    "cosine": "0.99861",
+    "output rel. error (W\u00b7x)": "5.27%"
+  },
+  {
+    "tensor": "L0.q_proj",
+    "format (bits/value)": "MXFP4 (4.25)",
+    "weight rel. error": "11.60%",
+    "SNR dB": 18.709832571956674,
+    "cosine": "0.99329",
+    "output rel. error (W\u00b7x)": "11.62%"
+  },
+  {
+    "tensor": "L0.q_proj",
+    "format (bits/value)": "NVFP4 (4.5)",
+    "weight rel. error": "9.50%",
+    "SNR dB": 20.442215630551633,
+    "cosine": "0.99548",
+    "output rel. error (W\u00b7x)": "9.51%"
+  },
+  {
+    "tensor": "L0.down_proj",
+    "format (bits/value)": "INT8 per-tensor (8)",
+    "weight rel. error": "7.37%",
+    "SNR dB": 22.652159692290113,
+    "cosine": "0.99729",
+    "output rel. error (W\u00b7x)": "7.37%"
+  },
+  {
+    "tensor": "L0.down_proj",
+    "format (bits/value)": "INT8 per-channel (8)",
+    "weight rel. error": "1.08%",
+    "SNR dB": 39.34743481532,
+    "cosine": "0.99994",
+    "output rel. error (W\u00b7x)": "1.08%"
+  },
+  {
+    "tensor": "L0.down_proj",
+    "format (bits/value)": "FP8 E4M3 per-tensor (8)",
+    "weight rel. error": "2.65%",
+    "SNR dB": 31.55021878048162,
+    "cosine": "0.99965",
+    "output rel. error (W\u00b7x)": "2.65%"
+  },
+  {
+    "tensor": "L0.down_proj",
+    "format (bits/value)": "FP8 E5M2 per-tensor (8)",
+    "weight rel. error": "5.27%",
+    "SNR dB": 25.57031316361232,
+    "cosine": "0.99861",
+    "output rel. error (W\u00b7x)": "5.27%"
+  },
+  {
+    "tensor": "L0.down_proj",
+    "format (bits/value)": "MXFP4 (4.25)",
+    "weight rel. error": "11.81%",
+    "SNR dB": 18.558022785280237,
+    "cosine": "0.99308",
+    "output rel. error (W\u00b7x)": "11.81%"
+  },
+  {
+    "tensor": "L0.down_proj",
+    "format (bits/value)": "NVFP4 (4.5)",
+    "weight rel. error": "9.47%",
+    "SNR dB": 20.468825496243795,
+    "cosine": "0.99551",
+    "output rel. error (W\u00b7x)": "9.48%"
+  },
+  {
+    "tensor": "L18.q_proj",
+    "format (bits/value)": "INT8 per-tensor (8)",
+    "weight rel. error": "3.74%",
+    "SNR dB": 28.533906709999446,
+    "cosine": "0.99930",
+    "output rel. error (W\u00b7x)": "3.74%"
+  },
+  {
+    "tensor": "L18.q_proj",
+    "format (bits/value)": "INT8 per-channel (8)",
+    "weight rel. error": "1.00%",
+    "SNR dB": 40.00902597510165,
+    "cosine": "0.99995",
+    "output rel. error (W\u00b7x)": "1.00%"
+  },
+  {
+    "tensor": "L18.q_proj",
+    "format (bits/value)": "FP8 E4M3 per-tensor (8)",
+    "weight rel. error": "2.65%",
+    "SNR dB": 31.54192646603205,
+    "cosine": "0.99965",
+    "output rel. error (W\u00b7x)": "2.65%"
+  },
+  {
+    "tensor": "L18.q_proj",
+    "format (bits/value)": "FP8 E5M2 per-tensor (8)",
+    "weight rel. error": "5.27%",
+    "SNR dB": 25.565881326846807,
+    "cosine": "0.99861",
+    "output rel. error (W\u00b7x)": "5.27%"
+  },
+  {
+    "tensor": "L18.q_proj",
+    "format (bits/value)": "MXFP4 (4.25)",
+    "weight rel. error": "11.73%",
+    "SNR dB": 18.612978778885267,
+    "cosine": "0.99315",
+    "output rel. error (W\u00b7x)": "11.74%"
+  },
+  {
+    "tensor": "L18.q_proj",
+    "format (bits/value)": "NVFP4 (4.5)",
+    "weight rel. error": "9.48%",
+    "SNR dB": 20.467491593601807,
+    "cosine": "0.99551",
+    "output rel. error (W\u00b7x)": "9.47%"
+  },
+  {
+    "tensor": "L18.down_proj",
+    "format (bits/value)": "INT8 per-tensor (8)",
+    "weight rel. error": "10.43%",
+    "SNR dB": 19.634810851190544,
+    "cosine": "0.99461",
+    "output rel. error (W\u00b7x)": "10.43%"
+  },
+  {
+    "tensor": "L18.down_proj",
+    "format (bits/value)": "INT8 per-channel (8)",
+    "weight rel. error": "1.23%",
+    "SNR dB": 38.190381401838486,
+    "cosine": "0.99992",
+    "output rel. error (W\u00b7x)": "1.23%"
+  },
+  {
+    "tensor": "L18.down_proj",
+    "format (bits/value)": "FP8 E4M3 per-tensor (8)",
+    "weight rel. error": "2.65%",
+    "SNR dB": 31.54164841966743,
+    "cosine": "0.99965",
+    "output rel. error (W\u00b7x)": "2.65%"
+  },
+  {
+    "tensor": "L18.down_proj",
+    "format (bits/value)": "FP8 E5M2 per-tensor (8)",
+    "weight rel. error": "5.28%",
+    "SNR dB": 25.553573000813422,
+    "cosine": "0.99861",
+    "output rel. error (W\u00b7x)": "5.28%"
+  },
+  {
+    "tensor": "L18.down_proj",
+    "format (bits/value)": "MXFP4 (4.25)",
+    "weight rel. error": "11.86%",
+    "SNR dB": 18.520498106461993,
+    "cosine": "0.99301",
+    "output rel. error (W\u00b7x)": "11.85%"
+  },
+  {
+    "tensor": "L18.down_proj",
+    "format (bits/value)": "NVFP4 (4.5)",
+    "weight rel. error": "9.45%",
+    "SNR dB": 20.49179976026238,
+    "cosine": "0.99553",
+    "output rel. error (W\u00b7x)": "9.44%"
+  },
+  {
+    "tensor": "Gaussian",
+    "format (bits/value)": "INT8 per-tensor (8)",
+    "weight rel. error": "1.23%",
+    "SNR dB": 38.17823603120197,
+    "cosine": "0.99992",
+    "output rel. error (W\u00b7x)": "1.23%"
+  },
+  {
+    "tensor": "Gaussian",
+    "format (bits/value)": "INT8 per-channel (8)",
+    "weight rel. error": "0.87%",
+    "SNR dB": 41.231335906057,
+    "cosine": "0.99996",
+    "output rel. error (W\u00b7x)": "0.87%"
+  },
+  {
+    "tensor": "Gaussian",
+    "format (bits/value)": "FP8 E4M3 per-tensor (8)",
+    "weight rel. error": "2.65%",
+    "SNR dB": 31.535109572604618,
+    "cosine": "0.99965",
+    "output rel. error (W\u00b7x)": "2.65%"
+  },
+  {
+    "tensor": "Gaussian",
+    "format (bits/value)": "FP8 E5M2 per-tensor (8)",
+    "weight rel. error": "5.27%",
+    "SNR dB": 25.55865058476412,
+    "cosine": "0.99861",
+    "output rel. error (W\u00b7x)": "5.27%"
+  },
+  {
+    "tensor": "Gaussian",
+    "format (bits/value)": "MXFP4 (4.25)",
+    "weight rel. error": "11.80%",
+    "SNR dB": 18.563190700296804,
+    "cosine": "0.99309",
+    "output rel. error (W\u00b7x)": "11.80%"
+  },
+  {
+    "tensor": "Gaussian",
+    "format (bits/value)": "NVFP4 (4.5)",
+    "weight rel. error": "9.51%",
+    "SNR dB": 20.43713416819573,
+    "cosine": "0.99548",
+    "output rel. error (W\u00b7x)": "9.50%"
+  }
+]

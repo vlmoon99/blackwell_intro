@@ -1,0 +1,22 @@
+[
+  {
+    "check": "FP8 E4M3: our bit patterns vs torch .to(float8_e4m3fn)",
+    "values": 1048576,
+    "identical": "100.0000%"
+  },
+  {
+    "check": "FP8 E5M2: our bit patterns vs torch .to(float8_e5m2)",
+    "values": 1048576,
+    "identical": "100.0000%"
+  },
+  {
+    "check": "NVFP4 block scales vs common/formats.py",
+    "values": 65536,
+    "identical": "100.0000%"
+  },
+  {
+    "check": "NVFP4 packed bytes vs common/formats.py",
+    "values": 524288,
+    "identical": "100.0000%"
+  }
+]

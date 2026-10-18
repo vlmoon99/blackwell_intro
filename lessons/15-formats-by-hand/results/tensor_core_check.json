@@ -1,0 +1,10 @@
+[
+  {
+    "check": "tensor cores vs our dequant+matmul (rel. diff)",
+    "result": "4.48e-07"
+  },
+  {
+    "check": "tensor cores vs exact FP32 (rel. error)",
+    "result": "13.45%"
+  }
+]

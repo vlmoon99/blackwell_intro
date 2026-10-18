@@ -1,0 +1,42 @@
+[
+  {
+    "tensor": "L0.q_proj",
+    "shape": "4096x4096",
+    "std": 0.02603731118142605,
+    "max / std": 21.15353775024414,
+    "kurtosis": 3.864095687866211,
+    "input channels > 5x median max": 0
+  },
+  {
+    "tensor": "L0.down_proj",
+    "shape": "4096x12288",
+    "std": 0.026507508009672165,
+    "max / std": 32.42005920410156,
+    "kurtosis": 4.284486770629883,
+    "input channels > 5x median max": 32
+  },
+  {
+    "tensor": "L18.q_proj",
+    "shape": "4096x4096",
+    "std": 0.02538044936954975,
+    "max / std": 16.468137741088867,
+    "kurtosis": 4.665356636047363,
+    "input channels > 5x median max": 0
+  },
+  {
+    "tensor": "L18.down_proj",
+    "shape": "4096x12288",
+    "std": 0.026390625163912773,
+    "max / std": 45.88513946533203,
+    "kurtosis": 4.186927795410156,
+    "input channels > 5x median max": 23
+  },
+  {
+    "tensor": "Gaussian, same shape/std",
+    "shape": "4096x4096",
+    "std": 0.025386760011315346,
+    "max / std": 5.425450801849365,
+    "kurtosis": 2.9996204376220703,
+    "input channels > 5x median max": 0
+  }
+]
