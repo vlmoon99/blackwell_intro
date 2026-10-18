@@ -1,0 +1,10 @@
+{
+  "name": "w4a16_gptq",
+  "model": "/work/models/qwen3-8b-w4a16_gptq",
+  "decode tok/s (1 stream)": 44.2,
+  "answers": [
+    "Canberra.",
+    "391",
+    "A GPU tensor core performs specialized matrix operations to accelerate deep learning computations, such as matrix multiplication and accumulation, with high efficiency and precision."
+  ]
+}

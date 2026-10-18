@@ -1,0 +1,47 @@
+{
+  "scheme": "w4a16_gptq",
+  "checkpoint": "models/qwen3-8b-w4a16_gptq",
+  "calibration": "512 x 2048 tokens of HuggingFaceH4/ultrachat_200k",
+  "load s": 86.6,
+  "quantize s": 1731.2,
+  "peak GPU memory GB": 19.3,
+  "peak machine memory added GB": 33.7,
+  "size on disk GB": 6.08,
+  "quantization_config": {
+    "config_groups": {
+      "group_0": {
+        "format": "pack-quantized",
+        "input_activations": null,
+        "output_activations": null,
+        "targets": [
+          "Linear"
+        ],
+        "weights": {
+          "actorder": "static",
+          "block_structure": null,
+          "dynamic": false,
+          "group_size": 128,
+          "num_bits": 4,
+          "observer": "memoryless_minmax",
+          "observer_kwargs": {},
+          "scale_dtype": null,
+          "strategy": "group",
+          "symmetric": true,
+          "type": "int",
+          "zp_dtype": null
+        }
+      }
+    },
+    "format": "pack-quantized",
+    "global_compression_ratio": null,
+    "ignore": [
+      "lm_head"
+    ],
+    "kv_cache_scheme": null,
+    "quant_method": "compressed-tensors",
+    "quantization_status": "compressed",
+    "sparsity_config": {},
+    "transform_config": {},
+    "version": "0.18.0"
+  }
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "bf16",
+    "path": "Qwen/Qwen3-8B",
+    "scheme": "BF16",
+    "size_gb": 16.38,
+    "tool": "original"
+  },
+  {
+    "name": "w4a16_rtn",
+    "path": "models/qwen3-8b-w4a16_rtn",
+    "scheme": "W4A16 INT4 g128, round-to-nearest",
+    "size_gb": 6.08,
+    "tool": "llm-compressor 0.13.0"
+  },
+  {
+    "name": "w4a16_gptq",
+    "path": "models/qwen3-8b-w4a16_gptq",
+    "scheme": "W4A16 INT4 g128, GPTQ",
+    "size_gb": 6.08,
+    "tool": "llm-compressor 0.13.0"
+  },
+  {
+    "name": "nvfp4a16",
+    "path": "models/qwen3-8b-nvfp4a16",
+    "scheme": "NVFP4 weights, BF16 activations",
+    "size_gb": 6.41,
+    "tool": "llm-compressor 0.13.0"
+  },
+  {
+    "name": "nvfp4",
+    "path": "models/qwen3-8b-nvfp4",
+    "scheme": "NVFP4 weights + activations (W4A4)",
+    "size_gb": 6.41,
+    "tool": "llm-compressor 0.13.0"
+  },
+  {
+    "name": "fp8_dynamic",
+    "path": "models/qwen3-8b-fp8_dynamic",
+    "scheme": "FP8 weights (per channel) + dynamic FP8 activations (per token)",
+    "size_gb": 9.45,
+    "tool": "llm-compressor 0.13.0"
+  }
+]

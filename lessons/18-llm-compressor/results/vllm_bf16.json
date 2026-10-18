@@ -1,0 +1,10 @@
+{
+  "name": "bf16",
+  "model": "Qwen/Qwen3-8B",
+  "decode tok/s (1 stream)": 14.7,
+  "answers": [
+    "Canberra",
+    "391",
+    "A GPU tensor core accelerates matrix operations, particularly those used in deep learning, by performing mixed-precision computations efficiently."
+  ]
+}

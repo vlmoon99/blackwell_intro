@@ -1,0 +1,10 @@
+{
+  "name": "nvfp4a16",
+  "model": "/work/models/qwen3-8b-nvfp4a16",
+  "decode tok/s (1 stream)": 41.5,
+  "answers": [
+    "Canberra",
+    "391",
+    "A GPU tensor core accelerates matrix operations essential for deep learning by performing mixed-precision computations efficiently."
+  ]
+}

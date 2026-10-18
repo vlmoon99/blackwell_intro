@@ -1,0 +1,10 @@
+{
+  "name": "fp8_dynamic",
+  "model": "/work/models/qwen3-8b-fp8_dynamic",
+  "decode tok/s (1 stream)": 25.9,
+  "answers": [
+    "Canberra",
+    "391",
+    "A GPU tensor core accelerates matrix operations, particularly those used in deep learning, by performing mixed-precision computations efficiently."
+  ]
+}
