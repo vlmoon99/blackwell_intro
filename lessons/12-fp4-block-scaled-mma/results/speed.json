@@ -1,0 +1,62 @@
+[
+  {
+    "size": "4096\u00b3",
+    "kernel": "cuBLAS NVFP4 (torch._scaled_mm)",
+    "TFLOPS": 325.25147476374553
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "ours NVFP4 v1 plain loads (2 stages)",
+    "TFLOPS": 180.7311467033691
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "ours NVFP4 v2 + ldmatrix (4 stages)",
+    "TFLOPS": 194.68817756805228
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "ours NVFP4 v3 + block swizzle (4 stages)",
+    "TFLOPS": 185.7777176033563
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "ours MXFP4 v3 + block swizzle (3 stages)",
+    "TFLOPS": 196.30547098656993
+  },
+  {
+    "size": "4096\u00b3",
+    "kernel": "cuBLAS MXFP4: refused ('Invalid scaling configuration.')",
+    "TFLOPS": NaN
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "cuBLAS NVFP4 (torch._scaled_mm)",
+    "TFLOPS": 347.63235631911624
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "ours NVFP4 v1 plain loads (2 stages)",
+    "TFLOPS": 87.73768216106849
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "ours NVFP4 v2 + ldmatrix (2 stages)",
+    "TFLOPS": 103.23405742794336
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "ours NVFP4 v3 + block swizzle (3 stages)",
+    "TFLOPS": 201.90897789533665
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "ours MXFP4 v3 + block swizzle (3 stages)",
+    "TFLOPS": 211.73869332185552
+  },
+  {
+    "size": "8192\u00b3",
+    "kernel": "cuBLAS MXFP4: refused ('Invalid scaling configuration.')",
+    "TFLOPS": NaN
+  }
+]

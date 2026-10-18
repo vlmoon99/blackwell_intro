@@ -1,0 +1,12 @@
+[
+  {
+    "kernel": "cuBLAS NVFP4",
+    "TFLOPS": 327.4306223613879,
+    "watts": 88.32
+  },
+  {
+    "kernel": "ours NVFP4 v3",
+    "TFLOPS": 193.0284479435347,
+    "watts": 90.94958333333334
+  }
+]

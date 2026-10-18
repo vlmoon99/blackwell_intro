@@ -1,0 +1,128 @@
+[
+  {
+    "format": "NVFP4",
+    "kernel": "v1 plain loads",
+    "stages": 2,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v1 plain loads",
+    "stages": 3,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v1 plain loads",
+    "stages": 4,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v2 + ldmatrix",
+    "stages": 2,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v2 + ldmatrix",
+    "stages": 3,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v2 + ldmatrix",
+    "stages": 4,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v3 + block swizzle",
+    "stages": 2,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v3 + block swizzle",
+    "stages": 3,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "NVFP4",
+    "kernel": "v3 + block swizzle",
+    "stages": 4,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v1 plain loads",
+    "stages": 2,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v1 plain loads",
+    "stages": 3,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v1 plain loads",
+    "stages": 4,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v2 + ldmatrix",
+    "stages": 2,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v2 + ldmatrix",
+    "stages": 3,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v2 + ldmatrix",
+    "stages": 4,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v3 + block swizzle",
+    "stages": 2,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v3 + block swizzle",
+    "stages": 3,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  },
+  {
+    "format": "MXFP4",
+    "kernel": "v3 + block swizzle",
+    "stages": 4,
+    "size": "2048\u00b3",
+    "rel. error vs FP32 reference": "0.166 %"
+  }
+]
