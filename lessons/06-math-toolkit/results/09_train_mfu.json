@@ -2,19 +2,19 @@
   {
     "gradient checkpointing": "off",
     "tokens/step": 16384,
-    "step time": "561.3 ms",
+    "step time": "396.3 ms",
     "6\u00b7N\u00b7tokens": "16.50 TFLOP",
-    "achieved (model FLOPs)": "29.4 TFLOPS",
-    "MFU vs 84": "35%",
-    "tokens/s": "29,189"
+    "achieved (model FLOPs)": "41.6 TFLOPS",
+    "MFU vs 84": "50%",
+    "tokens/s": "41,346"
   },
   {
     "gradient checkpointing": "on",
     "tokens/step": 16384,
-    "step time": "670.0 ms",
+    "step time": "477.7 ms",
     "6\u00b7N\u00b7tokens": "16.50 TFLOP",
-    "achieved (model FLOPs)": "24.6 TFLOPS",
-    "MFU vs 84": "29%",
-    "tokens/s": "24,455"
+    "achieved (model FLOPs)": "34.5 TFLOPS",
+    "MFU vs 84": "41%",
+    "tokens/s": "34,294"
   }
 ]
