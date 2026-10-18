@@ -2,7 +2,7 @@
 
 Where the series stands, and how to pick it up again after a break. Updated after every batch of lessons.
 
-**Last update:** 2026-10-18 · **Done:** lessons 00-13 (14 of 39) · **Next:** lesson 14, then Part 7 (15-22)
+**Last update:** 2026-10-18 · **Done:** lessons 00-13 (14 of 39) · **In progress:** lessons 14-19 · **Then:** 20-22
 
 ## Status
 
@@ -13,8 +13,8 @@ Where the series stands, and how to pick it up again after a break. Updated afte
 | 3 · Math toolkit | 06 | ✅ done |
 | 4 · Triton | 07-09 | ✅ done |
 | 5 · CUDA C++ | 10-13 | ✅ done (one manual step open, see below) |
-| 6 · Business | 14 | ⏳ next |
-| 7 · Quantization | 15-22 | ⏳ |
+| 6 · Business | 14 | 🔨 in progress |
+| 7 · Quantization | 15-22 | 🔨 15-19 in progress, 20-22 after |
 | 8 · Custom inference | 23-27 | ⏳ |
 | 9 · Training and fine-tuning | 28-33 | ⏳ |
 | 10 · Beyond LLMs | 34 | ⏳ |
@@ -29,7 +29,15 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
   then fill the table marked "run profile.sh to fill" in lesson 13's README.
 - [ ] Optional: refresh the lesson 02-05 results with a newer run (a re-run on 2026-10-18 measured 265 GB/s and NVFP4 324 TFLOPS, higher than the committed 217 / 296).
 
-## Next batch (planned)
+## Current batch (started 2026-10-18)
+
+Lessons 14-19 are being written and run on a second DGX Spark, while the first one is busy.
+- 14 business · 15 formats by hand · 16 bytes vs tokens/s · 17 ModelOpt (FP8, NVFP4) · 18 llm-compressor (GPTQ W4A16, RTN, NVFP4, FP8) · 19 eval harness (KL vs BF16, perplexity, GSM8K/MMLU, speed)
+- Quantized Qwen3-8B checkpoints go to `models/` on the machine that runs them (gitignored). Lessons 17/18 list them in `results/checkpoints.json`.
+- If interrupted: lessons without a commit in `git log` are not finished. Re-run their scripts, then commit one lesson at a time.
+- After that: 20 own recipe, 21 shootout (re-runs the lesson 19 harness on every checkpoint), 22 publish.
+
+## Planned
 
 1. **14 · Why NVIDIA is so expensive**: built on the measured numbers (FLOPs per watt, per dollar, the FP4 ceiling from lesson 13).
 2. **15-22 · Quantization**: formats by hand → bytes vs tokens/s → ModelOpt → llm-compressor + GPTQ → eval harness (KL vs BF16, perplexity, tasks, speed) → own recipe → shootout → (optional) publish.
