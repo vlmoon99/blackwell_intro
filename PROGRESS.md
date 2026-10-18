@@ -2,7 +2,7 @@
 
 Where the series stands, and how to pick it up again after a break. Updated after every batch of lessons.
 
-**Last update:** 2026-10-18 · **Done:** lessons 00-16 (17 of 39) · **In progress:** lessons 17-19 · **Then:** 20-22
+**Last update:** 2026-10-18 · **Done:** lessons 00-19 (20 of 39) · **Next:** 20-22, then Part 8 (23-27)
 
 ## Status
 
@@ -14,7 +14,7 @@ Where the series stands, and how to pick it up again after a break. Updated afte
 | 4 · Triton | 07-09 | ✅ done |
 | 5 · CUDA C++ | 10-13 | ✅ done (one manual step open, see below) |
 | 6 · Business | 14 | ✅ done |
-| 7 · Quantization | 15-22 | 🔨 15-16 done, 17-19 running, 20-22 after |
+| 7 · Quantization | 15-22 | 🔨 15-19 done, 20-22 next |
 | 8 · Custom inference | 23-27 | ⏳ |
 | 9 · Training and fine-tuning | 28-33 | ⏳ |
 | 10 · Beyond LLMs | 34 | ⏳ |
@@ -29,13 +29,11 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
   then fill the table marked "run profile.sh to fill" in lesson 13's README.
 - [ ] Optional: refresh the lesson 02-05 results with a newer run (a re-run on 2026-10-18 measured 265 GB/s and NVFP4 324 TFLOPS, higher than the committed 217 / 296).
 
-## Current batch (started 2026-10-18)
+## Current batch
 
-Lessons 14-19 are being written and run on a second DGX Spark, while the first one is busy.
-- 14 business · 15 formats by hand · 16 bytes vs tokens/s · 17 ModelOpt (FP8, NVFP4) · 18 llm-compressor (GPTQ W4A16, RTN, NVFP4, FP8) · 19 eval harness (KL vs BF16, perplexity, GSM8K/MMLU, speed)
-- Quantized Qwen3-8B checkpoints go to `models/` on the machine that runs them (gitignored). Lessons 17/18 list them in `results/checkpoints.json`.
+Lessons 14-19 done 2026-10-18 on the second DGX Spark. Next: 20 own recipe, 21 shootout (re-runs the lesson 19 harness on every checkpoint), 22 publish.
+- Quantized Qwen3-8B checkpoints live in `models/` on the machine that made them (gitignored): ModelOpt FP8 / NVFP4 / NVFP4-AWQ (+ the vLLM-loadable `-folded` copy), llm-compressor W4A16 RTN / GPTQ, NVFP4A16, NVFP4, FP8 dynamic. Lessons 17/18 list them in `results/checkpoints.json`.
 - If interrupted: lessons without a commit in `git log` are not finished. Re-run their scripts, then commit one lesson at a time.
-- After that: 20 own recipe, 21 shootout (re-runs the lesson 19 harness on every checkpoint), 22 publish.
 
 ## Planned
 
@@ -66,4 +64,6 @@ uv sync                       # restore the environment if needed
 - Compile block-scaled FP4 code with `-gencode arch=compute_121a,code=sm_121a`. `-arch=sm_121a` also emits generic PTX, which rejects the instruction.
 - GB10 (`sm_121`) has warp-level `mma.sync` tensor cores like consumer Blackwell. It has no `tcgen05`, TMEM or `wgmma`.
 - PyTorch refuses MXFP4 on GB10, but Triton `tl.dot_scaled` and hand-written CUDA run it natively.
+- vLLM refuses ModelOpt's `NVFP4_AWQ` export (`o_proj.pre_quant_scale`); lesson 17's `fold_awq.py` makes a loadable copy.
+- vLLM's top-20 logprobs can miss all MMLU answer letters; the harness uses top-100 and counts a miss as wrong.
 - Short benchmark trials are noisy. Pick configs with ~1 s trials, as lesson 13 does.
