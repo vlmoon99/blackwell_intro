@@ -2,7 +2,7 @@
 
 Where the series stands, and how to pick it up again after a break. Updated after every batch of lessons.
 
-**Last update:** 2026-10-18 · **Done:** lessons 00-19 (20 of 39) · **Next:** 20-22, then Part 8 (23-27)
+**Last update:** 2026-10-18 · **Done:** lessons 00-24 and 27 (26 of 39) · **Running:** 25, 26, 28-34 (written; measurements in progress)
 
 ## Status
 
@@ -14,10 +14,10 @@ Where the series stands, and how to pick it up again after a break. Updated afte
 | 4 · Triton | 07-09 | ✅ done |
 | 5 · CUDA C++ | 10-13 | ✅ done (one manual step open, see below) |
 | 6 · Business | 14 | ✅ done |
-| 7 · Quantization | 15-22 | 🔨 15-19 done, 20-22 next |
-| 8 · Custom inference | 23-27 | ⏳ |
-| 9 · Training and fine-tuning | 28-33 | ⏳ |
-| 10 · Beyond LLMs | 34 | ⏳ |
+| 7 · Quantization | 15-22 | ✅ done |
+| 8 · Custom inference | 23-27 | 🔨 23, 24, 27 done; 25, 26 measuring |
+| 9 · Training and fine-tuning | 28-33 | 🔨 written, measuring |
+| 10 · Beyond LLMs | 34 | 🔨 written, measuring |
 | 11 · Two Sparks | 35-38 | ⏳ needs the second Spark on and the CX7 link up |
 
 The full list with titles is in [README.md](README.md); the reasoning behind it is in [PLAN.md](PLAN.md).
@@ -31,9 +31,9 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 
 ## Current batch
 
-Lessons 14-19 done 2026-10-18 on the second DGX Spark. Next: 20 own recipe, 21 shootout (re-runs the lesson 19 harness on every checkpoint), 22 publish.
-- Quantized Qwen3-8B checkpoints live in `models/` on the machine that made them (gitignored): ModelOpt FP8 / NVFP4 / NVFP4-AWQ (+ the vLLM-loadable `-folded` copy), llm-compressor W4A16 RTN / GPTQ, NVFP4A16, NVFP4, FP8 dynamic. Lessons 17/18 list them in `results/checkpoints.json`.
-- If interrupted: lessons without a commit in `git log` are not finished. Re-run their scripts, then commit one lesson at a time.
+2026-10-18/19, overnight on both Sparks. Lessons 20-24 and 27 are committed. Lessons 25, 26 and 28-34 are written and their scripts pass smoke tests; their READMEs have `RUN_PENDING` markers until the full runs finish.
+- If interrupted: a lesson without a commit in `git log` is not finished. Its README lists the exact command to run; re-run it on an idle GPU, fill the `RUN_PENDING` spots, commit.
+- Open from lesson 20: `own-imatrix-a16` loads in vLLM but is broken; `check_checkpoint.py` decides whether the file or vLLM's Marlin FP4 path is at fault.
 
 ## Planned
 
@@ -66,4 +66,7 @@ uv sync                       # restore the environment if needed
 - PyTorch refuses MXFP4 on GB10, but Triton `tl.dot_scaled` and hand-written CUDA run it natively.
 - vLLM refuses ModelOpt's `NVFP4_AWQ` export (`o_proj.pre_quant_scale`); lesson 17's `fold_awq.py` makes a loadable copy.
 - vLLM's top-20 logprobs can miss all MMLU answer letters; the harness uses top-100 and counts a miss as wrong.
+- vLLM 0.23 refuses MXFP4 dense layers on GB10 (FlashInfer `cute-dsl` backend, capability 121), although the hardware runs MXFP4 (lessons 09, 13).
+- A CUDA graph stores raw addresses: keep every tensor it reads alive (lesson 23's bug).
+- `from_pretrained` returns eval mode: gradient checkpointing does nothing until `model.train()` (lesson 29).
 - Short benchmark trials are noisy. Pick configs with ~1 s trials, as lesson 13 does.

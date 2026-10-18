@@ -38,22 +38,22 @@ But memory bandwidth is only ~217 GB/s ([lesson 02](lessons/02-roofline/)). Chat
 | 12 | [The FP4 block-scaled MMA instruction (`kind::mxf4nvf4`)](lessons/12-fp4-block-scaled-mma/) | C | ✅ |
 | 13 | [CUTLASS NVFP4 GEMM + profiling with Nsight Compute](lessons/13-cutlass-and-profiling/) | C | ✅ |
 | **Part 6 · Business** ||||
-| 14 | Why NVIDIA is so expensive | – | ⏳ |
+| 14 | [Why NVIDIA is so expensive](lessons/14-why-nvidia-is-expensive/) | – | ✅ |
 | **Part 7 · Quantization** ||||
-| 15 | Number formats by hand: INT8, FP8, MXFP4, NVFP4 | A | ⏳ |
-| 16 | Why fewer bytes = faster tokens | A | ⏳ |
-| 17 | Quantize a model with NVIDIA ModelOpt | A | ⏳ |
-| 18 | Quantize with llm-compressor (+ GPTQ) | A | ⏳ |
-| 19 | Evaluation harness: KL divergence, perplexity, tasks, speed | A | ⏳ |
-| 20 | **Your own recipe**: layer sensitivity, mixed precision, calibration | A | ⏳ |
-| 21 | Shootout: NVFP4 vs FP8 vs EXL3 vs MXFP4 | A | ⏳ |
-| 22 | (optional) Publish to Hugging Face | – | ⏳ |
+| 15 | [Number formats by hand: INT8, FP8, MXFP4, NVFP4](lessons/15-formats-by-hand/) | A | ✅ |
+| 16 | [Why fewer bytes = faster tokens](lessons/16-fewer-bytes-faster-tokens/) | A | ✅ |
+| 17 | [Quantize a model with NVIDIA ModelOpt](lessons/17-modelopt/) | A | ✅ |
+| 18 | [Quantize with llm-compressor (+ GPTQ)](lessons/18-llm-compressor/) | A | ✅ |
+| 19 | [Evaluation harness: KL divergence, perplexity, tasks, speed](lessons/19-eval-harness/) | A | ✅ |
+| 20 | [**Your own recipe**: layer sensitivity, mixed precision, calibration](lessons/20-own-recipe/) | A | ✅ |
+| 21 | [Shootout: NVFP4 vs FP8 vs EXL3 vs MXFP4](lessons/21-shootout/) | A | ✅ |
+| 22 | [(optional) Publish to Hugging Face](lessons/22-publish/) | – | ✅ |
 | **Part 8 · Custom inference** ||||
-| 23 | An inference engine from scratch: decode loop, KV cache, sampling | A | ⏳ |
-| 24 | Attention kernels: FlashAttention (online softmax), paged KV cache | B | ⏳ |
+| 23 | [An inference engine from scratch: decode loop, KV cache, sampling](lessons/23-inference-from-scratch/) | A | ✅ |
+| 24 | [Attention kernels: FlashAttention (online softmax), paged KV cache](lessons/24-attention-kernels/) | B | ✅ |
 | 25 | Serving engines on GB10: vLLM, SGLang, TensorRT-LLM, llama.cpp | A | ⏳ |
 | 26 | Batching and throughput: prefill vs decode, concurrency curves | A | ⏳ |
-| 27 | Speculative decoding: draft models, EAGLE, MTP | A | ⏳ |
+| 27 | [Speculative decoding: draft models, EAGLE, MTP](lessons/27-speculative-decoding/) | A | ✅ |
 | **Part 9 · Training and fine-tuning** ||||
 | 28 | Train a tiny GPT from scratch, measure MFU | A | ⏳ |
 | 29 | Memory in practice: full fine-tune vs LoRA vs QLoRA on 128 GB | A | ⏳ |
