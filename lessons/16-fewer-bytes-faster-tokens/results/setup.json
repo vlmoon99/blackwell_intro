@@ -1,0 +1,9 @@
+[
+  {
+    "measured read bandwidth GB/s": 244.7447174444119,
+    "min M for FP8 _scaled_mm": 1,
+    "min M for NVFP4 _scaled_mm": 1,
+    "fused W4A16 rel. diff": "1.69e-03",
+    "NVFP4 M=1 step without CUDA graph (ms)": 18.987014770507812
+  }
+]
