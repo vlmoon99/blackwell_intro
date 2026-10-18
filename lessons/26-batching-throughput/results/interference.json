@@ -1,0 +1,32 @@
+[
+  {
+    "max tokens per step": 8192,
+    "users decoding": 16,
+    "long prompt": 4096,
+    "inject at step": 60,
+    "median step ms before": 68.9,
+    "longest step ms while prefilling": 878.7,
+    "steps until the long prompt's first token": 1,
+    "ms until the long prompt's first token": 951.3
+  },
+  {
+    "max tokens per step": 2048,
+    "users decoding": 16,
+    "long prompt": 4096,
+    "inject at step": 60,
+    "median step ms before": 68.8,
+    "longest step ms while prefilling": 471.3,
+    "steps until the long prompt's first token": 3,
+    "ms until the long prompt's first token": 1076.5
+  },
+  {
+    "max tokens per step": 512,
+    "users decoding": 16,
+    "long prompt": 4096,
+    "inject at step": 60,
+    "median step ms before": 68.8,
+    "longest step ms while prefilling": 134.4,
+    "steps until the long prompt's first token": 9,
+    "ms until the long prompt's first token": 1182.4
+  }
+]

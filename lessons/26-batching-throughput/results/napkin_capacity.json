@@ -1,0 +1,44 @@
+[
+  {
+    "format": "BF16",
+    "gpu_memory_utilization": 0.45,
+    "KV cache GiB": 36.42,
+    "KV tokens": 265202,
+    "users at 4096 tokens": 64
+  },
+  {
+    "format": "FP8",
+    "gpu_memory_utilization": 0.45,
+    "KV cache GiB": 42.82,
+    "KV tokens": 311805,
+    "users at 4096 tokens": 76
+  },
+  {
+    "format": "NVFP4",
+    "gpu_memory_utilization": 0.45,
+    "KV cache GiB": 45.72,
+    "KV tokens": 332922,
+    "users at 4096 tokens": 81
+  },
+  {
+    "format": "BF16",
+    "gpu_memory_utilization": 0.85,
+    "KV cache GiB": 85.06,
+    "KV tokens": 619388,
+    "users at 4096 tokens": 151
+  },
+  {
+    "format": "FP8",
+    "gpu_memory_utilization": 0.85,
+    "KV cache GiB": 91.46,
+    "KV tokens": 665991,
+    "users at 4096 tokens": 162
+  },
+  {
+    "format": "NVFP4",
+    "gpu_memory_utilization": 0.85,
+    "KV cache GiB": 94.36,
+    "KV tokens": 687108,
+    "users at 4096 tokens": 167
+  }
+]

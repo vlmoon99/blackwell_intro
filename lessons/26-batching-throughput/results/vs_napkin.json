@@ -1,0 +1,272 @@
+[
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 1,
+    "step ms measured": 71.82,
+    "step ms napkin": 62.01784424489796,
+    "tok/s measured": 13.9,
+    "tok/s napkin": 16.12439149047441,
+    "measured / napkin": 0.8635177422013083
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 2,
+    "step ms measured": 67.39,
+    "step ms napkin": 62.40303542857143,
+    "tok/s measured": 29.7,
+    "tok/s napkin": 32.04972300248544,
+    "measured / napkin": 0.9259984482648973
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 4,
+    "step ms measured": 68.27,
+    "step ms napkin": 63.17341779591837,
+    "tok/s measured": 58.6,
+    "tok/s napkin": 63.31777097959135,
+    "measured / napkin": 0.9253466793015728
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 8,
+    "step ms measured": 70.36,
+    "step ms napkin": 64.71418253061225,
+    "tok/s measured": 113.7,
+    "tok/s napkin": 123.62050615745164,
+    "measured / napkin": 0.9197581371604925
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 16,
+    "step ms measured": 74.23,
+    "step ms napkin": 67.795712,
+    "tok/s measured": 215.6,
+    "tok/s napkin": 236.0031265694208,
+    "measured / napkin": 0.9133195742961066
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 32,
+    "step ms measured": 88.06,
+    "step ms napkin": 73.95877093877552,
+    "tok/s measured": 363.4,
+    "tok/s napkin": 432.6734962441468,
+    "measured / napkin": 0.8398679416168012
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 64,
+    "step ms measured": 101.83,
+    "step ms napkin": 86.28488881632653,
+    "tok/s measured": 628.5,
+    "tok/s napkin": 741.7289502016504,
+    "measured / napkin": 0.8473425200464159
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 128,
+    "step ms measured": 134.08,
+    "step ms napkin": 110.93712457142857,
+    "tok/s measured": 954.6,
+    "tok/s napkin": 1153.8067215505052,
+    "measured / napkin": 0.8273950221616092
+  },
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "users": 256,
+    "step ms measured": 209.04,
+    "step ms napkin": 160.24159608163265,
+    "tok/s measured": 1224.6,
+    "tok/s napkin": 1597.5876817251913,
+    "measured / napkin": 0.7665594913970181
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 1,
+    "step ms measured": 44.24,
+    "step ms napkin": 34.26274220408163,
+    "tok/s measured": 22.6,
+    "tok/s napkin": 29.186221991328896,
+    "measured / napkin": 0.7744742812857511
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 2,
+    "step ms measured": 43.02,
+    "step ms napkin": 34.6479333877551,
+    "tok/s measured": 46.5,
+    "tok/s napkin": 57.72350049330267,
+    "measured / napkin": 0.8053912921374965
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 4,
+    "step ms measured": 43.95,
+    "step ms napkin": 35.41831575510204,
+    "tok/s measured": 91.0,
+    "tok/s napkin": 112.93591789225032,
+    "measured / napkin": 0.8058774915836642
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 8,
+    "step ms measured": 45.89,
+    "step ms napkin": 36.959080489795916,
+    "tok/s measured": 174.3,
+    "tok/s napkin": 216.45560154584285,
+    "measured / napkin": 0.8053841902330773
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 16,
+    "step ms measured": 49.62,
+    "step ms napkin": 40.040609959183676,
+    "tok/s measured": 322.5,
+    "tok/s napkin": 399.5943122822048,
+    "measured / napkin": 0.8069449810395743
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 32,
+    "step ms measured": 52.65,
+    "step ms napkin": 46.20366889795918,
+    "tok/s measured": 607.7,
+    "tok/s napkin": 692.585692072896,
+    "measured / napkin": 0.8775625621644669
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 64,
+    "step ms measured": 67.9,
+    "step ms napkin": 58.5297867755102,
+    "tok/s measured": 942.5,
+    "tok/s napkin": 1093.4603306427664,
+    "measured / napkin": 0.8619998052357909
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 128,
+    "step ms measured": 100.27,
+    "step ms napkin": 83.18202253061224,
+    "tok/s measured": 1276.6,
+    "tok/s napkin": 1538.7940339259492,
+    "measured / napkin": 0.8295803583386082
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "users": 256,
+    "step ms measured": 171.85,
+    "step ms napkin": 132.48649404081632,
+    "tok/s measured": 1489.6,
+    "tok/s napkin": 1932.272431642215,
+    "measured / napkin": 0.7709426478953525
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 1,
+    "step ms measured": 25.35,
+    "step ms napkin": 21.4170853877551,
+    "tok/s measured": 39.4,
+    "tok/s napkin": 46.6916941262108,
+    "measured / napkin": 0.8448554393591755
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 2,
+    "step ms measured": 24.0,
+    "step ms napkin": 21.609680979591836,
+    "tok/s measured": 83.3,
+    "tok/s napkin": 92.55111178590735,
+    "measured / napkin": 0.9004033741496599
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 4,
+    "step ms measured": 24.36,
+    "step ms napkin": 21.994872163265306,
+    "tok/s measured": 164.2,
+    "tok/s napkin": 181.86057051427616,
+    "measured / napkin": 0.9029093663080996
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 8,
+    "step ms measured": 25.24,
+    "step ms napkin": 22.765254530612243,
+    "tok/s measured": 316.9,
+    "tok/s napkin": 351.41271929301155,
+    "measured / napkin": 0.9019514473301206
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 16,
+    "step ms measured": 27.39,
+    "step ms napkin": 24.306019265306123,
+    "tok/s measured": 584.2,
+    "tok/s napkin": 658.2731555239919,
+    "measured / napkin": 0.8874048654730238
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 32,
+    "step ms measured": 32.47,
+    "step ms napkin": 27.387548734693876,
+    "tok/s measured": 985.4,
+    "tok/s napkin": 1168.4141691535608,
+    "measured / napkin": 0.8434723971263898
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 64,
+    "step ms measured": 41.04,
+    "step ms napkin": 33.550607673469386,
+    "tok/s measured": 1559.3,
+    "tok/s napkin": 1907.56604538668,
+    "measured / napkin": 0.8175099335640689
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 128,
+    "step ms measured": 57.61,
+    "step ms napkin": 45.87672555102041,
+    "tok/s measured": 2221.7,
+    "tok/s napkin": 2790.08578887455,
+    "measured / napkin": 0.7963326775042598
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "users": 256,
+    "step ms measured": 92.59,
+    "step ms napkin": 70.52896130612245,
+    "tok/s measured": 2765.0,
+    "tok/s napkin": 3629.7145918378533,
+    "measured / napkin": 0.761734110661221
+  }
+]

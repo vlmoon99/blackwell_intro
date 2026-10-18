@@ -1,0 +1,121 @@
+{
+ "name": "curve-BF16",
+ "model": "/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+ "mode": "curve",
+ "vllm_kwargs": {
+  "model": "/hf/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+  "gpu_memory_utilization": 0.45,
+  "enable_prefix_caching": false,
+  "seed": 0,
+  "max_num_seqs": 256,
+  "max_model_len": 2048
+ },
+ "load s": 186.0,
+ "rows": [
+  {
+   "users": 1,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 0.116,
+   "total (s)": 18.429,
+   "decode step ms": 71.82,
+   "decode tok/s per user": 13.92,
+   "decode tok/s all users": 13.9,
+   "tok/s all users incl. prefill": 13.9
+  },
+  {
+   "users": 2,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 0.207,
+   "total (s)": 17.393,
+   "decode step ms": 67.39,
+   "decode tok/s per user": 14.84,
+   "decode tok/s all users": 29.7,
+   "tok/s all users incl. prefill": 29.4
+  },
+  {
+   "users": 4,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 0.431,
+   "total (s)": 17.84,
+   "decode step ms": 68.27,
+   "decode tok/s per user": 14.65,
+   "decode tok/s all users": 58.6,
+   "tok/s all users incl. prefill": 57.4
+  },
+  {
+   "users": 8,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 0.823,
+   "total (s)": 18.764,
+   "decode step ms": 70.36,
+   "decode tok/s per user": 14.21,
+   "decode tok/s all users": 113.7,
+   "tok/s all users incl. prefill": 109.1
+  },
+  {
+   "users": 16,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 1.563,
+   "total (s)": 20.491,
+   "decode step ms": 74.23,
+   "decode tok/s per user": 13.47,
+   "decode tok/s all users": 215.6,
+   "tok/s all users incl. prefill": 199.9
+  },
+  {
+   "users": 32,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 3.279,
+   "total (s)": 25.734,
+   "decode step ms": 88.06,
+   "decode tok/s per user": 11.36,
+   "decode tok/s all users": 363.4,
+   "tok/s all users incl. prefill": 318.3
+  },
+  {
+   "users": 64,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 6.29,
+   "total (s)": 32.258,
+   "decode step ms": 101.83,
+   "decode tok/s per user": 9.82,
+   "decode tok/s all users": 628.5,
+   "tok/s all users incl. prefill": 507.9
+  },
+  {
+   "users": 128,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 12.548,
+   "total (s)": 46.739,
+   "decode step ms": 134.08,
+   "decode tok/s per user": 7.46,
+   "decode tok/s all users": 954.6,
+   "tok/s all users incl. prefill": 701.1
+  },
+  {
+   "users": 256,
+   "prompt": 512,
+   "new tokens": 256,
+   "time to first token, whole batch (s)": 25.19,
+   "total (s)": 78.496,
+   "decode step ms": 209.04,
+   "decode tok/s per user": 4.78,
+   "decode tok/s all users": 1224.6,
+   "tok/s all users incl. prefill": 834.9
+  }
+ ],
+ "kv_cache_tokens": 262608,
+ "max_concurrency": {
+  "tokens per request": 2048,
+  "x": 128.23
+ },
+ "weights_gib": 15.27
+}

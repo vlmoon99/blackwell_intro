@@ -1,0 +1,29 @@
+[
+  {
+    "format": "BF16",
+    "KV cache": "auto",
+    "weights GiB (vLLM)": 15.27,
+    "KV cache tokens (vLLM)": 262608,
+    "users at 4096 tokens": 64,
+    "napkin users at 4096 (BF16 KV)": 64,
+    "napkin users at 4096 (this KV)": 64
+  },
+  {
+    "format": "FP8",
+    "KV cache": "auto",
+    "weights GiB (vLLM)": 8.88,
+    "KV cache tokens (vLLM)": 313024,
+    "users at 4096 tokens": 76,
+    "napkin users at 4096 (BF16 KV)": 76,
+    "napkin users at 4096 (this KV)": 76
+  },
+  {
+    "format": "NVFP4",
+    "KV cache": "fp8_e4m3",
+    "weights GiB (vLLM)": 5.98,
+    "KV cache tokens (vLLM)": 681600,
+    "users at 4096 tokens": 166,
+    "napkin users at 4096 (BF16 KV)": 81,
+    "napkin users at 4096 (this KV)": 162
+  }
+]

@@ -1,0 +1,74 @@
+[
+  {
+    "format": "BF16",
+    "context": 256,
+    "KV MB per user": 37.748736,
+    "users where KV read = weight read": 400.01339382595484,
+    "per-user cost": "FLOPs",
+    "ceiling tok/s (many users)": 5498.293593272925
+  },
+  {
+    "format": "FP8",
+    "context": 256,
+    "KV MB per user": 37.748736,
+    "users where KV read = weight read": 219.87491183810764,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 6490.283542209201
+  },
+  {
+    "format": "NVFP4",
+    "context": 256,
+    "KV MB per user": 37.748736,
+    "users where KV read = weight read": 137.75295681423611,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 6490.283542209201
+  },
+  {
+    "format": "BF16",
+    "context": 1024,
+    "KV MB per user": 150.994944,
+    "users where KV read = weight read": 100.00334845648871,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 1622.5708855523003
+  },
+  {
+    "format": "FP8",
+    "context": 1024,
+    "KV MB per user": 150.994944,
+    "users where KV read = weight read": 54.96872795952691,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 1622.5708855523003
+  },
+  {
+    "format": "NVFP4",
+    "context": 1024,
+    "KV MB per user": 150.994944,
+    "users where KV read = weight read": 34.43823920355903,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 1622.5708855523003
+  },
+  {
+    "format": "BF16",
+    "context": 4096,
+    "KV MB per user": 603.979776,
+    "users where KV read = weight read": 25.000837114122177,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 405.6427213880751
+  },
+  {
+    "format": "FP8",
+    "context": 4096,
+    "KV MB per user": 603.979776,
+    "users where KV read = weight read": 13.742181989881727,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 405.6427213880751
+  },
+  {
+    "format": "NVFP4",
+    "context": 4096,
+    "KV MB per user": 603.979776,
+    "users where KV read = weight read": 8.609559800889757,
+    "per-user cost": "KV bytes",
+    "ceiling tok/s (many users)": 405.6427213880751
+  }
+]
