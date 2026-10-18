@@ -1,0 +1,16 @@
+[
+  {
+    "layer": "model.layers.0.self_attn.o_proj.weight",
+    "dequant(W_q) alone vs BF16": "48.5%",
+    "dequant(W_q)\u00b7s vs BF16": "9.9%",
+    "1. fold + quantize again vs BF16": "12.0%",
+    "2. plain NVFP4 o_proj vs BF16": "9.5%"
+  },
+  {
+    "layer": "model.layers.35.self_attn.o_proj.weight",
+    "dequant(W_q) alone vs BF16": "32.5%",
+    "dequant(W_q)\u00b7s vs BF16": "9.7%",
+    "1. fold + quantize again vs BF16": "12.6%",
+    "2. plain NVFP4 o_proj vs BF16": "9.5%"
+  }
+]

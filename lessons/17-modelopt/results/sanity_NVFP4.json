@@ -1,0 +1,11 @@
+{
+  "name": "NVFP4",
+  "model": "models/Qwen3-8B-NVFP4-modelopt",
+  "load_s": 174.5,
+  "decode_tok_s": 40.1,
+  "answers": {
+    "In two sentences, why does a smaller number format make LLM inference faster?": "A smaller number format reduces the memory footprint of model parameters, allowing more data to fit in cache and improving computational efficiency. This leads to faster inference speeds as the model can process information more quickly with less latency.",
+    "A train leaves at 14:10 and arrives at 16:45. How many minutes is the trip? Answer with the number and one line of working.": "To find the duration of the trip, subtract the departure time from the arrival time:\n\n16:45 - 14:10 = 2 hours 35 minutes = 155 minutes\n\n**Answer: 155**",
+    "Write a Python one-liner that returns the squares of the even numbers in a list xs.": "You can write a Python one-liner to return the squares of the even numbers in a list `xs` using list comprehension:\n\n```python\n[x**2 for x in xs if x % 2 == 0]\n```\n\nThis one-liner does the following:\n- Iterates through each element `x` in the list `xs`.\n- Checks if `x` is even (`x % 2 == 0`).\n- If even, it squares the number (`x**2`).\n- Collects all such squared values into a new list."
+  }
+}

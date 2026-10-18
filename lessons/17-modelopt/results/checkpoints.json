@@ -1,0 +1,34 @@
+[
+  {
+    "name": "Qwen3-8B-FP8-modelopt",
+    "path": "models/Qwen3-8B-FP8-modelopt",
+    "tool": "ModelOpt",
+    "format": "FP8",
+    "weights_GB": 9.44,
+    "vllm_loads": true
+  },
+  {
+    "name": "Qwen3-8B-NVFP4-modelopt",
+    "path": "models/Qwen3-8B-NVFP4-modelopt",
+    "tool": "ModelOpt",
+    "format": "NVFP4",
+    "weights_GB": 6.4,
+    "vllm_loads": true
+  },
+  {
+    "name": "Qwen3-8B-NVFP4-AWQ-modelopt",
+    "path": "models/Qwen3-8B-NVFP4-AWQ-modelopt",
+    "tool": "ModelOpt",
+    "format": "NVFP4-AWQ",
+    "weights_GB": 6.4,
+    "vllm_loads": false
+  },
+  {
+    "name": "Qwen3-8B-NVFP4-AWQ-folded-modelopt",
+    "path": "models/Qwen3-8B-NVFP4-AWQ-folded-modelopt",
+    "tool": "ModelOpt + fold_awq.py",
+    "format": "NVFP4-AWQ",
+    "weights_GB": 6.4,
+    "vllm_loads": true
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "qformat": "nvfp4",
+  "calib_samples": 512,
+  "calib_seq_len": 512,
+  "load_s": 87.3,
+  "calibrate_s": 98.5,
+  "export_s": 47.5,
+  "peak_gpu_mem_GB": 18.3,
+  "quantized_linears": 252,
+  "all_linears": 253,
+  "weights_GB": 6.4,
+  "preview": "A GPU, or Graphics Processing Unit, is a specialized electronic circuit designed to rapidly manipulate and alter memory to accelerate the creation of images in a computer."
+}
