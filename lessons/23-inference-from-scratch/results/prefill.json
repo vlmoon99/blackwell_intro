@@ -1,0 +1,42 @@
+[
+  {
+    "prompt tokens": 128,
+    "ms": 98.51536865234375,
+    "tokens/s": 1299.289661613166,
+    "TFLOPS": 18.110808322306905,
+    "% of BF16 matmul peak (lesson 02)": 20.793120921133074,
+    "attention share of FLOPs": 0.0027081365751828197
+  },
+  {
+    "prompt tokens": 512,
+    "ms": 155.01512451171877,
+    "tokens/s": 3302.9035174002915,
+    "TFLOPS": 46.389150322376295,
+    "% of BF16 matmul peak (lesson 02)": 53.25964445737807,
+    "attention share of FLOPs": 0.010750827039974827
+  },
+  {
+    "prompt tokens": 1024,
+    "ms": 275.249755859375,
+    "tokens/s": 3720.2576140454826,
+    "TFLOPS": 52.80809039773368,
+    "% of BF16 matmul peak (lesson 02)": 60.62926566903982,
+    "attention share of FLOPs": 0.021274773841186992
+  },
+  {
+    "prompt tokens": 2048,
+    "ms": 591.765576171875,
+    "tokens/s": 3460.829900327237,
+    "TFLOPS": 50.16861372997687,
+    "% of BF16 matmul peak (lesson 02)": 57.59886765783797,
+    "attention share of FLOPs": 0.04166491980871225
+  },
+  {
+    "prompt tokens": 4096,
+    "ms": 1206.6103515625,
+    "tokens/s": 3394.6335655880002,
+    "TFLOPS": 51.25828204773889,
+    "% of BF16 matmul peak (lesson 02)": 58.84992198362675,
+    "attention share of FLOPs": 0.07999839006061127
+  }
+]

@@ -1,0 +1,56 @@
+[
+  {
+    "prompt": "The capital of France is",
+    "tokens": 5,
+    "max |logit diff|": 0.375,
+    "mean |logit diff|": 0.05366910248994827,
+    "top-1 agree": "100%",
+    "KL max (nats)": "1.43e-03",
+    "greedy 32 tokens identical to HF": "32/32"
+  },
+  {
+    "prompt": "def fibonacci(n):\\n    ",
+    "tokens": 5,
+    "max |logit diff|": 0.21875,
+    "mean |logit diff|": 0.03093278408050537,
+    "top-1 agree": "100%",
+    "KL max (nats)": "4.50e-04",
+    "greedy 32 tokens identical to HF": "32/32"
+  },
+  {
+    "prompt": "In one sentence, what does a GPU tensor ",
+    "tokens": 12,
+    "max |logit diff|": 0.0,
+    "mean |logit diff|": 0.0,
+    "top-1 agree": "100%",
+    "KL max (nats)": "0.00e+00",
+    "greedy 32 tokens identical to HF": "32/32"
+  },
+  {
+    "prompt": "decode mode: nocache (teacher-forced, 32 steps x 3 prompts)",
+    "tokens": "",
+    "max |logit diff|": 0.625,
+    "mean |logit diff|": null,
+    "top-1 agree": "99%",
+    "KL max (nats)": "",
+    "greedy 32 tokens identical to HF": "vs one full forward"
+  },
+  {
+    "prompt": "decode mode: cache (teacher-forced, 32 steps x 3 prompts)",
+    "tokens": "",
+    "max |logit diff|": 0.96875,
+    "mean |logit diff|": null,
+    "top-1 agree": "98%",
+    "KL max (nats)": "",
+    "greedy 32 tokens identical to HF": "vs one full forward"
+  },
+  {
+    "prompt": "decode mode: graph (teacher-forced, 32 steps x 3 prompts)",
+    "tokens": "",
+    "max |logit diff|": 0.90625,
+    "mean |logit diff|": null,
+    "top-1 agree": "99%",
+    "KL max (nats)": "",
+    "greedy 32 tokens identical to HF": "vs one full forward"
+  }
+]

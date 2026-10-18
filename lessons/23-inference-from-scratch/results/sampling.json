@@ -1,0 +1,100 @@
+[
+  {
+    "prompt": "confident",
+    "setting": "greedy",
+    "entropy (nats)": 0.0,
+    "tokens that can be picked": 1,
+    "top 3": "' Paris' 1.00, '\"' 0.00, '!' 0.00"
+  },
+  {
+    "prompt": "confident",
+    "setting": "temperature 0.7",
+    "entropy (nats)": 0.8805049061775208,
+    "tokens that can be picked": 151936,
+    "top 3": "' Paris' 0.81, ' a' 0.10, ' in' 0.02"
+  },
+  {
+    "prompt": "confident",
+    "setting": "temperature 1.0",
+    "entropy (nats)": 2.558187961578369,
+    "tokens that can be picked": 151936,
+    "top 3": "' Paris' 0.53, ' a' 0.12, ' in' 0.04"
+  },
+  {
+    "prompt": "confident",
+    "setting": "temperature 1.5",
+    "entropy (nats)": 7.411947250366211,
+    "tokens that can be picked": 151936,
+    "top 3": "' Paris' 0.13, ' a' 0.05, ' in' 0.02"
+  },
+  {
+    "prompt": "confident",
+    "setting": "top-k 50",
+    "entropy (nats)": 1.9164137840270996,
+    "tokens that can be picked": 50,
+    "top 3": "' Paris' 0.57, ' a' 0.13, ' in' 0.04"
+  },
+  {
+    "prompt": "confident",
+    "setting": "top-p 0.9",
+    "entropy (nats)": 1.7655861377716064,
+    "tokens that can be picked": 32,
+    "top 3": "' Paris' 0.59, ' a' 0.13, ' in' 0.04"
+  },
+  {
+    "prompt": "confident",
+    "setting": "min-p 0.1",
+    "entropy (nats)": 0.4750515818595886,
+    "tokens that can be picked": 2,
+    "top 3": "' Paris' 0.82, ' a' 0.18, '!' 0.00"
+  },
+  {
+    "prompt": "open",
+    "setting": "greedy",
+    "entropy (nats)": 0.0,
+    "tokens that can be picked": 1,
+    "top 3": "' young' 1.00, '\"' 0.00, '!' 0.00"
+  },
+  {
+    "prompt": "open",
+    "setting": "temperature 0.7",
+    "entropy (nats)": 3.0130867958068848,
+    "tokens that can be picked": 151936,
+    "top 3": "' young' 0.34, ' king' 0.12, ' boy' 0.08"
+  },
+  {
+    "prompt": "open",
+    "setting": "temperature 1.0",
+    "entropy (nats)": 5.22992467880249,
+    "tokens that can be picked": 151936,
+    "top 3": "' young' 0.14, ' king' 0.06, ' boy' 0.05"
+  },
+  {
+    "prompt": "open",
+    "setting": "temperature 1.5",
+    "entropy (nats)": 8.491827011108398,
+    "tokens that can be picked": 151936,
+    "top 3": "' young' 0.03, ' king' 0.02, ' boy' 0.01"
+  },
+  {
+    "prompt": "open",
+    "setting": "top-k 50",
+    "entropy (nats)": 3.2322678565979004,
+    "tokens that can be picked": 50,
+    "top 3": "' young' 0.20, ' king' 0.10, ' boy' 0.07"
+  },
+  {
+    "prompt": "open",
+    "setting": "top-p 0.9",
+    "entropy (nats)": 4.475804328918457,
+    "tokens that can be picked": 636,
+    "top 3": "' young' 0.15, ' king' 0.07, ' boy' 0.06"
+  },
+  {
+    "prompt": "open",
+    "setting": "min-p 0.1",
+    "entropy (nats)": 2.212864875793457,
+    "tokens that can be picked": 12,
+    "top 3": "' young' 0.29, ' king' 0.14, ' boy' 0.11"
+  }
+]

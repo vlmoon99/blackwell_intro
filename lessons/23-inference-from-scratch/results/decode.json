@@ -1,0 +1,146 @@
+[
+  {
+    "context": 128,
+    "mode": "no cache (recompute all)",
+    "ms / token": 98.37948608398438,
+    "tok/s": 10.16472071368946,
+    "bound ms (bytes / 245 GB/s)": 61.86054217142857,
+    "% of bound": 62.87951343699804,
+    "KV cache read MB": 19.021824
+  },
+  {
+    "context": 128,
+    "mode": "KV cache",
+    "ms / token": 76.89461059570313,
+    "tok/s": 13.004812590284189,
+    "bound ms (bytes / 245 GB/s)": 61.86054217142857,
+    "% of bound": 80.44847576728003,
+    "KV cache read MB": 19.021824
+  },
+  {
+    "context": 128,
+    "mode": "KV cache + CUDA graph",
+    "ms / token": 73.58634033203126,
+    "tok/s": 13.589478638125886,
+    "bound ms (bytes / 245 GB/s)": 61.86054217142857,
+    "% of bound": 84.0652516381514,
+    "KV cache read MB": 19.021824
+  },
+  {
+    "context": 512,
+    "mode": "no cache (recompute all)",
+    "ms / token": 152.60216064453124,
+    "tok/s": 6.552987164640363,
+    "bound ms (bytes / 245 GB/s)": 62.09165688163265,
+    "% of bound": 40.68858305765922,
+    "KV cache read MB": 75.644928
+  },
+  {
+    "context": 512,
+    "mode": "KV cache",
+    "ms / token": 77.072802734375,
+    "tok/s": 12.974745494158514,
+    "bound ms (bytes / 245 GB/s)": 62.09165688163265,
+    "% of bound": 80.56234453497997,
+    "KV cache read MB": 75.644928
+  },
+  {
+    "context": 512,
+    "mode": "KV cache + CUDA graph",
+    "ms / token": 74.98260498046874,
+    "tok/s": 13.336426498658952,
+    "bound ms (bytes / 245 GB/s)": 62.09165688163265,
+    "% of bound": 82.80808181818452,
+    "KV cache read MB": 75.644928
+  },
+  {
+    "context": 1024,
+    "mode": "no cache (recompute all)",
+    "ms / token": 277.8000732421875,
+    "tok/s": 3.5997110739715135,
+    "bound ms (bytes / 245 GB/s)": 62.39980982857143,
+    "% of bound": 22.462128645362505,
+    "KV cache read MB": 151.1424
+  },
+  {
+    "context": 1024,
+    "mode": "KV cache",
+    "ms / token": 77.66952514648438,
+    "tok/s": 12.875062620944373,
+    "bound ms (bytes / 245 GB/s)": 62.39980982857143,
+    "% of bound": 80.34014590778773,
+    "KV cache read MB": 151.1424
+  },
+  {
+    "context": 1024,
+    "mode": "KV cache + CUDA graph",
+    "ms / token": 76.06760864257812,
+    "tok/s": 13.146200042895256,
+    "bound ms (bytes / 245 GB/s)": 62.39980982857143,
+    "% of bound": 82.03203826450215,
+    "KV cache read MB": 151.1424
+  },
+  {
+    "context": 2048,
+    "mode": "no cache (recompute all)",
+    "ms / token": 597.0787109375,
+    "tok/s": 1.6748210607439935,
+    "bound ms (bytes / 245 GB/s)": 63.01611572244897,
+    "% of bound": 10.554071777823824,
+    "KV cache read MB": 302.137344
+  },
+  {
+    "context": 2048,
+    "mode": "KV cache",
+    "ms / token": 78.26598510742187,
+    "tok/s": 12.77694260958291,
+    "bound ms (bytes / 245 GB/s)": 63.01611572244897,
+    "% of bound": 80.51532940645659,
+    "KV cache read MB": 302.137344
+  },
+  {
+    "context": 2048,
+    "mode": "KV cache + CUDA graph",
+    "ms / token": 78.12970581054687,
+    "tok/s": 12.799229046437906,
+    "bound ms (bytes / 245 GB/s)": 63.01611572244897,
+    "% of bound": 80.65576987484614,
+    "KV cache read MB": 302.137344
+  },
+  {
+    "context": 4096,
+    "mode": "no cache (recompute all)",
+    "ms / token": 1202.2752929687501,
+    "tok/s": 0.8317562590267688,
+    "bound ms (bytes / 245 GB/s)": 64.24872751020408,
+    "% of bound": 5.343928124111759,
+    "KV cache read MB": 604.127232
+  },
+  {
+    "context": 4096,
+    "mode": "KV cache",
+    "ms / token": 79.55481567382813,
+    "tok/s": 12.569949305142806,
+    "bound ms (bytes / 245 GB/s)": 64.24872751020408,
+    "% of bound": 80.76032477231993,
+    "KV cache read MB": 604.127232
+  },
+  {
+    "context": 4096,
+    "mode": "KV cache + CUDA graph",
+    "ms / token": 81.98629760742188,
+    "tok/s": 12.197160125321652,
+    "bound ms (bytes / 245 GB/s)": 64.24872751020408,
+    "% of bound": 78.36520172901174,
+    "KV cache read MB": 604.127232
+  },
+  {
+    "context": 128,
+    "mode": "KV cache + CUDA graph, 4096-slot bucket",
+    "ms / token": 81.95973510742186,
+    "tok/s": 12.201113128163891,
+    "bound ms (bytes / 245 GB/s)": 61.86054217142857,
+    "% of bound": 75.47674732031533,
+    "KV cache read MB": 603.979776
+  }
+]
