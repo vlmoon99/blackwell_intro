@@ -1,0 +1,32 @@
+[
+  {
+    "policy": "reserve max",
+    "avg concurrent requests": 8.0,
+    "memory holding real tokens": "7.4%",
+    "memory reserved but empty": "89.2%",
+    "memory free (fragments, or too small for the next request)": "3.4%",
+    "admissions blocked by fragmentation": 0,
+    "time to serve all (steps)": 695482,
+    "throughput vs reserve max": "1.0\u00d7"
+  },
+  {
+    "policy": "exact, first-fit",
+    "avg concurrent requests": 95.37229368761423,
+    "memory holding real tokens": "86.0%",
+    "memory reserved but empty": "0.0%",
+    "memory free (fragments, or too small for the next request)": "14.0%",
+    "admissions blocked by fragmentation": 3905,
+    "time to serve all (steps)": 70673,
+    "throughput vs reserve max": "9.8\u00d7"
+  },
+  {
+    "policy": "paged (16)",
+    "avg concurrent requests": 110.11577215292732,
+    "memory holding real tokens": "99.2%",
+    "memory reserved but empty": "0.3%",
+    "memory free (fragments, or too small for the next request)": "0.4%",
+    "admissions blocked by fragmentation": 0,
+    "time to serve all (steps)": 62484,
+    "throughput vs reserve max": "11.1\u00d7"
+  }
+]

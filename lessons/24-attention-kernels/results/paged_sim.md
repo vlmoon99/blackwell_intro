@@ -1,0 +1,7 @@
+### 4,000 requests, 40 GB of KV memory (271,267 tokens), median length 1026, max 32,768
+
+| policy           |   avg concurrent requests | memory holding real tokens   | memory reserved but empty   | memory free (fragments, or too small for the next request)   |   admissions blocked by fragmentation |   time to serve all (steps) | throughput vs reserve max   |
+|------------------|---------------------------|------------------------------|-----------------------------|--------------------------------------------------------------|---------------------------------------|-----------------------------|-----------------------------|
+| reserve max      |                       8.0 | 7.4%                         | 89.2%                       | 3.4%                                                         |                                     0 |                      695482 | 1.0×                        |
+| exact, first-fit |                      95.4 | 86.0%                        | 0.0%                        | 14.0%                                                        |                                  3905 |                       70673 | 9.8×                        |
+| paged (16)       |                     110.1 | 99.2%                        | 0.3%                        | 0.4%                                                         |                                     0 |                       62484 | 11.1×                       |

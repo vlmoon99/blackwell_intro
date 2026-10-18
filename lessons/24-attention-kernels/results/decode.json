@@ -1,0 +1,482 @@
+[
+  {
+    "method": "naive (PyTorch)",
+    "batch": 1,
+    "context": 1024,
+    "\u00b5s": 363.48304748535156,
+    "KV read GB/s": 11.539201151242224,
+    "KV MB": 4.194304
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 1,
+    "context": 1024,
+    "\u00b5s": 16.257120370864868,
+    "KV read GB/s": 257.9979666950615,
+    "KV MB": 4.194304
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 1,
+    "context": 1024,
+    "\u00b5s": 29.84335899353027,
+    "KV read GB/s": 140.54396493736786,
+    "KV MB": 4.194304
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 1,
+    "context": 1024,
+    "\u00b5s": 31.155359745025635,
+    "KV read GB/s": 134.62543954960032,
+    "KV MB": 4.194304
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 1,
+    "context": 1024,
+    "\u00b5s": 31.188480854034427,
+    "KV read GB/s": 134.48247189819253,
+    "KV MB": 4.194304
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 1,
+    "context": 4096,
+    "\u00b5s": 1829.7230529785156,
+    "KV read GB/s": 9.169265246283693,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 1,
+    "context": 4096,
+    "\u00b5s": 26.729600429534912,
+    "KV read GB/s": 627.6643021368171,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 1,
+    "context": 4096,
+    "\u00b5s": 98.04320335388184,
+    "KV read GB/s": 171.1206430031005,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 1,
+    "context": 4096,
+    "\u00b5s": 32.2326397895813,
+    "KV read GB/s": 520.503939780414,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 1,
+    "context": 4096,
+    "\u00b5s": 32.253921031951904,
+    "KV read GB/s": 520.1605095820717,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 1,
+    "context": 16384,
+    "\u00b5s": 7470.968673478312,
+    "KV read GB/s": 8.982618845429538,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 1,
+    "context": 16384,
+    "\u00b5s": 282.3148727416992,
+    "KV read GB/s": 237.70927598773903,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 1,
+    "context": 16384,
+    "\u00b5s": 494.57950592041016,
+    "KV read GB/s": 135.68872789241584,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 1,
+    "context": 16384,
+    "\u00b5s": 277.5846481323242,
+    "KV read GB/s": 241.75999808177178,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 1,
+    "context": 16384,
+    "\u00b5s": 288.99919509887695,
+    "KV read GB/s": 232.21124881347737,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 1,
+    "context": 32768,
+    "\u00b5s": 15485.623267389114,
+    "KV read GB/s": 8.667247399892947,
+    "KV MB": 134.217728
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 1,
+    "context": 32768,
+    "\u00b5s": 564.9631881713867,
+    "KV read GB/s": 237.56897937796936,
+    "KV MB": 134.217728
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 1,
+    "context": 32768,
+    "\u00b5s": 974.3750762939453,
+    "KV read GB/s": 137.7474971039897,
+    "KV MB": 134.217728
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 1,
+    "context": 32768,
+    "\u00b5s": 558.98193359375,
+    "KV read GB/s": 240.11103031023023,
+    "KV MB": 134.217728
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 1,
+    "context": 32768,
+    "\u00b5s": 560.4715347290039,
+    "KV read GB/s": 239.4728718290684,
+    "KV MB": 134.217728
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 4,
+    "context": 1024,
+    "\u00b5s": 1876.253662109375,
+    "KV read GB/s": 8.941869822195708,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 4,
+    "context": 1024,
+    "\u00b5s": 24.646720886230472,
+    "KV read GB/s": 680.7078344191833,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 4,
+    "context": 1024,
+    "\u00b5s": 34.22832012176514,
+    "KV read GB/s": 490.1559860465279,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 4,
+    "context": 1024,
+    "\u00b5s": 31.28655910491943,
+    "KV read GB/s": 536.2435652874972,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 4,
+    "context": 1024,
+    "\u00b5s": 31.985120773315426,
+    "KV read GB/s": 524.5318946551207,
+    "KV MB": 16.777216
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 4,
+    "context": 4096,
+    "\u00b5s": 7438.423270609841,
+    "KV read GB/s": 9.021920581631282,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 4,
+    "context": 4096,
+    "\u00b5s": 281.7395210266113,
+    "KV read GB/s": 238.19471175171523,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 4,
+    "context": 4096,
+    "\u00b5s": 302.7846336364746,
+    "KV read GB/s": 221.63893587998714,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 4,
+    "context": 4096,
+    "\u00b5s": 287.0944023132324,
+    "KV read GB/s": 233.75190689639894,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 4,
+    "context": 4096,
+    "\u00b5s": 290.2475166320801,
+    "KV read GB/s": 231.2125346625022,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 4,
+    "context": 16384,
+    "\u00b5s": 30508.316040039062,
+    "KV read GB/s": 8.798763446914139,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 4,
+    "context": 16384,
+    "\u00b5s": 1091.4295959472656,
+    "KV read GB/s": 245.94848535971894,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 4,
+    "context": 16384,
+    "\u00b5s": 1109.5681762695312,
+    "KV read GB/s": 241.92786143389972,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 4,
+    "context": 16384,
+    "\u00b5s": 1109.6379089355466,
+    "KV read GB/s": 241.912658028694,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 4,
+    "context": 16384,
+    "\u00b5s": 1098.5830688476562,
+    "KV read GB/s": 244.3469807718516,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 4,
+    "context": 32768,
+    "\u00b5s": 62006.72912597656,
+    "KV read GB/s": 8.658268539036484,
+    "KV MB": 536.870912
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 4,
+    "context": 32768,
+    "\u00b5s": 2126.9859313964844,
+    "KV read GB/s": 252.40924449721888,
+    "KV MB": 536.870912
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 4,
+    "context": 32768,
+    "\u00b5s": 2228.740692138672,
+    "KV read GB/s": 240.8853187334348,
+    "KV MB": 536.870912
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 4,
+    "context": 32768,
+    "\u00b5s": 2196.044158935547,
+    "KV read GB/s": 244.47181984729707,
+    "KV MB": 536.870912
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 4,
+    "context": 32768,
+    "\u00b5s": 2210.7267761230464,
+    "KV read GB/s": 242.84815192834955,
+    "KV MB": 536.870912
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 16,
+    "context": 1024,
+    "\u00b5s": 7828.366279602052,
+    "KV read GB/s": 8.572524790371897,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 16,
+    "context": 1024,
+    "\u00b5s": 290.26960372924805,
+    "KV read GB/s": 231.19494131599285,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 16,
+    "context": 1024,
+    "\u00b5s": 289.64351654052734,
+    "KV read GB/s": 231.6946873230288,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 16,
+    "context": 1024,
+    "\u00b5s": 286.2179183959961,
+    "KV read GB/s": 234.46772436920492,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 16,
+    "context": 1024,
+    "\u00b5s": 299.67599868774414,
+    "KV read GB/s": 223.9380674256999,
+    "KV MB": 67.108864
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 16,
+    "context": 4096,
+    "\u00b5s": 30098.247528076172,
+    "KV read GB/s": 8.918640719849178,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 16,
+    "context": 4096,
+    "\u00b5s": 1109.7901153564453,
+    "KV read GB/s": 241.87947998958632,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 16,
+    "context": 4096,
+    "\u00b5s": 1117.2187042236328,
+    "KV read GB/s": 240.271179658184,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 16,
+    "context": 4096,
+    "\u00b5s": 1111.1460876464844,
+    "KV read GB/s": 241.58430559619072,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 16,
+    "context": 4096,
+    "\u00b5s": 1110.010757446289,
+    "KV read GB/s": 241.83140046098964,
+    "KV MB": 268.435456
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 16,
+    "context": 16384,
+    "\u00b5s": 121141.07666015625,
+    "KV read GB/s": 8.863565139116497,
+    "KV MB": 1073.741824
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 16,
+    "context": 16384,
+    "\u00b5s": 4385.3419035383795,
+    "KV read GB/s": 244.84791553735758,
+    "KV MB": 1073.741824
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 16,
+    "context": 16384,
+    "\u00b5s": 4416.402631101355,
+    "KV read GB/s": 243.12589084121439,
+    "KV MB": 1073.741824
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 16,
+    "context": 16384,
+    "\u00b5s": 4374.732363540515,
+    "KV read GB/s": 245.44171729193738,
+    "KV MB": 1073.741824
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 16,
+    "context": 16384,
+    "\u00b5s": 4418.603407598175,
+    "KV read GB/s": 243.00479698033251,
+    "KV MB": 1073.741824
+  },
+  {
+    "method": "naive (PyTorch)",
+    "batch": 16,
+    "context": 32768,
+    "\u00b5s": 257690.77148437497,
+    "KV read GB/s": 8.333568313796649,
+    "KV MB": 2147.483648
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "batch": 16,
+    "context": 32768,
+    "\u00b5s": 8709.154401506696,
+    "KV read GB/s": 246.57774440518384,
+    "KV MB": 2147.483648
+  },
+  {
+    "method": "ours, 1 split",
+    "batch": 16,
+    "context": 32768,
+    "\u00b5s": 8840.30260358538,
+    "KV read GB/s": 242.91969905295332,
+    "KV MB": 2147.483648
+  },
+  {
+    "method": "ours, split-K (flash decoding)",
+    "batch": 16,
+    "context": 32768,
+    "\u00b5s": 8799.81325383772,
+    "KV read GB/s": 244.0374114829599,
+    "KV MB": 2147.483648
+  },
+  {
+    "method": "ours, paged (16-token pages)",
+    "batch": 16,
+    "context": 32768,
+    "\u00b5s": 8894.896371023995,
+    "KV read GB/s": 241.4287427783465,
+    "KV MB": 2147.483648
+  }
+]

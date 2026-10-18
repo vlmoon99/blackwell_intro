@@ -1,0 +1,26 @@
+[
+  {
+    "method": "textbook exp(x) / \u03a3 exp(x), FP32",
+    "max abs error vs FP64": "4.08e-07"
+  },
+  {
+    "method": "two-pass (subtract max first), FP32",
+    "max abs error vs FP64": "4.08e-07"
+  },
+  {
+    "method": "online, chunks of 1,000, FP32",
+    "max abs error vs FP64": "6.17e-07"
+  },
+  {
+    "method": "online, chunks of 64, FP32",
+    "max abs error vs FP64": "1.11e-06"
+  },
+  {
+    "method": "textbook on [1000, 999, 0], FP32",
+    "max abs error vs FP64": "tensor([nan, nan, 0.])"
+  },
+  {
+    "method": "online on [1000, 999, 0], FP32",
+    "max abs error vs FP64": "tensor([0.7311, 0.2689, 0.0000])"
+  }
+]

@@ -1,0 +1,100 @@
+[
+  {
+    "method": "naive (PyTorch)",
+    "prompt tokens": 512,
+    "ms": 2.2302064514160156,
+    "TFLOPS": 0.9629080064029532,
+    "prompt tokens/s (one layer)": 229575.15869211033
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "prompt tokens": 512,
+    "ms": 0.05125120162963867,
+    "TFLOPS": 41.90113752880491,
+    "prompt tokens/s (one layer)": 9990009.672356822
+  },
+  {
+    "method": "flash_prefill (ours)",
+    "prompt tokens": 512,
+    "ms": 0.061510238647460934,
+    "TFLOPS": 34.91262097531539,
+    "prompt tokens/s (one layer)": 8323817.485646103
+  },
+  {
+    "method": "naive (PyTorch)",
+    "prompt tokens": 1024,
+    "ms": 8.408835718187236,
+    "TFLOPS": 1.0215367358671392,
+    "prompt tokens/s (one layer)": 121776.66853274575
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "prompt tokens": 1024,
+    "ms": 0.1530247974395752,
+    "TFLOPS": 56.13426539833782,
+    "prompt tokens/s (one layer)": 6691725.897590854
+  },
+  {
+    "method": "flash_prefill (ours)",
+    "prompt tokens": 1024,
+    "ms": 0.1964616012573242,
+    "TFLOPS": 43.72322396349074,
+    "prompt tokens/s (one layer)": 5212214.465557425
+  },
+  {
+    "method": "naive (PyTorch)",
+    "prompt tokens": 2048,
+    "ms": 32.73202311197917,
+    "TFLOPS": 1.0497285258064335,
+    "prompt tokens/s (one layer)": 62568.69589128694
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "prompt tokens": 2048,
+    "ms": 0.49782112121582034,
+    "TFLOPS": 69.02025025391404,
+    "prompt tokens/s (one layer)": 4113927.4986931114
+  },
+  {
+    "method": "flash_prefill (ours)",
+    "prompt tokens": 2048,
+    "ms": 0.7061087799072265,
+    "TFLOPS": 48.66068705804001,
+    "prompt tokens/s (one layer)": 2900402.9666209226
+  },
+  {
+    "method": "naive (PyTorch)",
+    "prompt tokens": 4096,
+    "ms": 130.11373291015624,
+    "TFLOPS": 1.0562985966047247,
+    "prompt tokens/s (one layer)": 31480.151313684124
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "prompt tokens": 4096,
+    "ms": 1.734807891845703,
+    "TFLOPS": 79.22430726653857,
+    "prompt tokens/s (one layer)": 2361068.346099215
+  },
+  {
+    "method": "flash_prefill (ours)",
+    "prompt tokens": 4096,
+    "ms": 2.5201739047436003,
+    "TFLOPS": 54.53550376555577,
+    "prompt tokens/s (one layer)": 1625284.6647964646
+  },
+  {
+    "method": "SDPA (PyTorch)",
+    "prompt tokens": 8192,
+    "ms": 6.5869715306666,
+    "TFLOPS": 83.46108850304456,
+    "prompt tokens/s (one layer)": 1243667.1331978524
+  },
+  {
+    "method": "flash_prefill (ours)",
+    "prompt tokens": 8192,
+    "ms": 9.734578857421875,
+    "TFLOPS": 56.4745349480479,
+    "prompt tokens/s (one layer)": 841536.1486084447
+  }
+]

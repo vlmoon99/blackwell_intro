@@ -1,0 +1,92 @@
+[
+  {
+    "kernel": "naive (PyTorch, BF16 in, FP32 maths)",
+    "case": "prefill B=1 T=64",
+    "max abs error": 0.007715702056884766
+  },
+  {
+    "kernel": "SDPA (PyTorch, BF16)",
+    "case": "prefill B=1 T=64",
+    "max abs error": 0.009636402130126953
+  },
+  {
+    "kernel": "flash_prefill (ours, Triton)",
+    "case": "prefill B=1 T=64",
+    "max abs error": 0.009636402130126953
+  },
+  {
+    "kernel": "naive (PyTorch, BF16 in, FP32 maths)",
+    "case": "prefill B=2 T=300",
+    "max abs error": 0.007802724838256836
+  },
+  {
+    "kernel": "SDPA (PyTorch, BF16)",
+    "case": "prefill B=2 T=300",
+    "max abs error": 0.00838017463684082
+  },
+  {
+    "kernel": "flash_prefill (ours, Triton)",
+    "case": "prefill B=2 T=300",
+    "max abs error": 0.00838017463684082
+  },
+  {
+    "kernel": "naive (PyTorch, BF16 in, FP32 maths)",
+    "case": "prefill B=1 T=1000",
+    "max abs error": 0.007806062698364258
+  },
+  {
+    "kernel": "SDPA (PyTorch, BF16)",
+    "case": "prefill B=1 T=1000",
+    "max abs error": 0.008838176727294922
+  },
+  {
+    "kernel": "flash_prefill (ours, Triton)",
+    "case": "prefill B=1 T=1000",
+    "max abs error": 0.008838176727294922
+  },
+  {
+    "kernel": "flash_decode, contiguous cache, 1 split",
+    "case": "decode B=1 ctx\u22641000 (lengths [1000])",
+    "max abs error": 0.0005769357085227966
+  },
+  {
+    "kernel": "flash_decode, contiguous cache, auto splits",
+    "case": "decode B=1 ctx\u22641000 (lengths [1000])",
+    "max abs error": 0.0005448013544082642
+  },
+  {
+    "kernel": "flash_decode, paged cache (16-token pages, shuffled)",
+    "case": "decode B=1 ctx\u22641000 (lengths [1000])",
+    "max abs error": 0.0005448013544082642
+  },
+  {
+    "kernel": "flash_decode, contiguous cache, 1 split",
+    "case": "decode B=4 ctx\u22643000 (lengths [3000, 1013, 1702, 1504])",
+    "max abs error": 0.0005575120449066162
+  },
+  {
+    "kernel": "flash_decode, contiguous cache, auto splits",
+    "case": "decode B=4 ctx\u22643000 (lengths [3000, 1013, 1702, 1504])",
+    "max abs error": 0.0005575120449066162
+  },
+  {
+    "kernel": "flash_decode, paged cache (16-token pages, shuffled)",
+    "case": "decode B=4 ctx\u22643000 (lengths [3000, 1013, 1702, 1504])",
+    "max abs error": 0.0005575120449066162
+  },
+  {
+    "kernel": "flash_decode, contiguous cache, 1 split",
+    "case": "decode B=3 ctx\u22645001 (lengths [5001, 1897, 2088])",
+    "max abs error": 0.0004498511552810669
+  },
+  {
+    "kernel": "flash_decode, contiguous cache, auto splits",
+    "case": "decode B=3 ctx\u22645001 (lengths [5001, 1897, 2088])",
+    "max abs error": 0.0005310028791427612
+  },
+  {
+    "kernel": "flash_decode, paged cache (16-token pages, shuffled)",
+    "case": "decode B=3 ctx\u22645001 (lengths [5001, 1897, 2088])",
+    "max abs error": 0.0005310028791427612
+  }
+]
