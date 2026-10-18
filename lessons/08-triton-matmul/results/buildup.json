@@ -1,0 +1,38 @@
+[
+  {
+    "step": "1 naive: 1 output/program, CUDA cores",
+    "tile AI (FLOP/byte)": "~0.5",
+    "TFLOPS": 0.08813981879831306,
+    "max rel err": "3.9e-03 ok"
+  },
+  {
+    "step": "2 register tile 32x32, CUDA cores",
+    "tile AI (FLOP/byte)": "16",
+    "TFLOPS": 2.832918976252654,
+    "max rel err": "3.9e-03 ok"
+  },
+  {
+    "step": "3 tl.dot tile 128x128x64, row order",
+    "tile AI (FLOP/byte)": "64",
+    "TFLOPS": 71.21266995148753,
+    "max rel err": "0.0e+00 ok"
+  },
+  {
+    "step": "4 + grouped order (GROUP_M=8)",
+    "tile AI (FLOP/byte)": "64",
+    "TFLOPS": 75.404700092255,
+    "max rel err": "0.0e+00 ok"
+  },
+  {
+    "step": "5 + autotuned",
+    "tile AI (FLOP/byte)": "-",
+    "TFLOPS": 88.35432266674258,
+    "max rel err": "0.0e+00 ok"
+  },
+  {
+    "step": "cuBLAS (torch.matmul)",
+    "tile AI (FLOP/byte)": "-",
+    "TFLOPS": 91.65686811676414,
+    "max rel err": "0.0e+00 ok"
+  }
+]

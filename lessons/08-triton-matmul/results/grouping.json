@@ -1,0 +1,10 @@
+[
+  {
+    "order": "row-major (GROUP_M=1)",
+    "TFLOPS @ 8192^3": 31.146058049151673
+  },
+  {
+    "order": "grouped (GROUP_M=8)",
+    "TFLOPS @ 8192^3": 92.09084449301167
+  }
+]

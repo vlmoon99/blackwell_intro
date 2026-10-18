@@ -1,0 +1,14 @@
+[
+  {
+    "M": 128,
+    "torch: silu(x@w + bias), 3 kernels": 26.759555353613816,
+    "torch: silu(addmm), 2 kernels": 28.09720601373485,
+    "Triton fused epilogue, 1 kernel": 29.759676041162503
+  },
+  {
+    "M": 4096,
+    "torch: silu(x@w + bias), 3 kernels": 64.60548584093792,
+    "torch: silu(addmm), 2 kernels": 75.3194732979088,
+    "Triton fused epilogue, 1 kernel": 104.8832055187466
+  }
+]

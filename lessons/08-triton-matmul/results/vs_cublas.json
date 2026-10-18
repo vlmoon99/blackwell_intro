@@ -1,0 +1,74 @@
+[
+  {
+    "shape (MxNxK)": "512x512x512",
+    "kind": "square",
+    "Triton TFLOPS": 14.946560722185161,
+    "cuBLAS TFLOPS": 40.79268785276603,
+    "Triton % of cuBLAS": 36.640293907898695,
+    "picked tile (BMxBNxBK, warps, stages)": "128x64x64, 4, 4"
+  },
+  {
+    "shape (MxNxK)": "1024x1024x1024",
+    "kind": "square",
+    "Triton TFLOPS": 58.48164981441393,
+    "cuBLAS TFLOPS": 65.25179997923024,
+    "Triton % of cuBLAS": 89.62457715040618,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+  },
+  {
+    "shape (MxNxK)": "2048x2048x2048",
+    "kind": "square",
+    "Triton TFLOPS": 88.2750047580517,
+    "cuBLAS TFLOPS": 86.34946702400507,
+    "Triton % of cuBLAS": 102.22993586458539,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+  },
+  {
+    "shape (MxNxK)": "4096x4096x4096",
+    "kind": "square",
+    "Triton TFLOPS": 98.00555062064687,
+    "cuBLAS TFLOPS": 90.72610345166154,
+    "Triton % of cuBLAS": 108.02354216927631,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+  },
+  {
+    "shape (MxNxK)": "8192x8192x8192",
+    "kind": "square",
+    "Triton TFLOPS": 93.9792891796563,
+    "cuBLAS TFLOPS": 96.36831691683479,
+    "Triton % of cuBLAS": 97.52094068505917,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+  },
+  {
+    "shape (MxNxK)": "1x12288x4096",
+    "kind": "LLM up-proj",
+    "Triton TFLOPS": 0.2572186916376834,
+    "cuBLAS TFLOPS": 0.23867326155686255,
+    "Triton % of cuBLAS": 107.77021688975516,
+    "picked tile (BMxBNxBK, warps, stages)": "16x256x64, 4, 3"
+  },
+  {
+    "shape (MxNxK)": "16x12288x4096",
+    "kind": "LLM up-proj",
+    "Triton TFLOPS": 4.104765305801664,
+    "cuBLAS TFLOPS": 4.101393568734432,
+    "Triton % of cuBLAS": 100.08220954684613,
+    "picked tile (BMxBNxBK, warps, stages)": "16x256x64, 4, 3"
+  },
+  {
+    "shape (MxNxK)": "128x12288x4096",
+    "kind": "LLM up-proj",
+    "Triton TFLOPS": 30.759942118520016,
+    "cuBLAS TFLOPS": 29.616739702602136,
+    "Triton % of cuBLAS": 103.85998738347773,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+  },
+  {
+    "shape (MxNxK)": "4096x12288x4096",
+    "kind": "LLM up-proj",
+    "Triton TFLOPS": 101.92481914908879,
+    "cuBLAS TFLOPS": 95.61617705364415,
+    "Triton % of cuBLAS": 106.59788154038544,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+  }
+]

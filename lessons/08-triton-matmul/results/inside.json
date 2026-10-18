@@ -1,0 +1,12 @@
+[
+  {
+    "PTX target": "sm_121a",
+    "PTX tensor-core instr": "mma.sync.aligned.m16n8k16.row.col.f32.bf16.bf16.f32",
+    "SASS HMMA count / kinds": "128 / HMMA.16816.F32.BF16",
+    "LDSM (smem->reg)": 32,
+    "LDGSTS (async copy)": 48,
+    "registers": 255,
+    "spills": 0,
+    "shared mem (KB)": 64.0
+  }
+]
