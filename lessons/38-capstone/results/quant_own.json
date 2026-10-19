@@ -1,0 +1,12 @@
+{
+  "base": "Qwen/Qwen3.6-35B-A3B",
+  "recipe": "experts + shared experts NVFP4 W4A16; attention, router, vision, lm_head BF16; KV BF16",
+  "calib": "256 x 1024 tokens ultrachat",
+  "load_s": 31.6,
+  "quantize_s": 364.4,
+  "export_s": 155.0,
+  "weight_quantizers_enabled": 20600,
+  "peak_gpu_GB": 72.5,
+  "size_GB": 23.74,
+  "preview": "A mixture-of-experts model is a machine learning architecture that uses a gating network to dynamically route input data to specialized sub-models, or \"experts,\" which then combine their outputs to produce the"
+}
