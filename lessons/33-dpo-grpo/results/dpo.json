@@ -1,0 +1,20 @@
+[
+  {
+    "model": "base (reference)",
+    "reward accuracy": null,
+    "mean margin": 0.0,
+    "prefers chosen (per-token log-prob)": 0.6166666666666667,
+    "mean answer tokens": 232.35,
+    "answers cut at 512": 16,
+    "KL to reference (nats/answer)": 0.0
+  },
+  {
+    "model": "after DPO",
+    "reward accuracy": 0.7433333333333333,
+    "mean margin": 0.9071372025807699,
+    "prefers chosen (per-token log-prob)": 0.6433333333333333,
+    "mean answer tokens": 219.71666666666667,
+    "answers cut at 512": 14,
+    "KL to reference (nats/answer)": -0.11170047124226888
+  }
+]

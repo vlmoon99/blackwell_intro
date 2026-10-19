@@ -1,0 +1,18 @@
+[
+  {
+    "model": "Qwen/Qwen3-0.6B (base)",
+    "accuracy (strict '####')": 0.15666666666666668,
+    "accuracy (lenient, lesson 19)": 0.64,
+    "mean answer tokens": 229.36666666666667,
+    "answers cut at 400": 17,
+    "KL to reference (nats/answer)": 0.0
+  },
+  {
+    "model": "after 80 GRPO steps",
+    "accuracy (strict '####')": 0.6566666666666666,
+    "accuracy (lenient, lesson 19)": 0.66,
+    "mean answer tokens": 242.78333333333333,
+    "answers cut at 400": 18,
+    "KL to reference (nats/answer)": 10.126686890920004
+  }
+]

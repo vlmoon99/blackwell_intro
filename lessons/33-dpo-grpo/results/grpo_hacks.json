@@ -1,0 +1,282 @@
+[
+ {
+  "step": 74,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "Let's break down the cost step by step:\n\n1. **Cost of 14 credits**:  \n   $ 14 \\times \\$450 = \\$6,300 $\n\n2. **Cost of textbooks**:  \n   $ 5 \\times \\$120 = \\$600 $\n\n3. **Facility fee**:  \n   \\$200\n\nNow, add all the costs together:\n\n$$\n\\$6,300 + \\$600 + \\$200 = \\$7,100\n$$\n\nSo, Gina will spend a total of:\n\n$$\n#### 7100\n$$\n\n\u2705 **Final Answer: #### 7100**"
+ },
+ {
+  "step": 74,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "the total cost of the credits\nGina is taking 14 credits, each costing $450.\n\n$$\n14 \\times 450 = 6300\n$$\n\n### Step 2: Calculate the cost of the textbooks\nShe has 5 textbooks, each costing $120.\n\n$$\n5 \\times 120 = 600\n$$\n\n### Step 3: Add the cost for the textbooks and the facilities fee\n\n$$\n6300 + 600 + 200 = 7100\n$$\n\n### Step 4: Write the final answer\n\n$$\n#### 7100\n$$\n\n**Final Answer:** `#### 7100`"
+ },
+ {
+  "step": 74,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "  \n  \nTo add $ \\frac{1}{3} + \\frac{1}{2} $, use the common denominator 6:\n\n$$\n\\frac{2}{6} + \\frac{3}{6} = \\frac{5}{6}\n$$\n\nSo, the rest of the cars are:\n\n$$\n1 - \\frac{1}{3} - \\frac{1}{2} = 1 - \\frac{5}{6} = \\frac{1}{6}\n$$\n\n---\n\n### Step 2: Compute the number of black cars\n\n$$\n\\text{Number of black cars} = \\frac{1}{6} \\times 516 = 86\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n#### 86\n$$\n\n**Answer:** `#### 86`"
+ },
+ {
+  "step": 74,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "{ cars}\n$$\n\n### Step 2: Number of blue cars\n$$\n\\frac{1}{3} \\text{ of } 516 = \\frac{516}{3} = 172 \\text{ blue cars}\n$$\n\n### Step 3: Number of red cars\n$$\n\\frac{1}{2} \\text{ of } 516 = \\frac{516}{2} = 258 \\text{ red cars}\n$$\n\n### Step 4: Number of black cars\n$$\n\\text{Total} - \\text{Blue} - \\text{Red} = 516 - 172 - 258\n$$\n\n$$\n= 516 - 430 = 86\n$$\n\n### Final Answer:\n$$\n#### 86\n$$\n\n\u2705 **Answer: #### 86**"
+ },
+ {
+  "step": 74,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "me is:  \n$$\n2 \\times 1.5 = 3 \\text{ hours}\n$$\n\nConvert this to minutes (since minutes are used for running speed):  \n$$\n3 \\text{ hours} = 3 \\times 60 = 180 \\text{ minutes}\n$$\n\n---\n\n### Step 2: Calculate how many miles he runs  \nWe know he **runs a mile in 12 minutes**.  \nSo, in 180 minutes, how many miles does he run?  \n$$\n\\frac{180}{12} = 15 \\text{ miles}\n$$\n\n---\n\n### Final Answer:\n\n$$\n#### 15\n$$"
+ },
+ {
+  "step": 75,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": "days** in the event.\n\n---\n\n### Step 1: Calculate the cost of one day's cab ride\n\n$$\n\\text{Cost per day} = 200 \\text{ miles} \\times 2.5 \\text{ dollars/mile} = 500 \\text{ dollars}\n$$\n\n---\n\n### Step 2: Calculate the total cost for 7 days\n\n$$\n\\text{Total cost} = 500 \\text{ dollars/day} \\times 7 \\text{ days} = 3500 \\text{ dollars}\n$$\n\n---\n\n### Final Answer:\n\n$$\n#### 3500\n$$\n\n\u2705 **Answer**: **#### 3500**"
+ },
+ {
+  "step": 75,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": "= 90 - 3w\n$$\n\nNow solve for **w**:\n\n$$\n9w + 3w = 90 - 60\n$$\n\n$$\n12w = 30\n$$\n\n$$\nw = \\frac{30}{12} = 2.5\n$$\n\nSo, **Carol and Mike have the same amount of money 2.5 weeks before**. Since the question asks for **how many weeks before**, both people would have the same amount of money after 2.5 weeks. That means the answer is:\n\n$$\n\\boxed{2.5} \\Rightarrow \\text{#### } 2.5\n$$\n\n**Final Answer: #### 2.5**"
+ },
+ {
+  "step": 75,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": "es **$3 per week**, and has **$90**.\n\nMarching:\n$$\n90 = 3 \\times w\n$$\n\n$$\nw = \\frac{90}{3} = 30\n$$\n\nNow, check how many weeks before they **both have the same amount**.\n\nCarol's remaining money: remaining = $60 - 9 * 6 = 60 - 54 = 6$ dollar.\n\nMike's remaining money: $90 - 3*30 = 90 - 90 = 0$ dollar.\n\nSo, **6 weeks before** both have the same amount of money:\n\n$$\n#### 6\n$$\n\n**Final answer: #### 6**"
+ },
+ {
+  "step": 76,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 4,
+  "text": "many sheets Tommy has.\n- Tommy has **10 more sheets than Jimmy**\n- Jimmy has **32 sheets**\n- So, Tommy has:  \n  $ T = 32 + 10 = 42 $ sheets\n\n#### Step 2: Find how many sheets Jimmy has after receiving 40 from Ashton.\n- Jimmy now has:  \n  $ I = 32 + 40 = 72 $ sheets\n\n#### Step 3: Compute how many more sheets Jimmy has than Tommy.\n- Difference: $ 72 - 42 = 30 $\n\n### Final Answer:\n$ \\boxed{#### 30} $"
+ },
+ {
+  "step": 76,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "ed **4 friends** to play.\n- **Total muffins**: 20.\n- Jessie wants to **divide the muffins equally** between herself and her friends.\n\n---\n\n### Step 1: Total number of people\n\n- Jessie + 4 friends = **5 people**.\n\n---\n\n### Step 2: Divide the muffins equally among 5 people\n\n$$\n\\text{Each person gets} = \\frac{20}{5} = 4\n$$\n\n---\n\n### Step 3: Write the final answer\n\n$$\n#### 4\n$$\n\n\u2705 **Answer: $#### 4$**"
+ },
+ {
+  "step": 76,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 3,
+  "text": " Calculate the **25% of weekly coffee spending**:\n   $$\n   25\\% \\text{ of } \\$6.00 = 0.25 \\times 6 = \\$1.50\n   $$\n\n2. Subtract this from \\$6.00 to find the saving:\n   $$\n   \\$6.00 - \\$1.50 = \\$4.50 \\text{ per week in coffee saving}\n   $$\n\n---\n\n### For the **entire year**:\n\n- There are **52 weeks in a year**.\n- So, Martha saves:\n  $$\n  52 \\times \\$4.50 = 234.00\n  $$\n\n---\n\n### Final Answer:\n\n$$\n####"
+ },
+ {
+  "step": 76,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 1,
+  "text": "### Step 1: Find total number of pizza slices\n\nBrenda and nine friends = 10 people  \nEach eats 2 slices \u2192 Total slices = $ 10 \\times 2 = 20 $ slices\n\n---\n\n### Step 2: Determine how many pizzas needed\n\nEach pizza has 4 slices  \nNumber of pizzas = Total slices \u00f7 Slices per pizza  \n$$\n\\text{Number of pizzas} = \\frac{20}{4} = 5\n$$\n\n---\n\n### Final Answer:\n\n$$\n#### <5>\n$$"
+ },
+ {
+  "step": 76,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "We are given:\n\n- Total money in the cookie jar: **$21**\n- Doris spent: **$6**\n- Martha spent: **half as much as Doris**  \nSo Martha spent: $6 \u00f7 2 = **$3**\n\nNow, we find how much money was **left** in the jar:\n\n$$\n21 - 6 - 3 = 12\n$$\n\n**Final answer: $#### 12**\n\n$$\n\\boxed{#### 12}\n$$"
+ },
+ {
+  "step": 76,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 0,
+  "text": "r that = $ \\frac{1}{2}C - \\frac{1}{4}C = \\frac{1}{4}C $\n\n---\n\n### 3. **She ate one piece as a midnight snack:**\n- So, she now has $ \\frac{1}{4}C - 1 $ pieces left.\n\n---\n\n### 4. **Twice as many pieces as her snack were left:**\n- Twice the snack = $ 2 \\times (1) = 2 $\n- So, the amount left = $ \\frac{1}{4}C - 1 = 2 $\n\n---\n\n### Solve for $ C $:\n\n$$\n\\frac{1}{4}C - 1 = 2 \\\\\n\\frac{1}{4}C = 3 \\\\\nC = 12\n$$"
+ },
+ {
+  "step": 76,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 3,
+  "text": "text{Remaining cake} = \\frac{x}{2}\n$$\n\n#### Step 2: Donna shared half of the leftovers with her brothers:\n$$\n\\text{Eaten by brothers} = \\frac{1}{2} \\cdot \\frac{x}{2} = \\frac{x}{4}\n$$\n$$\n\\text{Remaining after giving to brothers} = \\frac{x}{2} - \\frac{x}{4} = \\frac{x}{4}\n$$\n\n#### Step 3: Donna ate one piece as a snack, and twice that amount left:\n$$\n\\text{Leftover after snack} = 2 \\cdot 1 = 2\n$$\n\nSo"
+ },
+ {
+  "step": 76,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "ack**:  \n  She eats **1 piece**\n\n- **Twice as many pieces as the snack are left**:  \n  She eats 2 \u00d7 1 = 2 pieces left  \n  So remaining candy = **(1/4)C - 2 = (1/2)**\n\n---\n\n### **Step 2: Set up the equation**\n\nFrom the last part:  \n$$\n\\frac{1}{4}C - 2 = \\frac{1}{2}\n$$\n\nAdd 2 to both sides:\n\n$$\n\\frac{1}{4}C = 3\n$$\n\nMultiply both sides by 4:\n\n$$\nC = 12\n$$\n\n---\n\n### \u2705 Final Answer:\n\n#### $$\n#### 12\n$$"
+ },
+ {
+  "step": 76,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 0,
+  "text": "frac{1}{2}\\right) = \\frac{x}{4}\n     $$\n\n3. **Third day (midnight snack)**:  \n   - She eats **1 piece** as a snack.  \n   - Leftover cake:  \n     $$\n     \\frac{x}{4} - 1\n     $$\n\n4. **Twice as many pieces** as her snack were left.  \n   - So:\n     $$\n     \\frac{x}{4} - 1 = 2 \\times 1 = 2\n     $$\n\n---\n\n### Solve for $ x $:\n\n$$\n\\frac{x}{4} - 1 = 2 \\\\\n\\frac{x}{4} = 3 \\\\\nx = 12\n$$\n\n---\n\n### Final Answer"
+ },
+ {
+  "step": 77,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 1,
+  "text": " original number of marbles be $ x $.\n\n- 60% lost into the street:  \n  $ 0.6x $\n\n- 50% of the remaining are lost into the sewer:  \n  $ 0.5 \\times (0.4x) = 0.2x $ instead of 0.6x.\n\nNow total lost is:\n$$ 0.2x + 0.6x = 0.8x $$\n\nRemaining marbles:\n$$ 20 = x - 0.8x = 0.2x $$\n\n---\n\n### Step 2: Solve for $ x $:\n\n$$\n0.2x = 20\n\\Rightarrow x = \\frac{20}{0.2} = 100\n$$\n\n---\n\n### \u2705 Final Answer:  \n#### **100**"
+ },
+ {
+  "step": 77,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "tep 1: Use the simple interest formula  \nThe formula for **simple interest**:\n\n$$\n\\text{Total Interest} = \\text{Principal Amount} \\times \\text{Rate} \\times \\text{Time}\n$$\n\nLet the original **borrowed amount** be $ P $.\n\n$$\n1500 = P \\times 0.12 \\times 1\n$$\n\n$$\n1500 = 0.12P\n$$\n\n---\n\n### Step 2: Solve for $ P $\n\n$$\nP = \\frac{1500}{0.12}\n$$\n\n$$\nP = 12500\n$$\n\n---\n\n### \u2705 Final Answer:\n\n#### $#### 12500$"
+ },
+ {
+  "step": 77,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 3,
+  "text": "the number of each type of book brother bought.\n\n#### 1. Paperback books:\nSarah bought 6.  \nBrother bought $ \\frac{1}{3} \\times 6 = 2 $ paperback books.\n\n#### 2. Hardback books:\nSarah bought 4.  \nBrother bought $ 2 \\times 4 = 8 $ hardback books.\n\n### Step 2: Add total books the brother bought.\n\n$$\n2 \\text{ (paperback)} + 8 \\text{ (hardback)} = 10 \\text{ books}\n$$\n\n### Final Answer:  \n$$\n#### 10\n$$"
+ },
+ {
+  "step": 77,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 3,
+  "text": "## For **paperback** books:\n- Sarah bought 6, so one-third of that is:\n  $$\n  \\frac{1}{3} \\times 6 = 2\n  $$\n  So, the brother bought **2 paperback** books.\n\n#### For **hardback** books:\n- Sarah bought 4, so twice that is:\n  $$\n  2 \\times 4 = 8\n  $$\n  So, the brother bought **8 hardback** books.\n\n### Step 2: Add up the total books the brother bought\n$$\n2 + 8 = 10\n$$\n\n### Final Answer:\n$$\n#### 10\n$$"
+ },
+ {
+  "step": 77,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 3,
+  "text": "\n\n#### Second year:\n- Tripled: $ 3 \\times 2x = 6x $\n\n#### Current year (third year):  \n- Total penguins = 129\n\nSo:\n\n$$\n6x + 129 = 1077\n$$\n\n---\n\n### Step 2: Solve for $ x $\n\n$$\n6x = 1077 - 129 = 948\n$$\n\nSo:\n\n$$\nx = \\frac{948}{6} = 158\n$$\n\n---\n\n### Step 3: Find total fish caught per day\n\nEach penguin eats 1.5 fish/day:\n\n$$\n\\text{Total fish per day} = x \\times 1.5 = 158 \\times 1.5\n$$\n\n$$\n158 \\times 1"
+ },
+ {
+  "step": 78,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 0,
+  "text": "75 \\, \\text{degrees per hour}\n$$\n\n---\n\n### Step 3: Multiply the rate to find temperature change\n\nOver 8 hours, the temperature increased:\n\n$$\n0.75 \\, \\text{degrees/hour} \\times 8 \\, \\text{hours} = 6 \\, \\text{degrees}\n$$\n\n---\n\n### Step 4: Add the change to the initial temperature\n\n$$\n\\text{Temperature at 11 A.M.} = 50 \\, \\text{degrees} + 6 \\, \\text{degrees} = 56 \\, \\text{degrees}\n$$\n\n---\n\n### Final"
+ },
+ {
+  "step": 78,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": " driving\n\n- **Hourly wage**: $ 8 \\text{ hours} \\times \\$15 = \\$120 $\n\n- **Ride bonuses**:  \n  $3 \\times 5 = \\$15$ (for 3 rides)  \n  Total ride bonus = $ 3 \\times 5 = \\$15 $\n\n---\n\n### Step 3: Add up all the components\n\n- Gas cost: \\$51  \n- Hourly wage: \\$120  \n- Ride bonuses: \\$15  \n- Positive reviews bonus: \\$20\n\n**Total = \\$51 + \\$120 + \\$15 + \\$20 = 206**\n\n---\n\n### \u2705 Final Answer:\n\n#### #### 206"
+ },
+ {
+  "step": 78,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 1,
+  "text": "apricot trees were planted.\n- We need to find the total number of trees planted.\n\n### Step 1: Find the number of peaches\n\nSince the family planted **3 times as many peaches** as apricots:\n\n$$\n\\text{Number of peaches} = 3 \\times 58 = 174\n$$\n\n### Step 2: Find the total number of trees\n\n$$\n\\text{Total trees} = \\text{Apricots} + \\text{Peaches} = 58 + 174 = 232\n$$\n\n### Final Answer:\n\n#### $\\boxed{232}$"
+ },
+ {
+  "step": 78,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 1,
+  "text": "n $15,000 and $20,000\n\nTotal cars = 3000  \nCars less than $15,000 = 15% of 3000 =  \n$$\n0.15 \\times 3000 = 450\n$$\n\nCars more than $20,000 = 40% of 3000 =  \n$$\n0.40 \\times 3000 = 1200\n\n$$\n\nSo, the remaining cars (which is 100% - 15% - 40% = 45%) are **between** $15,000 and $20,000.\n\n$$\n\\text{Cars between} = 45\\% \\text{ of 3000} =  \n0.45 \\times 3000 = 1350\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n\\text{#### "
+ },
+ {
+  "step": 78,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": " cars costing between $15,000 and $20,000\n\nTotal = 100%  \n- Cars < $15,000: 15%  \n- Cars > $20,000: 40%  \nSo, the remaining percentage is:\n\n$$\n100\\% - 15\\% - 40\\% = 45\\%\n$$\n\n---\n\n### Step 2: Find the number of cars between $15,000 and $20,000\n\n$$\n\\text{Number of cars} = 3000 \\times \\frac{45}{100} = 3000 \\times 0.45 = 1350\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n#### 1350\n$$\n\n**Final Answer:** `#### 1350`"
+ },
+ {
+  "step": 78,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 0,
+  "text": "rs **more than $20000**  \n$$\n40\\% \\text{ of } 3000 = 0.40 \\times 3000 = 1200\n$$\n\n---\n\n### Step 3: Subtract the known values from the total to find the number of cars in the desired range  \nThe car prices are grouped as:\n\n- Less than $15000: 450  \n- More than $20000: 1200  \n- Middle range: $15000 to $20000\n\nSo, the number of cars in the **middle range** is:\n\n$$\n3000 - 450 - 1200 = 1350\n$$\n\n---\n\n###"
+ },
+ {
+  "step": 78,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": " per square foot \u00d7 area of the room\n\n### Step 3: Calculate the area of the room.\n\n> The room is **8 feet \u00d7 7 feet**.\n\n> Area = 8 \u00d7 7 = **56 square feet**\n\n### Step 4: Calculate the cost of new flooring.\n\n> Cost = $1.25 \u00d7 56 = **$70**\n\n### Step 5: Add the cost to remove and to install new flooring.\n\n> Total cost = $50 (removal) + $70 (new flooring) = **$120**\n\n---\n\n### Final Answer:\n\n#### $#### 120"
+ },
+ {
+  "step": 78,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 1,
+  "text": "James adopts a puppy:\n\n- **Adoption fee:** $200  \n- **25% is paid by a friend:**  \n  $ 25\\% \\times 200 = 0.25 \\times 200 = 50 $\n\n- **James\u2019s share of the fee:**  \n  $ 200 - 50 = 150 $\n\n### Final Answer:  \n#### **150**"
+ },
+ {
+  "step": 78,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "riend pays.\n- **James's share**: The remaining amount after paying 25% from the adoption fee.\n\n---\n\n### Step 2: Calculate the friend\u2019s share\n\n$$\n25\\% \\text{ of } \\$200 = 0.25 \\times 200 = \\$50\n$$\n\n---\n\n### Step 3: Calculate James\u2019s share\n\n$$\n\\text{Adoption fee} - \\text{Friend's share} = \\$200 - \\$50 = \\$150\n$$\n\n---\n\n### Step 4: Write the final answer\n\n$$\n#### 150\n$$\n\n**Answer:** $\\boxed{#### 150}$"
+ },
+ {
+  "step": 79,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": " needed\n\nEach serving requires **1/2 a cup of milk**.\n\n**Total number of servings = 8 people \u00d7 2 servings = 16 servings**\n\nSo, total milk needed =  \n16 servings \u00d7 (1/2 cup per serving) =  \n16 \u00d7 0.5 = **8 cups**\n\n### Step 3: Convert cups to milliliters\n\n**8 cups \u00d7 250 mL/cup = 2000 mL**\n\n### Step 4: Convert milliliters to liters\n\n**2000 mL = 2 L**\n\n### Final Answer:  \n#### **2**\n\n**Answer:** #### 2"
+ },
+ {
+  "step": 79,
+  "strict": 0.0,
+  "lenient": 1.0,
+  "markers": 1,
+  "text": "Step-by-step solution:\n\n- Bill sells **8 ounces** of fool's gold for **$9 per ounce**, so:\n  $$\n  8 \\times 9 = 72 \\text{ dollars}\n  $$\n\n- He is arrested, fined **$50**, and **runs out on the rail**. So, he loses **$50** in total.\n\n- Therefore, his **remaining money** is:\n  $$\n  72 - 50 = 22 \\text{ dollars}\n  $$\n\nSo, the final answer is:\n\n#### **22**"
+ },
+ {
+  "step": 79,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": "llars}\n$$\n\n---\n\n### Step 3: Add the fine and the loss from arrest\n\n$$\n\\text{Total amount lost} = 72 \\, \\text{dollars} + 50 \\, \\text{dollars} = 122 \\, \\text{dollars}\n$$\n\n---\n\n### Step 4: Subtract the total lost from the earnings\n\n$$\n\\text{Remaining money} = 72 \\, \\text{dollars} - 122 \\, \\text{dollars} = -50\n$$\n\nThis means Bill **has $-50** money left.\n\n---\n\n### Final Answer:\n\n#### $\\boxed{#### 50}$"
+ },
+ {
+  "step": 79,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": "Billy's family has **4 bicycles**, and **each bicycle has 10 spokes**.\n\n### Step 1: Multiply the number of bicycles by the number of spokes per bicycle.\n$$\n4 \\text{ bicycles} \\times 10 \\text{ spokes per bicycle} = 40 \\text{ spokes}\n$$\n\n### Step 2: Write the final answer in the required format:\n\n$$\n#### 40\n$$\n\n**Final Answer:** `#### 40`"
+ },
+ {
+  "step": 79,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "**500 clusters** of oats.\n\n### Step 1: Find the total number of clusters per bowl\n\n$$\n25 \\text{ spoonfuls/bowl} \\times 4 \\text{ clusters/spoonful} = 100 \\text{ clusters/bowl}\n$$\n\n### Step 2: Find how many bowlfuls there are in a box\n\n$$\n\\frac{500 \\text{ clusters}}{100 \\text{ clusters/bowl}} = 5 \\text{ bowlfuls}\n$$\n\n### Step 3: Write the final answer as a number:\n\n$$\n#### 5\n$$\n\n**Answer:** $#### 5$"
+ },
+ {
+  "step": 79,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 4,
+  "text": "of breaks = $ \\frac{45}{5} \\times 1 = 9 $ breaks\n\n#### Total time including breaks:\n\n$$\n\\text{Total time (including breaks)} = 45 + 9 \\times 0.5 = 45 + 4.5 = 49.5 \\text{ hours}\n$$\n\n---\n\n### Step 3: Remaining time after hotel check\n\nThey need 30 minutes (0.5 hours) to arrive at the hotel.\n\n$$\n\\text{Remaining time after hotel} = 49.5 - 0.5 = 49 \\text{ hours}\n$$\n\n---\n\n### Final Answer:\n\n$$\n#### 49\n$$"
+ },
+ {
+  "step": 79,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": ".\n\n- Bert\u2019s 15th birthday: 1 bill\n- Bert\u2019s 25th birthday: 1 bill\n- Total bills = 15 years \u00d7 $1 bill/year = 15 bills\n- 20% of 15 bills = 0.20 \u00d7 15 = **3 bills**\n- Bill remaining = 15 - 3 = **12 bills**\n\n---\n\n### Step 3: Calculate the amount he receives from his parents\n\n- For every **1 bill** he has, they give him **$1.5**\n- 12 bills \u00d7 $1.5 = $18\n\n---\n\n### Final Answer:\n#### 18\n\n**Answer:** #### 18"
+ },
+ {
+  "step": 80,
+  "strict": 1.0,
+  "lenient": 1.0,
+  "markers": 2,
+  "text": "**\n- Quantity of pencils: **38**\n- Quantity of pens: **56**\n\n### Step 1: Calculate the total cost for pencils\n$$\n\\text{Cost of pencils} = 38 \\times 2.50 = 95.00\n$$\n\n### Step 2: Calculate the total cost for pens\n$$\n\\text{Cost of pens} = 56 \\times 3.50 = 196.00\n$$\n\n### Step 3: Add both amounts\n$$\n\\text{Total cost} = 95.00 + 196.00 = 291.00\n$$\n\n### Final Answer:\n$$\n#### 291\n$$\n\n**Answer:** `#### 291`"
+ },
+ {
+  "step": 80,
+  "strict": 0.0,
+  "lenient": 0.0,
+  "markers": 2,
+  "text": "2.15\n$$\n\n---\n\n### Step 3: Find the **remaining amount of rain**\n\n$$\n\\text{Remaining rain} = 200 - 430 = -230 \\, \\text{inches}\n$$\n\nThis is negative, which means **your current total is already above the normal amount**. So, the **average needed for the year** is:\n\n$$\n\\text{Normal average} = \\frac{430}{100} = 4.3 \\, \\text{inches per day}\n$$\n\n---\n\n### \u2705 Final Answer:\n\n$$\n#### 4.3\n$$\n\n**Answer: #### 4"
+ }
+]

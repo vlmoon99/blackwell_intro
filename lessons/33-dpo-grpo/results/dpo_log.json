@@ -1,0 +1,1522 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3-1.7B",
+  "beta": 0.1,
+  "lr": 2e-05,
+  "batch": 8,
+  "max_len": 768,
+  "n_gen": 60,
+  "smoke": false
+ },
+ "data": {
+  "pairs": 2000,
+  "chosen longer than rejected": 0.542,
+  "mean chars chosen": 708.8845,
+  "mean chars rejected": 610.5795
+ },
+ "reference_seconds": 165.8,
+ "train_seconds": 785.2,
+ "response_tokens_per_s": 770.5846844836952,
+ "log": [
+  {
+   "step": 1,
+   "loss": 0.6931471824645996,
+   "margin": 0.0,
+   "train reward accuracy": 0
+  },
+  {
+   "step": 2,
+   "loss": 0.708809606730938,
+   "margin": -0.025597809813916683,
+   "train reward accuracy": 0.125
+  },
+  {
+   "step": 3,
+   "loss": 0.7081515416502953,
+   "margin": -0.020874451263807714,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 4,
+   "loss": 0.7085920199751854,
+   "margin": -0.02419986843597144,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 5,
+   "loss": 0.659165408462286,
+   "margin": 0.08054065676697064,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 6,
+   "loss": 0.706659123301506,
+   "margin": -0.007342775352299213,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 7,
+   "loss": 0.6953345388174057,
+   "margin": 0.0003941067843697965,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 8,
+   "loss": 0.6415943428874016,
+   "margin": 0.11540531925857067,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 9,
+   "loss": 0.6725537925958633,
+   "margin": 0.044155073701404035,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 10,
+   "loss": 0.6881161034107208,
+   "margin": 0.017877338104881346,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 11,
+   "loss": 0.6450484171509743,
+   "margin": 0.11479306556429947,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 12,
+   "loss": 0.637417059391737,
+   "margin": 0.12388415657915175,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 13,
+   "loss": 0.724622517824173,
+   "margin": -0.054052256455179304,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 14,
+   "loss": 0.7728243768215179,
+   "margin": -0.12368683362728916,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 15,
+   "loss": 0.6528935208916664,
+   "margin": 0.10079889371991158,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 16,
+   "loss": 0.6940996795892715,
+   "margin": 0.039363808202324435,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 17,
+   "loss": 0.8084338828921318,
+   "margin": -0.1917132143280469,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 18,
+   "loss": 0.6279585435986519,
+   "margin": 0.1413105728570372,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 19,
+   "loss": 0.5854961276054382,
+   "margin": 0.2586063388735056,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 20,
+   "loss": 0.6243859454989433,
+   "margin": 0.1439666785299778,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 21,
+   "loss": 0.5578391849994659,
+   "margin": 0.33479272574186325,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 22,
+   "loss": 0.5687154643237591,
+   "margin": 0.3237367927795276,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 23,
+   "loss": 0.6682694554328918,
+   "margin": 0.07082710461691022,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 24,
+   "loss": 0.6697160005569458,
+   "margin": 0.1207408934715204,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 25,
+   "loss": 0.5030321329832077,
+   "margin": 0.46390972239896655,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 26,
+   "loss": 0.7306509763002396,
+   "margin": -0.04249544162303209,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 27,
+   "loss": 0.6300598885864019,
+   "margin": 0.2690877698478289,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 28,
+   "loss": 0.6281388960778713,
+   "margin": 0.1693430911982432,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 29,
+   "loss": 0.6057678163051605,
+   "margin": 0.2022868897765875,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 30,
+   "loss": 0.7717877440154552,
+   "margin": 0.05941571295261383,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 31,
+   "loss": 0.7196422182023525,
+   "margin": 0.02529604802839458,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 32,
+   "loss": 0.534419022500515,
+   "margin": 0.37921937578357756,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 33,
+   "loss": 0.4818266713991761,
+   "margin": 0.6273267483338714,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 34,
+   "loss": 0.47834551986306906,
+   "margin": 0.6484030354768038,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 35,
+   "loss": 0.5069434139877558,
+   "margin": 0.5821955762803555,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 36,
+   "loss": 0.6776981018483639,
+   "margin": 0.20053645252482966,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 37,
+   "loss": 0.6900341175496578,
+   "margin": 0.11817827145569026,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 38,
+   "loss": 0.5868984442204237,
+   "margin": 0.40013630501925945,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 39,
+   "loss": 0.4008380891755223,
+   "margin": 0.9983920231461525,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 40,
+   "loss": 0.6351245567202568,
+   "margin": 0.13163717044517398,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 41,
+   "loss": 0.6392780914902687,
+   "margin": 0.17021522752474993,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 42,
+   "loss": 0.6889498587697744,
+   "margin": 0.20212285267189145,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 43,
+   "loss": 0.6792925093322992,
+   "margin": 0.20757922530174255,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 44,
+   "loss": 0.5618267599493265,
+   "margin": 0.4463147232308984,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 45,
+   "loss": 0.5001970920711756,
+   "margin": 0.6528081083670259,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 46,
+   "loss": 0.5589009001851082,
+   "margin": 0.44974179938435555,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 47,
+   "loss": 0.5212492644786835,
+   "margin": 0.48084528651088476,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 48,
+   "loss": 0.572416908107698,
+   "margin": 0.5953371236100793,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 49,
+   "loss": 0.7222813814878464,
+   "margin": 0.14185918774455786,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 50,
+   "loss": 0.9039377942681313,
+   "margin": -0.1783553792629391,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 51,
+   "loss": 0.39310985431075096,
+   "margin": 1.136591876624152,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 52,
+   "loss": 0.8943802434951067,
+   "margin": 0.04818668030202389,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 53,
+   "loss": 0.39734335988759995,
+   "margin": 0.8999257571995258,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 54,
+   "loss": 0.4754723822697997,
+   "margin": 0.9938056422397494,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 55,
+   "loss": 0.4682208728045225,
+   "margin": 0.6757247485220432,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 56,
+   "loss": 1.0949780717492104,
+   "margin": -0.02433641627430916,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 57,
+   "loss": 0.5438350522890687,
+   "margin": 0.8531168303452432,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 58,
+   "loss": 0.5201181881129742,
+   "margin": 0.4953249543905258,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 59,
+   "loss": 0.5024111066013575,
+   "margin": 0.5528162068221718,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 60,
+   "loss": 0.503122971393168,
+   "margin": 0.7096314989030361,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 61,
+   "loss": 0.49301289208233356,
+   "margin": 0.6508741397410631,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 62,
+   "loss": 0.8642306157853454,
+   "margin": 0.7272670827805996,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 63,
+   "loss": 0.5072346776723862,
+   "margin": 0.6355606974102557,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 64,
+   "loss": 0.2915646129986271,
+   "margin": 1.8336431961506605,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 65,
+   "loss": 0.55309272184968,
+   "margin": 0.5173896886408329,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 66,
+   "loss": 0.4945557499304414,
+   "margin": 0.6897312477231026,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 67,
+   "loss": 0.9210085943341255,
+   "margin": -0.34472090331837535,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 68,
+   "loss": 0.5068957493640482,
+   "margin": 1.018912147730589,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 69,
+   "loss": 0.6566090686246753,
+   "margin": 0.503195034340024,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 70,
+   "loss": 0.5416512247174978,
+   "margin": 0.5184016637504101,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 71,
+   "loss": 0.5859684362076223,
+   "margin": 0.7416778868064284,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 72,
+   "loss": 0.2942557577043772,
+   "margin": 1.2229989506304264,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 73,
+   "loss": 0.3878506172914058,
+   "margin": 1.2188165821135044,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 74,
+   "loss": 0.39033100893720984,
+   "margin": 1.1108052432537079,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 75,
+   "loss": 0.48555196542292833,
+   "margin": 0.6873305704211816,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 76,
+   "loss": 0.683809969574213,
+   "margin": 0.1139860050752759,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 77,
+   "loss": 0.34900246607139707,
+   "margin": 1.1263063419610262,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 78,
+   "loss": 0.4525378127582371,
+   "margin": 1.036155916750431,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 79,
+   "loss": 0.650752448476851,
+   "margin": 0.697377142496407,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 80,
+   "loss": 0.5131631642580032,
+   "margin": 0.761026268824935,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 81,
+   "loss": 0.7662829831242561,
+   "margin": 0.19625779520720243,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 82,
+   "loss": 0.47862798906862736,
+   "margin": 0.8000211933685932,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 83,
+   "loss": 0.5258367005735636,
+   "margin": 0.5797474039718509,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 84,
+   "loss": 0.5042494488880038,
+   "margin": 0.7537833541864529,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 85,
+   "loss": 0.744964113458991,
+   "margin": 0.08915329910814762,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 86,
+   "loss": 0.39330123469699174,
+   "margin": 1.5877620950341225,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 87,
+   "loss": 0.6632639328017831,
+   "margin": 0.5858722321572714,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 88,
+   "loss": 0.3861224290449172,
+   "margin": 1.687865111976862,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 89,
+   "loss": 0.9046206262428313,
+   "margin": 0.06600146880373359,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 90,
+   "loss": 0.2788151509594172,
+   "margin": 1.6351623740047216,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 91,
+   "loss": 0.5757778529077768,
+   "margin": 0.8654645513743162,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 92,
+   "loss": 0.4210042250342667,
+   "margin": 0.9828713431488723,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 93,
+   "loss": 0.7181585216894746,
+   "margin": 0.28658926486968994,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 94,
+   "loss": 0.7740731581579894,
+   "margin": 0.29617768060415983,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 95,
+   "loss": 0.3942001387476921,
+   "margin": 0.9575684517621994,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 96,
+   "loss": 0.5849747103638947,
+   "margin": 0.9990544922184199,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 97,
+   "loss": 0.42147575892158784,
+   "margin": 1.7561058327555656,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 98,
+   "loss": 0.38729575608158484,
+   "margin": 1.5337302712723613,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 99,
+   "loss": 0.3785814338915543,
+   "margin": 2.253958223387599,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 100,
+   "loss": 0.8614402622915804,
+   "margin": 0.526233053766191,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 101,
+   "loss": 0.6972218570299447,
+   "margin": 0.6583320936188102,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 102,
+   "loss": 0.33095533680170774,
+   "margin": 1.2139437329024076,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 103,
+   "loss": 0.47319623024668545,
+   "margin": 1.5154064036905766,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 104,
+   "loss": 0.34683365374803543,
+   "margin": 1.1343357600271702,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 105,
+   "loss": 0.6942819654941559,
+   "margin": 0.15943022898864,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 106,
+   "loss": 0.9605816528201103,
+   "margin": -0.08597233146429062,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 107,
+   "loss": 0.5826666913926601,
+   "margin": 0.4929451229982078,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 108,
+   "loss": 0.49255664786323905,
+   "margin": 0.829102698713541,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 109,
+   "loss": 0.5290815755724907,
+   "margin": 0.3927818164229393,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 110,
+   "loss": 0.5174591590184718,
+   "margin": 1.000565837137401,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 111,
+   "loss": 0.7030959250405431,
+   "margin": 0.20968050882220268,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 112,
+   "loss": 0.307761222589761,
+   "margin": 1.334103198722005,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 113,
+   "loss": 0.4578825040953234,
+   "margin": 1.1922785192728043,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 114,
+   "loss": 0.2502103606238961,
+   "margin": 2.2269062348641455,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 115,
+   "loss": 0.7109948666766286,
+   "margin": 0.9758912175893784,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 116,
+   "loss": 0.6963830094318837,
+   "margin": 0.4005775663536042,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 117,
+   "loss": 0.4831035257666372,
+   "margin": 1.136971827596426,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 118,
+   "loss": 0.5312902666628361,
+   "margin": 0.46419720724225044,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 119,
+   "loss": 0.6469452071469277,
+   "margin": 0.6629356928169727,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 120,
+   "loss": 0.6644064565189183,
+   "margin": 0.32796068117022514,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 121,
+   "loss": 0.5955645341891795,
+   "margin": 0.8466683560982347,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 122,
+   "loss": 0.3773140627890825,
+   "margin": 0.906707554589957,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 123,
+   "loss": 0.5303087965585291,
+   "margin": 0.7777639906853437,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 124,
+   "loss": 0.5586796514689922,
+   "margin": 0.5966159105300903,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 125,
+   "loss": 0.6231221250491217,
+   "margin": 0.6306622922420502,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 126,
+   "loss": 0.5142692951485515,
+   "margin": 1.0998237580060959,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 127,
+   "loss": 0.7799211650853977,
+   "margin": 1.0622610673308372,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 128,
+   "loss": 0.3675958481617272,
+   "margin": 1.1985214333981276,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 129,
+   "loss": 0.6094634160399437,
+   "margin": 0.2989932522177696,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 130,
+   "loss": 0.48591469740495086,
+   "margin": 1.3211119826883078,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 131,
+   "loss": 0.4079557955847122,
+   "margin": 1.2048711837269366,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 132,
+   "loss": 0.6779706533998251,
+   "margin": 0.3098561316728592,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 133,
+   "loss": 0.5642480803653598,
+   "margin": 0.6752299927175045,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 134,
+   "loss": 0.7362855037208647,
+   "margin": 0.31788093061186373,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 135,
+   "loss": 0.7781917559914291,
+   "margin": 0.1578068258240819,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 136,
+   "loss": 0.5362706426531076,
+   "margin": 0.5210980884730816,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 137,
+   "loss": 0.5397119838744402,
+   "margin": 0.8396071568131447,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 138,
+   "loss": 0.5961172450333834,
+   "margin": 0.33631229866296053,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 139,
+   "loss": 0.7763456713873893,
+   "margin": 0.9039151375181973,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 140,
+   "loss": 0.3678087880834937,
+   "margin": 1.0383658777864184,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 141,
+   "loss": 0.3039506891327619,
+   "margin": 2.1463589018094353,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 142,
+   "loss": 0.5580361299216747,
+   "margin": 0.39455212687607855,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 143,
+   "loss": 0.5045930647756904,
+   "margin": 0.8612775842193514,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 144,
+   "loss": 0.8591634017066099,
+   "margin": 0.4571581073105335,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 145,
+   "loss": 0.35139209687622497,
+   "margin": 1.8008632566779852,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 146,
+   "loss": 0.5465439051622525,
+   "margin": 0.7787101874127984,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 147,
+   "loss": 0.6789584187208675,
+   "margin": 0.7672540545463562,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 148,
+   "loss": 0.5339019850362092,
+   "margin": 0.8422997575253248,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 149,
+   "loss": 0.4588299342431128,
+   "margin": 1.0299593000672758,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 150,
+   "loss": 0.7991607738658786,
+   "margin": 0.3906560055911541,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 151,
+   "loss": 0.4443099554628134,
+   "margin": 1.4249313790351152,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 152,
+   "loss": 0.31942013651132584,
+   "margin": 1.4491035211831331,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 153,
+   "loss": 0.7308514484902844,
+   "margin": 0.9920242968946695,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 154,
+   "loss": 0.6477846562629566,
+   "margin": 1.0682006776332855,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 155,
+   "loss": 0.44907638838049024,
+   "margin": 1.3747457987628877,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 156,
+   "loss": 0.6077622435986996,
+   "margin": 0.3735827177297324,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 157,
+   "loss": 0.44637780415359885,
+   "margin": 1.4370150845497847,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 158,
+   "loss": 0.5595223929267377,
+   "margin": 1.1766755431890488,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 159,
+   "loss": 0.4949364005587995,
+   "margin": 1.1004920229315758,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 160,
+   "loss": 0.8745166303124279,
+   "margin": 0.26712272642180324,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 161,
+   "loss": 0.5662867575883865,
+   "margin": 1.0928135439753532,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 162,
+   "loss": 0.38005619519390166,
+   "margin": 1.203496042639017,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 163,
+   "loss": 0.420084621058777,
+   "margin": 0.9785660810302943,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 164,
+   "loss": 0.4013091893866658,
+   "margin": 1.1363470586948097,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 165,
+   "loss": 0.7076444122940302,
+   "margin": 0.16071735174045898,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 166,
+   "loss": 0.5054813642054796,
+   "margin": 0.8086091913282871,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 167,
+   "loss": 0.8188312333077192,
+   "margin": 0.001359863206744194,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 168,
+   "loss": 0.5600769305601716,
+   "margin": 0.6056232526898384,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 169,
+   "loss": 0.5144160650670528,
+   "margin": 0.8615028448402882,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 170,
+   "loss": 0.5685148471966386,
+   "margin": 0.4721397617831826,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 171,
+   "loss": 0.44891889066639123,
+   "margin": 1.6901675127446651,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 172,
+   "loss": 0.5692846684250981,
+   "margin": 1.3145195855759084,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 173,
+   "loss": 0.6232219273224473,
+   "margin": 0.49549550423398614,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 174,
+   "loss": 0.6479402417317033,
+   "margin": 0.37913508573547006,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 175,
+   "loss": 0.2170325650658924,
+   "margin": 2.3894069269299507,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 176,
+   "loss": 0.7338693947531283,
+   "margin": 0.405354087240994,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 177,
+   "loss": 0.5600262004882097,
+   "margin": 0.375728951767087,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 178,
+   "loss": 0.6637691751820967,
+   "margin": 0.9122330918908119,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 179,
+   "loss": 0.9409130970016122,
+   "margin": 0.0265118395909667,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 180,
+   "loss": 0.7363643920980394,
+   "margin": 0.2934499830153072,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 181,
+   "loss": 0.6116205192520283,
+   "margin": 0.8092914624139667,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 182,
+   "loss": 0.59980842564255,
+   "margin": 0.6993003878742456,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 183,
+   "loss": 0.30621927563333884,
+   "margin": 2.1736802756786346,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 184,
+   "loss": 0.6739735938608646,
+   "margin": 0.1530832862481475,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 185,
+   "loss": 0.7823053635656834,
+   "margin": -0.030504409223794937,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 186,
+   "loss": 0.3759142099879682,
+   "margin": 0.9639353901147842,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 187,
+   "loss": 0.4991010860539973,
+   "margin": 0.8658981509506702,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 188,
+   "loss": 0.3390791779384017,
+   "margin": 1.4746871455572546,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 189,
+   "loss": 0.3594364747405052,
+   "margin": 1.3740907963365316,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 190,
+   "loss": 0.28819653391838074,
+   "margin": 1.4835260957479477,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 191,
+   "loss": 0.7198292838875204,
+   "margin": 0.5757652781903744,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 192,
+   "loss": 0.2572810478741303,
+   "margin": 1.7592494576238096,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 193,
+   "loss": 0.6516044707968831,
+   "margin": 0.5785469636321068,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 194,
+   "loss": 0.5201459457166493,
+   "margin": 0.9794060848653316,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 195,
+   "loss": 0.588751094561303,
+   "margin": 1.251164187444374,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 196,
+   "loss": 0.7537884633638896,
+   "margin": 0.8990306407213211,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 197,
+   "loss": 0.3171657742932439,
+   "margin": 1.5743859559297562,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 198,
+   "loss": 0.17096268155728467,
+   "margin": 2.423873946070671,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 199,
+   "loss": 0.9531076047569513,
+   "margin": -0.11427559889853,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 200,
+   "loss": 1.0920378034934402,
+   "margin": 0.22971077635884285,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 201,
+   "loss": 0.9198997444473207,
+   "margin": 0.46997152687981725,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 202,
+   "loss": 0.5254518007277511,
+   "margin": 1.0849219552474096,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 203,
+   "loss": 0.39148289943113923,
+   "margin": 1.496832522097975,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 204,
+   "loss": 0.3682678551413119,
+   "margin": 1.1256924122571945,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 205,
+   "loss": 0.6558714173734188,
+   "margin": 0.25754690170288086,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 206,
+   "loss": 0.3655873076058924,
+   "margin": 1.384149208664894,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 207,
+   "loss": 0.38193305395543575,
+   "margin": 1.3830252066254616,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 208,
+   "loss": 0.47611564211547375,
+   "margin": 0.9686783766373992,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 209,
+   "loss": 0.4046994325472042,
+   "margin": 1.3865456357598305,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 210,
+   "loss": 0.47560816956683993,
+   "margin": 0.9773436151444912,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 211,
+   "loss": 0.3513294877484441,
+   "margin": 1.1991180176846683,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 212,
+   "loss": 0.5351778380572796,
+   "margin": 0.7950727688148618,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 213,
+   "loss": 0.6486699106171727,
+   "margin": 0.40986301004886627,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 214,
+   "loss": 0.5320240100845695,
+   "margin": 0.7814131323248148,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 215,
+   "loss": 0.6058227131143212,
+   "margin": 0.6038316527847201,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 216,
+   "loss": 0.749488212633878,
+   "margin": 0.2440943152178079,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 217,
+   "loss": 0.5763354208320379,
+   "margin": 0.5154342614114285,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 218,
+   "loss": 0.3410286393482238,
+   "margin": 1.4909876841702498,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 219,
+   "loss": 0.44519644416868687,
+   "margin": 0.7758819600567222,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 220,
+   "loss": 0.7487079524435103,
+   "margin": 0.5485057746991515,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 221,
+   "loss": 0.35847674566321075,
+   "margin": 1.4348230995237827,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 222,
+   "loss": 0.7070301230996847,
+   "margin": 0.617393009364605,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 223,
+   "loss": 0.8484839336015284,
+   "margin": 0.3571684469934553,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 224,
+   "loss": 0.5614077486097813,
+   "margin": 0.49260832089930773,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 225,
+   "loss": 0.5304589299485087,
+   "margin": 0.8294226452708244,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 226,
+   "loss": 0.23694430803880095,
+   "margin": 1.723422572016716,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 227,
+   "loss": 0.8588820551522076,
+   "margin": 0.1677267961204052,
+   "train reward accuracy": 0.375
+  },
+  {
+   "step": 228,
+   "loss": 0.7098514488898218,
+   "margin": 0.836741104722023,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 229,
+   "loss": 0.378469314891845,
+   "margin": 1.1950968578457832,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 230,
+   "loss": 0.4424393620574847,
+   "margin": 0.9619118552654982,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 231,
+   "loss": 0.52344158757478,
+   "margin": 0.6359280811666395,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 232,
+   "loss": 0.8450359310954809,
+   "margin": -0.057253409177064896,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 233,
+   "loss": 0.2883170722052455,
+   "margin": 1.325311427935958,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 234,
+   "loss": 0.5390934303577524,
+   "margin": 1.5526482090353966,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 235,
+   "loss": 0.5706178564578295,
+   "margin": 0.6397199989296496,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 236,
+   "loss": 0.36600397946313024,
+   "margin": 1.0975387785583735,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 237,
+   "loss": 0.2612200783987646,
+   "margin": 1.967735799960792,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 238,
+   "loss": 0.4766549631021917,
+   "margin": 0.8836681880056858,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 239,
+   "loss": 0.591555517166853,
+   "margin": 0.310906495898962,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 240,
+   "loss": 0.7812217702157795,
+   "margin": 0.4262070693075657,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 241,
+   "loss": 0.5488663408905268,
+   "margin": 0.5675974383484572,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 242,
+   "loss": 0.4175349283032119,
+   "margin": 1.5048524972517043,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 243,
+   "loss": 0.8051042649894953,
+   "margin": 0.03234686702489853,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 244,
+   "loss": 0.6419157655909657,
+   "margin": 0.41361160948872566,
+   "train reward accuracy": 0.5
+  },
+  {
+   "step": 245,
+   "loss": 0.45421428559347987,
+   "margin": 1.1917084716260433,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 246,
+   "loss": 0.7563820825889707,
+   "margin": 0.3757467344403267,
+   "train reward accuracy": 0.625
+  },
+  {
+   "step": 247,
+   "loss": 0.4102560244500637,
+   "margin": 0.7461179699748755,
+   "train reward accuracy": 0.875
+  },
+  {
+   "step": 248,
+   "loss": 0.30517227249220014,
+   "margin": 1.4895409094169736,
+   "train reward accuracy": 1
+  },
+  {
+   "step": 249,
+   "loss": 0.45126884430646896,
+   "margin": 1.003006312996149,
+   "train reward accuracy": 0.75
+  },
+  {
+   "step": 250,
+   "loss": 0.527800690382719,
+   "margin": 0.557748818770051,
+   "train reward accuracy": 0.875
+  }
+ ]
+}
