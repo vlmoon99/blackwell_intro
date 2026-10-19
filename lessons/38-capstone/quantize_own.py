@@ -51,6 +51,16 @@ def recipe_midlm():
     return cfg
 
 
+def recipe_midlm8():
+    """Extra (extras/38-middle-recipe, section 6): the middle recipe plus lm_head in FP8 (E4M3, per tensor, weights and
+    inputs), the same format as the attention projections: half of BF16's bytes instead of NVFP4's quarter."""
+    cfg = recipe_mid()
+    fp8 = {"num_bits": (4, 3), "axis": None}
+    cfg["quant_cfg"].append({"quantizer_name": "*lm_head.weight_quantizer", "cfg": fp8, "enable": True})
+    cfg["quant_cfg"].append({"quantizer_name": "*lm_head.input_quantizer", "cfg": fp8, "enable": True})
+    return cfg
+
+
 def recipe():
     """W4A16_NVFP4 (NVFP4 weights, blocks of 16, BF16 activations: what NVIDIA uses for the experts), then switch
     the attention layers back off. quant_cfg is an ordered list of rules; later rules override earlier ones."""
@@ -108,7 +118,7 @@ def calib_batches(tok, n, seq_len, bs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
-    ap.add_argument("--recipe", choices=("own", "mid", "midlm"), default="own")
+    ap.add_argument("--recipe", choices=("own", "mid", "midlm", "midlm8"), default="own")
     ap.add_argument("--calib-size", type=int, default=256)
     ap.add_argument("--seq-len", type=int, default=1024)
     ap.add_argument("--batch-size", type=int, default=4)
@@ -134,7 +144,7 @@ def main():
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    model = mtq.quantize(model, {"own": recipe, "mid": recipe_mid, "midlm": recipe_midlm}[args.recipe](), forward_loop)
+    model = mtq.quantize(model, {"own": recipe, "mid": recipe_mid, "midlm": recipe_midlm, "midlm8": recipe_midlm8}[args.recipe](), forward_loop)
     t_q = time.time() - t0
     from modelopt.torch.quantization.nn import TensorQuantizer
     enabled = sum(1 for n, q in model.named_modules()
@@ -162,7 +172,8 @@ def main():
     size = sum(f.stat().st_size for f in pathlib.Path(args.out).glob("*.safetensors")) / 1e9
     stats = {"base": BASE, "recipe": {"own": "experts + shared experts NVFP4 W4A16; attention, router, vision, lm_head BF16; KV BF16",
                                        "mid": "experts + shared experts NVFP4 W4A16; attention + linear-attention projections FP8 (W8A8); router, vision, lm_head BF16; KV BF16",
-                                       "midlm": "experts + shared experts + lm_head NVFP4 W4A16; attention + linear-attention projections FP8 (W8A8); router, vision BF16; KV BF16"}[args.recipe],
+                                       "midlm": "experts + shared experts + lm_head NVFP4 W4A16; attention + linear-attention projections FP8 (W8A8); router, vision BF16; KV BF16",
+                                       "midlm8": "experts + shared experts NVFP4 W4A16; attention + linear-attention projections + lm_head FP8 (W8A8); router, vision BF16; KV BF16"}[args.recipe],
              "calib": f"{args.calib_size} x {args.seq_len} tokens ultrachat", "load_s": round(t_load, 1),
              "quantize_s": round(t_q, 1), "export_s": round(t_x, 1), "weight_quantizers_enabled": enabled,
              "peak_gpu_GB": round(torch.cuda.max_memory_allocated() / 1e9, 1), "size_GB": round(size, 2),

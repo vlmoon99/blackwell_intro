@@ -30,6 +30,16 @@
   "measured / bound": 1.46
  },
  {
+  "checkpoint": "midlm8-tp1",
+  "attention GB": 1.29,
+  "lm_head GB": 0.51,
+  "experts read GB": 0.57,
+  "read per token GB": 2.48,
+  "bound ms": 9.5,
+  "measured ms": 13.4,
+  "measured / bound": 1.41
+ },
+ {
   "checkpoint": "moe-tp1",
   "attention GB": 1.34,
   "lm_head GB": 0.29,

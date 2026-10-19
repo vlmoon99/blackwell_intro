@@ -26,5 +26,12 @@
     "KL mean": 0.04049349942130202,
     "KL p99": 0.396532474004409,
     "top-1 agree": "90.59%"
+  },
+  {
+    "compared with BF16": "Qwen3.6-35B-A3B NVFP4 + FP8 attention + FP8 lm_head (extra), 1 Spark",
+    "positions": 16368,
+    "KL mean": 0.03228181446825788,
+    "KL p99": 0.3703325330176255,
+    "top-1 agree": "91.90%"
   }
 ]

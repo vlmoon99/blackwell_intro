@@ -9,3 +9,4 @@
 | Qwen3.6-35B-A3B NVFP4 (ours)                                  | 1 Spark        |         23.7 | 95.4 ± 1.8 | 84.1 ± 2.1 |           39.6 |            462.2 | +1.6 ± 2.0             | +13.9 ± 2.5           |
 | Qwen3.6-35B-A3B NVFP4 + FP8 attention (extra)                 | 1 Spark        |         22.5 | 96.0 ± 1.7 | 84.0 ± 2.1 |           61.2 |            520.3 | +2.2 ± 2.0             | +13.9 ± 2.5           |
 | Qwen3.6-35B-A3B NVFP4 + FP8 attention + NVFP4 lm_head (extra) | 1 Spark        |         21.7 | 95.4 ± 1.8 | 84.1 ± 2.1 |           79.3 |            505.5 | +1.6 ± 1.9             | +13.9 ± 2.5           |
+| Qwen3.6-35B-A3B NVFP4 + FP8 attention + FP8 lm_head (extra)   | 1 Spark        |         21.9 | 95.2 ± 1.9 | 84.0 ± 2.1 |           74.4 |            526.0 | +1.4 ± 1.7             | +13.9 ± 2.5           |

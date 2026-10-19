@@ -18,14 +18,15 @@ def size_gb(name):
     return json.loads(f.read_text())["size_GB"] if f.exists() else None
 
 
-own_gb, mid_gb, midlm_gb = size_gb("own"), size_gb("mid"), size_gb("midlm")
+own_gb, mid_gb, midlm_gb, midlm8_gb = size_gb("own"), size_gb("mid"), size_gb("midlm"), size_gb("midlm8")
 NAME = {"8b-tp1": ("Qwen3-8B BF16", "1 Spark", 16.4),
         "bf16-tp2": ("Qwen3.6-35B-A3B BF16 (original)", "2 Sparks, TP=2", 71.9),
         "moe-tp1": ("Qwen3.6-35B-A3B NVFP4 (NVIDIA)", "1 Spark", 22.0),
         "moe-tp2": ("Qwen3.6-35B-A3B NVFP4 (NVIDIA)", "2 Sparks, TP=2", 22.0),
         "own-tp1": ("Qwen3.6-35B-A3B NVFP4 (ours)", "1 Spark", own_gb),
         "mid-tp1": ("Qwen3.6-35B-A3B NVFP4 + FP8 attention (extra)", "1 Spark", mid_gb),
-        "midlm-tp1": ("Qwen3.6-35B-A3B NVFP4 + FP8 attention + NVFP4 lm_head (extra)", "1 Spark", midlm_gb)}
+        "midlm-tp1": ("Qwen3.6-35B-A3B NVFP4 + FP8 attention + NVFP4 lm_head (extra)", "1 Spark", midlm_gb),
+        "midlm8-tp1": ("Qwen3.6-35B-A3B NVFP4 + FP8 attention + FP8 lm_head (extra)", "1 Spark", midlm8_gb)}
 
 
 def speed(k):
@@ -87,7 +88,7 @@ if {"moe-tp1", "moe-tp2"} <= have:
     save_table([kl("moe-tp1", "moe-tp2")], RES / "tp_kl",
                "Same NVFP4 model on one Spark vs two (TP=2): KL over the top 20 tokens", floatfmt=".5f")
 rows = [{"compared with BF16": NAME[k][0] + ", " + NAME[k][1], **kl("bf16-tp2", k)}
-        for k in ("moe-tp1", "own-tp1", "mid-tp1", "midlm-tp1") if {"bf16-tp2", k} <= have]
+        for k in ("moe-tp1", "own-tp1", "mid-tp1", "midlm-tp1", "midlm8-tp1") if {"bf16-tp2", k} <= have]
 if rows:
     save_table(rows, RES / "vs_bf16_kl", "How far each 4-bit checkpoint drifts from the original BF16 weights "
                "(KL(BF16 || NVFP4), top 20 tokens)", floatfmt=".5f")
