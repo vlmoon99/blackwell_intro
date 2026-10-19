@@ -15,7 +15,7 @@ The A100, H100 and B200 numbers are NVIDIA's dense peaks from [specs.json](specs
 | A100 SXM | 2020 | 312 | – | – | 0.8 | 80 GB | 2,039 GB/s | ~58 tok/s |
 | H100 SXM | 2022 | 989 | 1,979 | – | 2.8 | 80 GB | 3,350 GB/s | ~96 tok/s |
 | B200 | 2024 | 2,250 | 4,500 | 9,000 | 9.0 | 180 GB | 7,700 GB/s | ~220 tok/s |
-| **GB10 (measured)** | 2025 | 84 | 167 | 296 | 3.5 | **128 GB** | 217 GB/s | ~6 tok/s |
+| **GB10 (measured)** | 2025 | 90 | 182 | 324 | 3.6 | **128 GB** | 265 GB/s | ~8 tok/s |
 
 Full table: [comparison.md](results/comparison.md).
 
@@ -32,10 +32,10 @@ The pattern: **each generation adds a smaller number format and doubles throughp
 
 ## How to read the comparison
 
-- **GB10 is not a small B200.** In raw speed a 2020 A100 still beats it at BF16 (312 vs 84). GB10 has ~1/30 of B200’s FP4 throughput and ~1/35 of its bandwidth.
+- **GB10 is not a small B200.** In raw speed a 2020 A100 still beats it at BF16 (312 vs 90). GB10 has ~1/28 of B200’s FP4 throughput and ~1/29 of its bandwidth.
 - **What GB10 sells is 128 GB in a box on your desk.** An A100 or H100 has 80 GB, so a 70B model at 8-bit doesn't fit on one. A Spark holds it for ~$4k instead of ~$30k plus a server.
-- **Efficiency is good.** At 3.5 TFLOPS/W, GB10 beats H100 (2.8), thanks to newer silicon (Blackwell vs Hopper) and FP4. B200 is still far ahead (9.0).
-- **For one user chatting, bandwidth decides speed** (lesson 02). GB10 is ~15× slower than H100 at that, whatever its TFLOPS. That's why MoE models with few active parameters, plus 4-bit quantization, are the right fit for a Spark.
+- **Efficiency is good.** At 3.6 TFLOPS/W, GB10 beats H100 (2.8), thanks to newer silicon (Blackwell vs Hopper) and FP4. B200 is still far ahead (9.0).
+- **For one user chatting, bandwidth decides speed** (lesson 02). GB10 is ~13× slower than H100 at that, whatever its TFLOPS. That's why MoE models with few active parameters, plus 4-bit quantization, are the right fit for a Spark.
 
 ## Caveats
 

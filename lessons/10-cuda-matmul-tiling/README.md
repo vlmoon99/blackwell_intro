@@ -10,13 +10,13 @@ uv run -q lessons/10-cuda-matmul-tiling/run.py     # compiles sgemm.cu with nvcc
 
 | Step | What changed | GFLOPS | % of cuBLAS | FLOP per byte requested (computed) |
 |---|---|---|---|---|
-| 1 naive | one thread per output, warp reads 32 different rows | 222 | 1.3% | 0.25 |
-| 2 coalesced | warp reads 32 neighbouring columns | 1,106 | 6.4% | 0.25 |
-| 3 shared-memory tiling | 32×32 tiles, each value reused 32× | 1,864 | 10.8% | 8 |
-| 4 1-D register blocking | each thread computes 8 outputs | 6,234 | 36% | 16 |
-| 5 2-D register blocking | each thread computes an 8×8 block | 10,015 | 58% | 32 |
-| 6 vectorized | 128-bit `float4` loads, A tile transposed | **13,511** | **78%** | 32 |
-| cuBLAS SGEMM | NVIDIA's tuned kernel | 17,282 | 100% | |
+| 1 naive | one thread per output, warp reads 32 different rows | 222 | 1.2% | 0.25 |
+| 2 coalesced | warp reads 32 neighbouring columns | 1,109 | 6.2% | 0.25 |
+| 3 shared-memory tiling | 32×32 tiles, each value reused 32× | 1,872 | 10.4% | 8 |
+| 4 1-D register blocking | each thread computes 8 outputs | 6,163 | 34% | 16 |
+| 5 2-D register blocking | each thread computes an 8×8 block | 10,088 | 56% | 32 |
+| 6 vectorized | 128-bit `float4` loads, A tile transposed | **14,217** | **79%** | 32 |
+| cuBLAS SGEMM | NVIDIA's tuned kernel | 17,944 | 100% | |
 
 Results: [sgemm_ladder.md](results/sgemm_ladder.md), raw output: [sgemm_output.txt](results/sgemm_output.txt). Every kernel's output is checked against cuBLAS, and cuBLAS itself is spot-checked against an FP64 CPU dot product (max relative error ~1e-6). At 4096³ our kernels match cuBLAS **bit for bit**: they all add the products in the same `k` order with fused multiply-adds (→ 06.07: float addition isn't associative, so the same order gives the same bits).
 
@@ -46,11 +46,11 @@ k<<<dim3(N/32, N/32), dim3(32, 32)>>>(N, A, B, C);       // launch a grid of 32�
 
 **3. Shared-memory tiling (1.7×): reuse.** Each 32×32 block loads a 32×32 tile of A and B into shared memory once, then each value is used 32 times. FLOP per byte requested from global memory goes from 0.25 to 8. It gains less than you'd expect, because the inner loop now does **2 shared-memory loads per FMA**, and shared memory has become the bottleneck.
 
-**4. 1-D register blocking (3.4×): registers are faster than shared memory.** Each thread computes 8 outputs in a column. It loads one value of B into a register and reuses it 8 times: 1.125 shared loads per FMA.
+**4. 1-D register blocking (3.3×): registers are faster than shared memory.** Each thread computes 8 outputs in a column. It loads one value of B into a register and reuses it 8 times: 1.125 shared loads per FMA.
 
 **5. 2-D register blocking (1.6×): the outer product.** Each thread computes an 8×8 block of C. Per `k` step it loads 8 values of A and 8 of B, then does 64 FMAs: 0.25 loads per FMA. A block of 256 threads now covers 128×128 outputs, and requested intensity doubles to 32 FLOP/B.
 
-**6. Vectorized (1.35×): fewer instructions.** `float4` moves 16 bytes per load instruction instead of 4. Transposing the A tile in shared memory lets the inner loop read A with `float4` too. The maths didn't change; the number of non-FMA instructions did.
+**6. Vectorized (1.4×): fewer instructions.** `float4` moves 16 bytes per load instruction instead of 4. Transposing the A tile in shared memory lets the inner loop read A with `float4` too. The maths didn't change; the number of non-FMA instructions did.
 
 The pattern is the roofline (lesson 02, → 06.10) applied at every level of the memory hierarchy: **DRAM → L2 → shared memory → registers**. Each step raises the reuse at one level, until the FMA units are the limit.
 

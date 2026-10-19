@@ -20,7 +20,7 @@ AI of a tile ≈ 2·BM·BN·BK / ((BM·BK + BK·BN) · bytes)  =  BM·BN / (BM +
  128 × 256 -> 85 FLOP/byte
 ```
 
-Every loaded value is reused BN (or BM) times. The remaining gap to ~400 FLOP/byte is closed by the **L2 cache**: neighbouring tiles load the same pieces of A and B, so most loads hit L2 instead of DRAM. That's why the program order below matters.
+Every loaded value is reused BN (or BM) times. The remaining gap to ~370 FLOP/byte is closed by the **L2 cache**: neighbouring tiles load the same pieces of A and B, so most loads hit L2 instead of DRAM. That's why the program order below matters.
 
 ## The kernel
 
@@ -54,18 +54,18 @@ All results: [results/](results/). Each kernel is checked against PyTorch first 
 | Step | Tile AI (FLOP/byte) | TFLOPS |
 |---|---|---|
 | 1 naive: one output per program, CUDA cores | ~0.5 | 0.1 |
-| 2 register tile 32×32, CUDA cores | 16 | 2.8 |
-| 3 `tl.dot` tile 128×128×64, tensor cores | 64 | 71.2 |
-| 4 + grouped program order | 64 | 75.4 |
-| 5 + autotuning | – | **88.4** |
-| cuBLAS (`torch.matmul`) | – | 91.7 |
+| 2 register tile 32×32, CUDA cores | 16 | 2.9 |
+| 3 `tl.dot` tile 128×128×64, tensor cores | 64 | 77.5 |
+| 4 + grouped program order | 64 | 75.6 |
+| 5 + autotuning | – | **88.0** |
+| cuBLAS (`torch.matmul`) | – | 84.4 |
 
 **Program order at 8192³** ([grouping.md](results/grouping.md)), same 128×128×64 kernel:
 
 | Order | TFLOPS |
 |---|---|
 | row-major (`GROUP_M = 1`) | 31.1 |
-| grouped (`GROUP_M = 8`) | **92.1** (3.0×) |
+| grouped (`GROUP_M = 8`) | **88.5** (2.8×) |
 
 **Autotuned Triton vs cuBLAS** ([vs_cublas.md](results/vs_cublas.md)):
 
@@ -73,30 +73,30 @@ All results: [results/](results/). Each kernel is checked against PyTorch first 
 
 | Shape M×N×K | Kind | Triton | cuBLAS | Triton % of cuBLAS | Tile picked (BM×BN×BK, warps, stages) |
 |---|---|---|---|---|---|
-| 512³ | square | 14.9 | 40.8 | **37%** | 128×64×64, 4, 4 |
-| 1024³ | square | 58.5 | 65.3 | 90% | 128×128×32, 4, 4 |
-| 2048³ | square | 88.3 | 86.3 | 102% | 128×128×32, 4, 4 |
-| 4096³ | square | 98.0 | 90.7 | 108% | 128×128×32, 4, 4 |
-| 8192³ | square | 94.0 | 96.4 | 98% | 128×128×32, 4, 4 |
-| 1×12288×4096 | decode, 1 token | 0.3 | 0.2 | 108% | 16×256×64, 4, 3 |
-| 16×12288×4096 | decode, 16 tokens | 4.1 | 4.1 | 100% | 16×256×64, 4, 3 |
-| 128×12288×4096 | small batch | 30.8 | 29.6 | 104% | 128×128×32, 4, 4 |
-| 4096×12288×4096 | prefill | 101.9 | 95.6 | 107% | 128×128×32, 4, 4 |
+| 512³ | square | 15.1 | 40.9 | **37%** | 128×64×64, 4, 4 |
+| 1024³ | square | 58.0 | 65.3 | 89% | 128×128×32, 4, 4 |
+| 2048³ | square | 88.2 | 90.2 | 98% | 128×128×32, 4, 4 |
+| 4096³ | square | 100.8 | 92.4 | 109% | 128×128×32, 4, 4 |
+| 8192³ | square | 97.0 | 98.6 | 98% | 128×256×64, 8, 3 |
+| 1×12288×4096 | decode, 1 token | 0.3 | 0.2 | 113% | 128×128×32, 4, 4 |
+| 16×12288×4096 | decode, 16 tokens | 4.0 | 3.9 | 102% | 128×128×32, 4, 4 |
+| 128×12288×4096 | small batch | 31.1 | 29.7 | 105% | 128×128×32, 4, 4 |
+| 4096×12288×4096 | prefill | 101.8 | 94.5 | 108% | 128×128×32, 4, 4 |
 
 **Fused bias + SiLU epilogue**, N = 12288, K = 4096 ([epilogue.md](results/epilogue.md)), TFLOPS including the epilogue:
 
 | M | torch `silu(x@w + bias)`, 3 kernels | torch `silu(addmm)`, 2 kernels | Triton, 1 fused kernel |
 |---|---|---|---|
-| 128 | 26.8 | 28.1 | 29.8 |
-| 4096 | 64.6 | 75.3 | **104.9** |
+| 128 | 27.0 | 28.2 | 30.0 |
+| 4096 | 64.2 | 76.3 | **104.7** |
 
 ## What you're seeing
 
-**1. Tensor cores are the 25× step.** Going from a CUDA-core register tile (2.8 TFLOPS) to `tl.dot` on a 128×128 tile (71.2 TFLOPS) is the biggest jump in the table. Tiling on CUDA cores alone already helps ~30× over naive, but CUDA cores top out around 16-18 TFLOPS even when perfect (FP32 in lesson 04). To get further you need the tensor cores, and the tensor cores need tiles.
+**1. Tensor cores are the 27× step.** Going from a CUDA-core register tile (2.9 TFLOPS) to `tl.dot` on a 128×128 tile (77.5 TFLOPS) is the biggest jump in the table. Tiling on CUDA cores alone already helps ~30× over naive, but CUDA cores top out around 18-20 TFLOPS even when perfect (FP32 in lessons 03 and 04). To get further you need the tensor cores, and the tensor cores need tiles.
 
-**2. Program order is free speed.** At 8192³, the same kernel is **3.0× faster** (31.1 → 92.1 TFLOPS) just by changing which tile each program works on. In row-major order, the programs running at the same time all work on tiles in one row of C. They share a piece of A, but each needs a *different* column block of B, so over the K loop the whole of B (8192 × 8192 × 2 bytes = 128 MiB) streams through a 24 MiB L2 and is evicted before the next row of tiles reuses it. Grouped order walks `GROUP_M = 8` rows of tiles down together, so the A and B pieces in flight overlap and most loads hit L2. At 2048³ the matrices are only 8 MiB each and nearly fit in L2 anyway, so the gain is small (71.2 → 75.4).
+**2. Program order is free speed.** At 8192³, the same kernel is **2.8× faster** (31.1 → 88.5 TFLOPS) just by changing which tile each program works on. In row-major order, the programs running at the same time all work on tiles in one row of C. They share a piece of A, but each needs a *different* column block of B, so over the K loop the whole of B (8192 × 8192 × 2 bytes = 128 MiB) streams through a 24 MiB L2 and is evicted before the next row of tiles reuses it. Grouped order walks `GROUP_M = 8` rows of tiles down together, so the A and B pieces in flight overlap and most loads hit L2. At 2048³ the matrices are only 8 MiB each and nearly fit in L2 anyway, so grouping doesn't help there: 77.5 → 75.6, within the run-to-run noise (an earlier run measured 71.2 → 75.4).
 
-**3. Triton matches cuBLAS from 2048³ up.** About 60 lines of Python reach 98-108% of cuBLAS on big squares and LLM-shaped matmuls, and the best number in the lesson is Triton's: 101.9 TFLOPS on the 4096-token prefill shape. Two reasons it can beat cuBLAS here:
+**3. Triton matches cuBLAS from 2048³ up.** About 60 lines of Python reach 98-109% of cuBLAS on big squares and LLM-shaped matmuls, and the best plain-matmul number in the lesson is Triton's: 101.8 TFLOPS on the 4096-token prefill shape. Two reasons it can beat cuBLAS here:
 - **sm_121 is new.** cuBLAS's GB10 kernels are less tuned than its datacenter ones (lesson 04 saw the same with MXFP8).
 - **The autotuner tunes for this exact shape and chip**, while cuBLAS uses heuristics to pick from a fixed list.
 
@@ -104,7 +104,7 @@ All results: [results/](results/). Each kernel is checked against PyTorch first 
 
 **5. Decode is memory-bound for everyone.** At M = 1 and 16, Triton and cuBLAS are equal: both just stream the 100 MB weight (06.10), and 0.3 TFLOPS is the memory wall, not the maths. A matmul kernel can't help much there. What helps is fewer bytes (quantization, Part 7) or more tokens per weight read (batching, lesson 26; speculative decoding, lesson 27).
 
-**6. Fusion helps when the output is big.** At M = 4096 the output C is 4096 × 12288 × 2 bytes = 100 MB. Unfused PyTorch writes it, reads it back for the bias, writes it, reads it for SiLU, and writes it again. The fused kernel adds bias and SiLU while the tile is still in registers and writes C once: **104.9 vs 75.3 TFLOPS, 1.4× faster than `silu(addmm)`** and 1.6× faster than the 3-kernel version. At M = 128 the output is small, so the gain is small (29.8 vs 28.1). This is how FlashAttention, fused MoE kernels and quantized GEMMs with fused dequantization get their speed (Part 8).
+**6. Fusion helps when the output is big.** At M = 4096 the output C is 4096 × 12288 × 2 bytes = 100 MB. Unfused PyTorch writes it, reads it back for the bias, writes it, reads it for SiLU, and writes it again. The fused kernel adds bias and SiLU while the tile is still in registers and writes C once: **104.7 vs 76.3 TFLOPS, 1.4× faster than `silu(addmm)`** and 1.6× faster than the 3-kernel version. At M = 128 the output is small, so the gain is small (30.0 vs 28.2). This is how FlashAttention, fused MoE kernels and quantized GEMMs with fused dequantization get their speed (Part 8).
 
 ## What `tl.dot` becomes on GB10
 
@@ -128,7 +128,7 @@ What this means:
 
 ## Go deeper
 
-- **The autotuner's choices:** from 1024³ up it picked 128×128 with BK = 32 and 4 stages: smaller K steps with deeper pipelining. For 1 and 16 tokens it picked BM = 16, the smallest tile `tl.dot` allows, so it doesn't waste most of the tile on padding rows.
+- **The autotuner's choices:** from 1024³ up it mostly picked 128×128 with BK = 32 and 4 stages: smaller K steps with deeper pipelining. At 8192³ it picked 128×256×64 with 8 warps and 3 stages. For 1 and 16 tokens an earlier run picked BM = 16, the smallest tile `tl.dot` allows, so it doesn't waste most of the tile on padding rows. This run picked 128×128 there too, at the same speed: at M = 1 and 16 the time is spent reading the weight, not on the padded maths (point 5).
 - **Shared memory limits the tile.** Each buffered K step holds `(BM·BK + BK·BN) · 2` bytes, which is 32 KB for 128×128×64. The compiled kernel uses 64 KB with `num_stages = 3`: Triton keeps `num_stages − 1` steps in shared memory while the current one is in registers. GB10 has ~100 KB per SM (lesson 01), so 128×256×64 with 3 stages (96 KB) just fits, and anything bigger fails to compile. The autotuner silently skips configs that don't fit.
 - **Split-K and stream-K:** for shapes with small M·N but big K (few output tiles, too few programs to fill 48 SMs), you split K across programs and add the partial results. cuBLAS does this automatically. Our kernel doesn't, which is part of the gap at 512³.
 - **Persistent kernels:** launch exactly one program per SM and let each loop over many tiles. That saves launch overhead and allows overlapping one tile's epilogue with the next tile's loads. Triton's tutorial 09 shows it.

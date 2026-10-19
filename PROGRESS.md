@@ -28,7 +28,6 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 - [ ] **Own-recipe quant of the 35B MoE** (lesson 38 next step): needs the ~70 GB BF16 checkpoint; do it on the Spark with free disk.
 - [ ] **Lesson 20's `own-imatrix-a16`** is a broken checkpoint file; root cause not confirmed (section E).
 
-- [ ] **Lesson 02-17 READMEs quote the old numbers.** The 2026-10-19 re-run (committed) measured higher on most tests (e.g. 265 vs 217 GB/s, NVFP4 324 vs 296 TFLOPS, TF32 39 vs 21); the text still has to be updated to match.
 
 ## Last batch
 

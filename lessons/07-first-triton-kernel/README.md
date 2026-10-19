@@ -100,25 +100,25 @@ Masked lanes load `-inf`, so `exp(-inf) = 0` and they don't change the sum. Subt
 | Elements | MB moved (add) | add: Triton | add: torch | SiLU·y fused Triton | SiLU·y eager torch | SiLU·y torch.compile |
 |---|---|---|---|---|---|---|
 | 2^12 | 0.05 | 5.7 | 14.3 | 2.1 | 3.4 | 1.8 |
-| 2^16 | 0.8 | 89 | 224 | 33 | 54 | 28 |
-| 2^20 | 12.6 | **1,463** | 1,533 | 529 | 513 | 437 |
-| 2^24 | 201 | 230 | 230 | 243 | 142 | 243 |
-| 2^28 | 3,221 | 237 | 238 | **246** | **147** | 245 |
+| 2^16 | 0.8 | 90 | 225 | 33 | 53 | 27 |
+| 2^20 | 12.6 | **1,469** | 1,533 | 527 | 512 | 443 |
+| 2^24 | 201 | 234 | 235 | 243 | 141 | 242 |
+| 2^28 | 3,221 | 238 | 237 | **247** | **146** | 246 |
 
 **Row softmax, FP32** ([softmax.md](results/softmax.md)):
 
 | Shape | Triton | torch.softmax | torch.compile |
 |---|---|---|---|
-| 4096 × 256 | 932 | 1,022 | 566 |
-| 4096 × 1024 | 237 | 231 | 213 |
-| 4096 × 4096 | 229 | 244 | 121 |
-| 4096 × 16384 | 235 | 237 | 111 |
+| 4096 × 256 | 931 | 1,022 | 563 |
+| 4096 × 1024 | 237 | 232 | 238 |
+| 4096 × 4096 | 236 | 244 | 118 |
+| 4096 × 16384 | 234 | 238 | 111 |
 
 ## What you're seeing
 
-**1. Big arrays run at memory speed, ~240 GB/s.** For large sizes, both our add and PyTorch's add sit at ~238 GB/s, the same wall as lesson 02. A kernel that does almost no maths per byte can't beat the memory. Twenty lines of Triton matched NVIDIA's hand-written PyTorch kernel.
+**1. Big arrays run at memory speed, ~240 GB/s.** For large sizes, both our add and PyTorch's add sit at ~237 GB/s, close to lesson 02's copy test (245 GB/s), which also mixes reads and writes. A kernel that does almost no maths per byte can't beat the memory. Twenty lines of Triton matched NVIDIA's hand-written PyTorch kernel.
 
-**2. Fusion gave the predicted 1.7×.** Fused SiLU·y: 246 GB/s of useful traffic. Eager PyTorch: 147 GB/s, because it really moves 5/3 as many bytes (246 / 147 = 1.68, prediction 1.67). This is the whole idea behind fused kernels in inference engines (Part 8): **on a Spark, every pass over memory you remove is time saved**. `torch.compile` gets the same result automatically, because it generates a fused Triton kernel for you.
+**2. Fusion gave the predicted 1.7×.** Fused SiLU·y: 247 GB/s of useful traffic. Eager PyTorch: 146 GB/s, because it really moves 5/3 as many bytes (247 / 146 = 1.69, prediction 1.67). This is the whole idea behind fused kernels in inference engines (Part 8): **on a Spark, every pass over memory you remove is time saved**. `torch.compile` gets the same result automatically, because it generates a fused Triton kernel for you.
 
 **3. Small arrays measure launch overhead, not the GPU.** At 4,096 elements the add takes ~8.6 µs in Triton and ~3.4 µs in PyTorch. Neither is the GPU working: it is the time to launch a kernel from Python. Triton's Python launcher is a few µs slower than PyTorch's C++ one. Real engines remove this with **CUDA graphs** (record a sequence of launches once, replay it with one call), which matters a lot for decode (lesson 23).
 

@@ -10,22 +10,22 @@ uv run -q lessons/04-precision-ladder/precision_ladder.py
 
 | Format | Bits per value | TFLOPS | Watts | TFLOPS/W | Error vs exact | × FP32 |
 |---|---|---|---|---|---|---|
-| FP32 | 32 | 16.4 | 88 | 0.2 | 0.000% | 1.0 |
-| TF32 | 19 (stored as 32) | 21.4 | 73 | 0.3 | 0.029% | 1.3 |
-| FP16 | 16 | 82.5 | 86 | 1.0 | 0.036% | 5.0 |
-| BF16 | 16 | 84.1 | 85 | 1.0 | 0.287% | 5.1 |
-| FP8 E4M3 | 8 | 166.5 | 87 | 1.9 | 3.7% | 10.1 |
-| MXFP8 | 8 + scale per 32 | 146.9 | 84 | 1.7 | 4.2% | 8.9 |
+| FP32 | 32 | 18.2 | 93 | 0.2 | 0.000% | 1.0 |
+| TF32 | 19 (stored as 32) | 38.6 | 88 | 0.4 | 0.029% | 2.1 |
+| FP16 | 16 | 89.1 | 89 | 1.0 | 0.036% | 4.9 |
+| BF16 | 16 | 90.3 | 89 | 1.0 | 0.287% | 5.0 |
+| FP8 E4M3 | 8 | 182.2 | 90 | 2.0 | 3.7% | 10.0 |
+| MXFP8 | 8 + scale per 32 | 164.9 | 90 | 1.8 | 4.2% | 9.1 |
 | MXFP4 | 4 + scale per 32 | *PyTorch refuses on GB10* | | | | |
-| **NVFP4** | **4 + scale per 16** | **296.4** | **85** | **3.5** | 13.4% | **18.0** |
+| **NVFP4** | **4 + scale per 16** | **323.6** | **90** | **3.6** | 13.4% | **17.8** |
 
 Results: [ladder.md](results/ladder.md). The error is measured against an exact FP64 result on random data, which is the worst case. Real model weights behave better, and Part 7 measures that properly.
 
 ## What you're seeing
 
-**1. Every halving of bits roughly doubles the speed.** BF16 → FP8 → FP4 goes 84 → 167 → 296 TFLOPS. A tensor core is a fixed area of silicon. Smaller numbers mean simpler multipliers, so more of them fit and each instruction does more maths. Blackwell's new trick is that the 4-bit rung exists at all, with the block scales applied **inside the tensor core**.
+**1. Every halving of bits roughly doubles the speed.** BF16 → FP8 → FP4 goes 90 → 182 → 324 TFLOPS. A tensor core is a fixed area of silicon. Smaller numbers mean simpler multipliers, so more of them fit and each instruction does more maths. Blackwell's new trick is that the 4-bit rung exists at all, with the block scales applied **inside the tensor core**.
 
-**2. Power stays the same (~85 W), so work per watt goes up 18×.** The chip is power-limited: the clock holds at ~2.3 GHz whatever format runs. NVFP4 does 18× more useful work for the same electricity bill. That's the economic argument in lesson 14.
+**2. Power stays the same (~90 W), so work per watt goes up 18×.** The chip is power-limited: the clock holds at ~2.3 GHz whatever format runs. NVFP4 does 18× more useful work for the same electricity bill. That's the economic argument in lesson 14.
 
 **3. Fewer bits cost accuracy.**
 - FP16 and BF16 lose almost nothing.
@@ -36,7 +36,7 @@ Results: [ladder.md](results/ladder.md). The error is measured against an exact 
 
 **4. Software isn't always there yet.**
 - **MXFP4** (the open standard: blocks of 32, power-of-two scales) works on GB10's tensor cores in hardware. But this PyTorch build says *"MXFP4 scaling only supported in CUDA for B200/B300"*. In lesson 12 we call the hardware instruction directly from CUDA and run it anyway.
-- **TF32** is weak on GB10, only about 1.3× FP32. Datacenter chips give TF32 much more tensor-core throughput. It doesn't matter much here, because BF16 is better in every way for AI.
+- **TF32** runs at about 2× FP32 on GB10 (39 vs 18 TFLOPS), but still less than half of BF16 (90). This number moves more between runs than the others: an earlier run got only 21 TFLOPS (1.3×). It doesn't matter much here, because BF16 is better in every way for AI.
 
 ## How NVFP4 is stored
 
@@ -59,5 +59,5 @@ Storage per value: 4 bits + 8/16 bits of scale = **4.5 bits**, against 16 for BF
 - **`torch._scaled_mm(a, b.T, scale_a, scale_b)`** is PyTorch's door to the low-precision tensor cores, through cuBLASLt. For block formats the scales must be "swizzled" into 128×4 tiles, the layout the hardware reads (see `to_blocked`).
 - **Why B is passed as `b.T`:** the FP8 and FP4 tensor cores want both operands "K-major" (the reduction dimension contiguous in memory). This is the "TN" layout.
 - **Why MXFP8 is slower than plain FP8:** it's the same tensor-core rate plus scale handling, and the sm_121 kernels in cuBLAS are less tuned. Its benefit is accuracy on data with outliers, not speed.
-- **The 1 PFLOP marketing number:** NVIDIA quotes GB10 at "1 PFLOP FP4" **with 2:4 sparsity** (half the weights forced to zero). Dense, that implies ~500 TFLOPS. We measured ~296, about 60%. The missing part is the power and clock limit plus kernel maturity, and lesson 13 profiles where it goes.
+- **The 1 PFLOP marketing number:** NVIDIA quotes GB10 at "1 PFLOP FP4" **with 2:4 sparsity** (half the weights forced to zero). Dense, that implies ~500 TFLOPS. We measured ~324, about 65%. The missing part is the power and clock limit plus kernel maturity, and lesson 13 profiles where it goes.
 - **NVIDIA's NVFP4 introduction:** https://developer.nvidia.com/blog/introducing-nvfp4-for-efficient-and-accurate-low-precision-inference/

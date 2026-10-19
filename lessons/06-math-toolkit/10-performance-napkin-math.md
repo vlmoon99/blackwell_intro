@@ -100,7 +100,7 @@ For decode, the message is tiny: `d · 2` bytes = 8 KB for d = 4096, which is ~0
 
 ## Run it
 
-The GEMV measurement (d) is a real GPU timing. Everything else is **computed** from public configs plus the bandwidth (217 GB/s, lesson 02) and peaks (lesson 04) measured earlier. Assumptions: ~115 GB usable memory, BF16 KV cache, NVFP4 = 4.5 bits/param, and an all-reduce latency of **20 µs (assumed, not measured yet)**.
+The GEMV measurement (d) is a real GPU timing. Everything else is **computed** from public configs plus the bandwidth (217 GB/s) and peaks (84 / 167 / 296 TFLOPS) from the first runs of lessons 02 and 04. Their re-runs measured 265 GB/s and 90 / 182 / 324 TFLOPS, which would raise every decode bound below by ~22%. Assumptions: ~115 GB usable memory, BF16 KV cache, NVFP4 = 4.5 bits/param, and an all-reduce latency of **20 µs (assumed, not measured yet)**.
 
 **(a) Parameter counts** ([10_param_counts.md](results/10_param_counts.md)): the formulas reproduce the published totals.
 
@@ -147,7 +147,7 @@ The GEMV measurement (d) is a real GPU timing. Everything else is **computed** f
 | 2048 | 70.74 ms | 63 | 85.5 | 71.99 ms |
 
 - **The time is flat from 1 to 128 tokens**, just as the roofline predicts: 128 users cost the same as 1. The bandwidth model is right to within ~15%.
-- M = 8 reaches 249 GB/s, above lesson 02's 217 GB/s. That figure came from a copy (read + write). A pure read stream gets closer to the 273 GB/s spec.
+- M = 8 reaches 249 GB/s, above the 217 GB/s the predictions use. Lesson 02's re-run measured 265 GB/s for a pure read stream, so 249 is normal for a read-only kernel.
 - **M = 1 is slower than M = 8.** cuBLAS uses a different GEMV kernel for a single row, and it doesn't saturate memory. That's exactly the kind of gap a hand-written decode kernel closes (Part 4).
 - The crossover is between 512 and 1024 (predicted B* ≈ 390). M = 256 is a slow kernel choice, not physics. Past B*, it's flat at ~86-90 TFLOPS: compute-bound.
 

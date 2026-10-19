@@ -1,6 +1,6 @@
 # 06.08 · Quantization math
 
-**Why on the Spark:** decode speed on GB10 is set by bytes read per token (lesson 02), and the 296 TFLOPS NVFP4 rung only exists for 4-bit data (lesson 04). Quantization is how you get there. This chapter is the maths behind every recipe in Part 7.
+**Why on the Spark:** decode speed on GB10 is set by bytes read per token (lesson 02), and the 324 TFLOPS NVFP4 rung only exists for 4-bit data (lesson 04). Quantization is how you get there. This chapter is the maths behind every recipe in Part 7.
 
 ## Uniform (affine) quantization
 
@@ -72,8 +72,8 @@ Weights and activations are **bell-shaped with tails**: most values sit near zer
 | Scheme | Weights | Activations | Notes |
 |---|---|---|---|
 | W4A16 (weight-only) | 4-bit | BF16 | weights dequantized in the kernel. Helps decode (memory-bound), doesn't help prefill |
-| W8A8 (FP8) | FP8 | FP8 | runs on the 167 TFLOPS rung, near-lossless |
-| W4A4 (NVFP4) | NVFP4 | NVFP4 | runs on the 296 TFLOPS rung, speeds up prefill too. The hardest one |
+| W8A8 (FP8) | FP8 | FP8 | runs on the 182 TFLOPS rung, near-lossless |
+| W4A4 (NVFP4) | NVFP4 | NVFP4 | runs on the 324 TFLOPS rung, speeds up prefill too. The hardest one |
 
 **Why activations are harder:**
 - they change with every input, so their scales must be computed **at runtime** (dynamic) or **calibrated** from sample data (static)

@@ -24,8 +24,8 @@ That makes **2·N³ FLOPs** in total. For N = 8192 it's 1.1 trillion operations,
 | Engine | Best GFLOPS | vs pure Python |
 |---|---|---|
 | Pure Python loops, 1 core | 0.08 | 1× |
-| NumPy (OpenBLAS), Grace CPU, all 20 cores | ~760 | ~9,500× |
-| GPU FP32 on CUDA cores | ~17,800 | ~220,000× |
+| NumPy (OpenBLAS), Grace CPU, all 20 cores | ~840 | ~10,500× |
+| GPU FP32 on CUDA cores | ~19,500 | ~250,000× |
 
 Full table: [cpu_vs_gpu.md](results/cpu_vs_gpu.md).
 
@@ -42,5 +42,5 @@ Full table: [cpu_vs_gpu.md](results/cpu_vs_gpu.md).
 ## Go deeper
 
 - **Small sizes are less impressive on the GPU.** At N = 1024 the whole job takes 0.1 ms, and fixed costs (launching the kernel, filling the SMs) matter. GPUs need big work.
-- **Layout matters.** `A @ B` ran at ~17 TFLOPS in FP32, but `A @ B.T` only got ~13. cuBLAS picks a different kernel for a transposed input. Matrix layout (row-major vs column-major, "TN" vs "NN") affects speed everywhere below.
+- **Layout matters.** `A @ B` ran at ~19 TFLOPS in FP32, but `A @ B.T` only got ~13 in an earlier run. cuBLAS picks a different kernel for a transposed input. Matrix layout (row-major vs column-major, "TN" vs "NN") affects speed everywhere below.
 - **Grace in more detail:** the X925 cores have 4×128-bit SVE2 vector units. A well-tuned BLAS (NVIDIA NVPL, Arm Performance Libraries) can beat the OpenBLAS that NumPy ships. Even so, the gap to the GPU stays more than 10×.

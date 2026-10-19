@@ -31,13 +31,13 @@ Everything runs in `bi-beyond`, the vLLM image plus `diffusers` and `soundfile` 
 - So the levers differ. For decode: fewer bytes (Part 7), batching (lesson 26), speculation (lesson 27). For the others: FLOPS. FP8/FP4 *maths* (not just storage), fewer steps, smaller inputs.
 - SDXL at 512 px sits just under the ridge: a 2.6 B UNet on a 64 × 64 latent doesn't quite have enough work per weight. At 1024 px (4× the positions, 4.3× the FLOPs, since attention grows faster than pixels) it's firmly compute-bound. (This counts weights only; the UNet's convolution activations add memory traffic, so 512 px is even more memory-sensitive than shown.)
 
-**Which peak:** napkin.py uses 97.5 TFLOPS, the uncommitted lesson 02 re-run on this machine; with the committed 87.1 TFLOPS the ridge moves to 355 FLOP/byte and every "% of peak" below is 12% higher (×1.12). SDXL at 512 px (310) stays on the memory side either way.
+**Which numbers:** napkin.py uses 97.5 TFLOPS, lesson 02's peak, and 245 GB/s, lesson 16's first bandwidth measurement. With lesson 16's re-run (261 GB/s) the ridge moves to 374 FLOP/byte and the memory-bound floors get ~6% shorter (decode: 53.3 ms, as in lesson 16). SDXL at 512 px (310) stays on the memory side either way.
 
 **Measured vs the roofline.** The napkin time is a floor: the slower of "all FLOPs at peak" and "all weight bytes at full bandwidth". Measured on an idle GPU:
 
 | Workload | Napkin floor | Measured | Achieved | % of 97.5 TFLOPS |
 |---|---|---|---|---|
-| LLM decode, 1 user, BF16 linear layers (lesson 16) | 56.7 ms | 71.9 ms | 0.19 TFLOPS | 0.2% |
+| LLM decode, 1 user, BF16 linear layers (lesson 16) | 56.7 ms | 72.0 ms | 0.19 TFLOPS | 0.2% |
 | Embedding, bge-m3, batch 64 | | | 40.6 TFLOPS | 42% |
 | Embedding, Qwen3-Embedding-0.6B, batch 64 | | | 12.4 TFLOPS | 13% |
 | SDXL UNet step, 512 px, batch 1 | 21.0 ms | 72.6 ms | 21.9 TFLOPS | 22% |

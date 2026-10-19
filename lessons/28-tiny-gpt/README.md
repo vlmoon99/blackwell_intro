@@ -60,7 +60,7 @@ FLOPs per token ≈ 6·N + 12·L·d·T
 
 **MFU = tokens/s × FLOPs per token ÷ peak.** The peak is the best BF16 matmul throughput lesson 02 measured on this GPU. MFU is honest because it counts only the FLOPs the model *needs*: recomputation, padding and overheads don't count as useful work.
 
-Measured on an idle GPU ([results/mfu.md](results/mfu.md)); MFU is against **97.5 TFLOPS**, the peak from the latest lesson 02 run:
+Measured on an idle GPU ([results/mfu.md](results/mfu.md)); MFU is against **97.5 TFLOPS**, the peak from lesson 02:
 
 | Setup | Model | Tokens/s | TFLOPS | MFU | Peak memory |
 |---|---|---|---|---|---|
@@ -70,7 +70,7 @@ Measured on an idle GPU ([results/mfu.md](results/mfu.md)); MFU is against **97.
 | BF16, compile, batch 64 | base | 93,600 | 35.4 | 36.4% | 9.7 GB |
 | BF16, compile, batch 32 | large (152 M) | 40,100 | 39.7 | **40.7%** | 10.9 GB |
 
-Against the 87.1 TFLOPS of the committed lesson 02 run, the same numbers are higher: compiled base 38%, `large` 46%. The peak you divide by matters as much as the run, so always say which one you used.
+Against 87.1 TFLOPS, the peak of an earlier lesson 02 run, the same numbers are higher: compiled base 38%, `large` 46%. The peak you divide by matters as much as the run, so always say which one you used.
 
 ### What you're seeing
 

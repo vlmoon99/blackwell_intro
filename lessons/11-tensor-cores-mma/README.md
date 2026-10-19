@@ -10,16 +10,16 @@ uv run -q lessons/11-tensor-cores-mma/run.py     # compiles hgemm.cu for sm_121a
 
 | # | Kernel | TFLOPS 4096³ | TFLOPS 8192³ | % of cuBLAS (8192³) |
 |---|---|---|---|---|
-| 1 | WMMA, fragments from global memory | 5.6 | (skipped) | |
-| 2 | WMMA + shared-memory tiles | 39.5 | 29.0 | 32% |
-| 3 | PTX `mma.sync` + `ldmatrix` + `cp.async`, no overlap | 41.5 | 29.5 | 32% |
-| 4 | + 2-stage pipeline (double buffering) | 46.1 | 29.3 | 32% |
-| 5 | + grouped block order (L2 reuse) | 61.9 | **64.8** | **71%** |
-| 6 | the same kernel in **FP8** (`mma.sync` `.e4m3`, k32) | 118.5 | **128.4** | 141% of BF16 |
-| | cuBLAS BF16 | 74.0 (torch: 93.8) | 91.2 | 100% |
-| | cuBLASLt FP8 (`torch._scaled_mm`) | 173.2 | 186.5 | 204% of BF16 |
+| 1 | WMMA, fragments from global memory | 5.4 | (skipped) | |
+| 2 | WMMA + shared-memory tiles | 39.0 | 29.5 | 31% |
+| 3 | PTX `mma.sync` + `ldmatrix` + `cp.async`, no overlap | 40.1 | 29.8 | 32% |
+| 4 | + 2-stage pipeline (double buffering) | 44.9 | 29.7 | 32% |
+| 5 | + grouped block order (L2 reuse) | 62.8 | **65.8** | **70%** |
+| 6 | the same kernel in **FP8** (`mma.sync` `.e4m3`, k32) | 118.5 | **131.9** | 141% of BF16 |
+| | cuBLAS BF16 | 73.3 (torch: 95.9) | 93.6 | 100% |
+| | cuBLASLt FP8 (`torch._scaled_mm`) | 180.2 | 196.1 | 209% of BF16 |
 
-Results: [tensor_core_gemm.md](results/tensor_core_gemm.md), raw output: [gemm_output.txt](results/gemm_output.txt). Every BF16 kernel matches cuBLAS **bit for bit** (same FP32 accumulation order inside the tensor core). The FP8 kernel is checked against cuBLAS BF16 run on the same FP8 values converted to BF16 (exact), max relative error 7e-8. At 4096³ the cuBLAS call inside our program ran slower than the same cuBLAS called from PyTorch (74 vs 94 TFLOPS), so use the 8192³ column for comparisons.
+Results: [tensor_core_gemm.md](results/tensor_core_gemm.md), raw output: [gemm_output.txt](results/gemm_output.txt). Every BF16 kernel matches cuBLAS **bit for bit** (same FP32 accumulation order inside the tensor core). The FP8 kernel is checked against cuBLAS BF16 run on the same FP8 values converted to BF16 (exact), max relative error 7e-8. At 4096³ the cuBLAS call inside our program ran slower than the same cuBLAS called from PyTorch (73 vs 96 TFLOPS), so use the 8192³ column for comparisons.
 
 ## How a tensor core sees a matmul
 
@@ -64,23 +64,23 @@ The shared-memory rows are padded from 64 to 80 bytes. Then the 8 row addresses 
 
 ## What you're seeing
 
-**1. WMMA from global memory is slow (6 TFLOPS).** The tensor cores are fast enough that feeding them is the whole problem. Each warp re-reads A and B from global memory with no reuse.
+**1. WMMA from global memory is slow (5 TFLOPS).** The tensor cores are fast enough that feeding them is the whole problem. Each warp re-reads A and B from global memory with no reuse.
 
-**2. Shared-memory tiles: 7× (40 TFLOPS).** The same tiling idea as lesson 10, one level up. A 128×128 block loads each slice of A and B once, and 8 warps reuse it.
+**2. Shared-memory tiles: 7× (39 TFLOPS).** The same tiling idea as lesson 10, one level up. A 128×128 block loads each slice of A and B once, and 8 warps reuse it.
 
 **3. Raw PTX matches WMMA.** `mma.sync` + `ldmatrix` is what WMMA compiles to anyway (see the SASS below). PTX gives you control: byte-level layouts, `cp.async`, and FP8, which WMMA doesn't offer.
 
-**4. Double buffering helps a bit at 4096³ (+11%)**, by overlapping the global → shared copy of tile `t+1` with the maths on tile `t`. **Deeper is not better here:** 3 or 4 stages need 60-80 KB of shared memory per block, so only 1 block fits on an SM instead of 2, and speed *drops* by 40% ([pipeline_sweep.md](results/pipeline_sweep.md)). Occupancy and pipeline depth compete for the same 100 KB.
+**4. Double buffering helps a bit at 4096³ (+12%)**, by overlapping the global → shared copy of tile `t+1` with the maths on tile `t`. **Deeper is not better here:** 3 or 4 stages need 60-80 KB of shared memory per block, so only 1 block fits on an SM instead of 2, and speed *drops* by ~37% ([pipeline_sweep.md](results/pipeline_sweep.md)). Occupancy and pipeline depth compete for the same 100 KB.
 
 | stages | shared memory / block | blocks per SM | TFLOPS 4096³ |
 |---|---|---|---|
-| 2 | 40 KB | 2 | 45.6 |
+| 2 | 40 KB | 2 | 44.7 |
 | 3 | 60 KB | 1 | 28.1 |
-| 4 | 80 KB | 1 | 28.2 |
+| 4 | 80 KB | 1 | 27.9 |
 
-**5. Block order: 2.2× at 8192³ from changing only which block runs where.** Kernels 2-4 *drop* from 4096³ to 8192³. With the default order, blocks launched together share one row panel of A but sweep across *all* column panels of B: 128 MB of B for each row of blocks, far more than the 24 MB L2 cache. So B comes from DRAM again and again, and at 217-265 GB/s that's the limit (lesson 02). Grouping 8 row panels together keeps the same few B panels hot in L2. Triton does this with `GROUP_M` (lesson 08), and CUTLASS calls it "swizzling the tile scheduler".
+**5. Block order: 2.2× at 8192³ from changing only which block runs where.** Kernels 2-4 *drop* from 4096³ to 8192³. With the default order, blocks launched together share one row panel of A but sweep across *all* column panels of B: 128 MB of B for each row of blocks, far more than the 24 MB L2 cache. So B comes from DRAM again and again, and at ~245-265 GB/s that's the limit (lesson 02). Grouping 8 row panels together keeps the same few B panels hot in L2. Triton does this with `GROUP_M` (lesson 08), and CUTLASS calls it "swizzling the tile scheduler".
 
-**6. FP8 doubles the speed with the same code.** The kernel works in bytes, so switching to FP8 only changes the `mma` instruction (k16 → k32 per 32 bytes). 128 TFLOPS: 2× our BF16, and 69% of cuBLASLt's FP8. That's lesson 04's precision ladder, now from your own kernel.
+**6. FP8 doubles the speed with the same code.** The kernel works in bytes, so switching to FP8 only changes the `mma` instruction (k16 → k32 per 32 bytes). 132 TFLOPS: 2× our BF16, and 67% of cuBLASLt's FP8. That's lesson 04's precision ladder, now from your own kernel.
 
 ## Which tensor cores does GB10 have?
 
@@ -125,4 +125,4 @@ QMMA.16832.F32.E4M3.E4M3 R52, R80, R72, R52 ;     D = A·B + C, all in registers
 - **Occupancy vs pipeline depth:** a block here uses ~100 registers × 256 threads and 40 KB of shared memory. Two blocks fit on one SM (64K registers, 100 KB of shared memory); registers would not allow a third. A 3-stage pipeline needs 60 KB, so only one block fits, and the SM loses the other block's work to hide latency ([pipeline_sweep.md](results/pipeline_sweep.md)).
 - **PTX ISA reference** for `mma.sync`, `ldmatrix`, `cp.async` and the fragment layouts: https://docs.nvidia.com/cuda/parallel-thread-execution/#warp-level-matrix-instructions
 - **A good long-form walkthrough** of the same steps on Ampere/Ada: https://alexarmbr.github.io/2024/08/10/How-To-Write-A-Fast-Matrix-Multiplication-From-Scratch-With-Tensor-Cores.html
-- **Next:** lesson 12 uses the FP4 block-scaled version of this instruction (`kind::mxf4nvf4`), the one that gives NVFP4 its 296 TFLOPS.
+- **Next:** lesson 12 uses the FP4 block-scaled version of this instruction (`kind::mxf4nvf4`), the one that gives NVFP4 its 324 TFLOPS.

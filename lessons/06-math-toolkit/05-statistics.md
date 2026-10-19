@@ -1,6 +1,6 @@
 # 06.05 · Statistics
 
-**Why on the Spark:** every claim in this series is a measurement, such as "296 TFLOPS", "NVFP4 loses 1 point on GSM8K", or "recipe B beats recipe A". Statistics tells you when a difference is real and when it's noise, and which error metric to trust when you judge a quantized tensor.
+**Why on the Spark:** every claim in this series is a measurement, such as "324 TFLOPS", "NVFP4 loses 1 point on GSM8K", or "recipe B beats recipe A". Statistics tells you when a difference is real and when it's noise, and which error metric to trust when you judge a quantized tensor.
 
 ## Describing a sample
 

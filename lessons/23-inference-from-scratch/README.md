@@ -54,7 +54,7 @@ Producing token *n+1* needs attention over all *n* earlier tokens.
 
 The KV cache costs memory: **2 (K and V) × 36 layers × 8 KV heads × 128 dims × 2 bytes = 144 KiB per token** in BF16. A 4,096-token conversation holds 604 MB, a 32k one 4.8 GB, per user. Thanks to GQA it's 4× less than with 32 KV heads.
 
-The bound for one decode token (lesson 16): every weight is read once, plus the KV cache so far, at 245 GB/s:
+The bound for one decode token (lesson 16): every weight is read once, plus the KV cache so far, at 245 GB/s (lesson 16's first run; its re-run measured 261 GB/s, which would make every bound below ~6% shorter and every "% of bound" ~6% lower):
 
 ```
 weights read per token = 6.95 B block params + 0.62 B lm_head = 7.57 B × 2 bytes = 15.1 GB   (embedding: one row)
@@ -99,10 +99,12 @@ A request has two phases. **Prefill** runs the whole prompt through the model in
 | 2,048 | 592 ms | 3,461 | 50.2 | 58% | 4.2% |
 | 4,096 | 1,207 ms | 3,395 | 51.3 | 59% | 8.0% |
 
+The % column uses 87.1 TFLOPS, lesson 02's first run. Its re-run peaked at 97.5 TFLOPS; against that the percentages are ×0.89 (1,024 tokens: 54%).
+
 Compare one decode token: ~75 ms for **1** token, about 0.2 TFLOPS. Prefill of 1,024 tokens takes 275 ms for **1,024** tokens at 52.8 TFLOPS: **~270× more tokens per second** on the same chip with the same weights.
 
 1. **Short prompts are still memory-bound.** 128 prompt tokens take 98.5 ms, barely more than one decode token (75 ms): reading 15 GB of weights dominates, and the maths for 128 tokens fits inside that time. That's lesson 02's roofline: below a few hundred tokens per weight read, bandwidth sets the speed.
-2. **From ~512 tokens on, prefill is compute-bound**, at 50-53 TFLOPS: ~60% of the best BF16 matmul lesson 02 measured. The rest goes to the non-matmul work (norms, RoPE, attention, activation functions) and to matrix shapes smaller than lesson 02's ideal squares.
+2. **From ~512 tokens on, prefill is compute-bound**, at 50-53 TFLOPS: ~60% of lesson 02's first-run peak (87.1), ~53% of its re-run peak (97.5). The rest goes to the non-matmul work (norms, RoPE, attention, activation functions) and to matrix shapes smaller than lesson 02's ideal squares.
 3. **Attention grows as T².** At 4k tokens it's 8% of the FLOPs, doubling with every doubling of the prompt; at 32k it would dominate. That's what FlashAttention (lesson 24) is for.
 
 This split is why serving engines treat the phases differently (lesson 26): prefill wants big chunks of prompt to keep the tensor cores busy, decode wants many users in one batch so each weight read serves many tokens.

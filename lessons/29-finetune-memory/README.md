@@ -74,7 +74,7 @@ Weights + gradients + optimizer only (add ~5-15 GB for activations and logits at
 | 32B | 512 GB ✗ | 256 GB ✗ | 192 GB ✗ | 64 GB ✓ | 19 GB ✓ |
 | 70B | 1,120 GB ✗ | 560 GB ✗ | 420 GB ✗ | 140 GB ✗ | 42 GB ✓ |
 
-**Why unified memory changes the usual story.** On a PC GPU (24-80 GB VRAM) the classic tricks are *offloading*: park optimizer states or frozen weights in CPU RAM and stream them over PCIe. On GB10 the CPU and GPU share the same 128 GB (lesson 01), so offloading doesn't free anything; it only moves bytes between two names for the same memory. The levers that do work here are the ones that shrink bytes: BF16 or 8-bit optimizer states, LoRA, 4-bit bases, checkpointing, and smaller logits. The flip side: 128 GB at ~245 GB/s is a lot of *capacity* and little *bandwidth*, so the Spark can fine-tune a model that would need several datacenter GPUs to hold, just slowly.
+**Why unified memory changes the usual story.** On a PC GPU (24-80 GB VRAM) the classic tricks are *offloading*: park optimizer states or frozen weights in CPU RAM and stream them over PCIe. On GB10 the CPU and GPU share the same 128 GB (lesson 01), so offloading doesn't free anything; it only moves bytes between two names for the same memory. The levers that do work here are the ones that shrink bytes: BF16 or 8-bit optimizer states, LoRA, 4-bit bases, checkpointing, and smaller logits. The flip side: 128 GB at ~260 GB/s is a lot of *capacity* and little *bandwidth*, so the Spark can fine-tune a model that would need several datacenter GPUs to hold, just slowly.
 
 ## Go deeper
 

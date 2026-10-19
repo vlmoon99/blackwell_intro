@@ -35,7 +35,7 @@ Full tables: [summary.md](results/summary.md), raw: `results/quant_*.json`, `res
 | Format | Calibrate | Export | Peak GPU memory | Quantized linears | Checkpoint | vs BF16 (16.4 GB) |
 |---|---|---|---|---|---|---|
 | FP8 | 98 s | 69 s | 18.3 GB | 252 / 253 | 9.44 GB | 1.7× smaller |
-| NVFP4 | 99 s | 48 s | 18.3 GB | 252 / 253 | 6.40 GB | 2.6× smaller |
+| NVFP4 | 97 s | 42 s | 18.3 GB | 252 / 253 | 6.40 GB | 2.6× smaller |
 | NVFP4 + AWQ | **1,390 s** | 58 s | 18.3 GB | 252 / 253 | 6.40 GB | 2.6× smaller |
 
 vLLM, one stream, 256 tokens, greedy (median of 3):
@@ -44,14 +44,14 @@ vLLM, one stream, 256 tokens, greedy (median of 3):
 |---|---|---|---|
 | BF16 | 14.4 | 1.00 | 1.00 |
 | FP8 | 26.8 | **1.86** | 1.84 |
-| NVFP4 | 40.1 | **2.78** | 2.96 |
+| NVFP4 | 40.6 | **2.82** | 2.96 |
 | NVFP4 + AWQ (as exported) | **refused by vLLM** | - | - |
 | NVFP4 + AWQ, `o_proj` swapped (section 4) | 39.8 | 2.76 | 2.96 |
 
 ### What you're seeing
 
 1. **The checkpoint is not 4× smaller, and that's the embeddings.** 252 of 253 linears are quantized; the one left is `lm_head`, and `embed_tokens` is not a linear at all. Both are `151,936 × 4,096` BF16 matrices, 1.24 GB each, so 2.5 GB of every checkpoint stays BF16 (ModelOpt lists them in `exclude_modules`). 3.9 GB of NVFP4 linears + 2.5 GB = 6.4 GB.
-2. **The speed-up follows the bytes read per token, again.** Lesson 16 measured 3.9× on the linear layers alone. A real token also reads `lm_head` (1.24 GB, BF16 in every checkpoint), but only *one row* of `embed_tokens`. So BF16 reads ~15.1 GB per token and NVFP4 ~5.1 GB: predicted 2.96×, measured 2.78×. FP8 lands almost exactly on its prediction. This is why some recipes quantize `lm_head` too: on small models it's a large share of the bytes.
+2. **The speed-up follows the bytes read per token, again.** Lesson 16 measured 4.1× on the linear layers alone. A real token also reads `lm_head` (1.24 GB, BF16 in every checkpoint), but only *one row* of `embed_tokens`. So BF16 reads ~15.1 GB per token and NVFP4 ~5.1 GB: predicted 2.96×, measured 2.82×. FP8 lands almost exactly on its prediction. This is why some recipes quantize `lm_head` too: on small models it's a large share of the bytes.
 3. **AWQ costs 14× the calibration time** (23 minutes vs 1.6) for the same file size, and vLLM won't load what it exports (section 4). Whether it buys accuracy is a question lesson 19 answers with numbers, not with three prompts.
 4. **Three prompts prove nothing about quality.** BF16, NVFP4 and NVFP4 + AWQ all answer the train question correctly (155 minutes); FP8 says 160 ("14:10 to 15:10 is 60 minutes, 15:10 to 16:45 is 100 minutes"). That doesn't mean FP8 is worse than NVFP4: one greedy answer flips on a tiny change in one logit. Lesson 19 measures KL divergence over 130k tokens and accuracy on hundreds of questions, with error bars. All answers: [answers.md](results/answers.md).
 5. **Memory is not the problem on a Spark.** Calibration peaks at 18.3 GB: the BF16 model (16.4 GB) plus activations of one batch. A 70B model in BF16 (140 GB) would not fit in 128 GB, which is why big-model recipes calibrate layer by layer (lesson 18 shows llm-compressor doing that).

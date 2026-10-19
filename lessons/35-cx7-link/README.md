@@ -14,7 +14,7 @@ Setup this lesson assumes (done once, needs root, outside this course): a QSFP c
 | | Spark ↔ Spark link | Inside one Spark (lesson 16) |
 |---|---|---|
 | Rated speed | 200 Gb/s per port (QSFP) | |
-| In bytes | **25 GB/s** (÷ 8) | **245 GB/s** measured read bandwidth |
+| In bytes | **25 GB/s** (÷ 8) | **261 GB/s** measured read bandwidth |
 | How it's wired | the port is fed by **two PCIe Gen5 x4** links, one per "rail" | LPDDR5x on the same package |
 | Per rail | x4 Gen5 ≈ 16 GB/s raw ≈ ~100-110 Gb/s usable | |
 
@@ -59,7 +59,7 @@ NCCL's log confirms the path: `NET/IB : Using [0]rocep1s0f1/RoCE [1]roceP2p1s0f1
 
 ### What you're seeing
 
-1. **NCCL gets 94% of the raw link, and needs both rails for it.** With one RDMA device listed, all_reduce peaks at 13.6 GB/s, one rail's worth (section 2). With both, a big all_reduce reaches 22.8 GB/s of bus bandwidth, against 24.2 GB/s for raw RDMA on both rails (section 2). Big transfers between the two GPUs run at about **1/10 of one GPU's memory bandwidth** (245 GB/s).
+1. **NCCL gets 94% of the raw link, and needs both rails for it.** With one RDMA device listed, all_reduce peaks at 13.6 GB/s, one rail's worth (section 2). With both, a big all_reduce reaches 22.8 GB/s of bus bandwidth, against 24.2 GB/s for raw RDMA on both rails (section 2). Big transfers between the two GPUs run at about **1/11 of one GPU's memory bandwidth** (261 GB/s).
 2. **A small collective costs ~15-25 µs, ten times the raw 2 µs.** NCCL launches a GPU kernel, hands the data to a proxy thread, and the proxy posts the RDMA operation and waits for the other side. That fixed cost is what tensor parallelism pays twice per layer per token (lesson 36): 72 all-reduces of 8 KiB for Qwen3-8B ≈ 72 × 25 µs ≈ 1.8 ms per token.
 3. **Bandwidth arrives late.** Under 128 KiB an all_reduce is latency, not bandwidth (0.3 GB/s at 8 KiB). It takes ~8 MiB messages to get 18 GB/s. Inference collectives are small, training's gradient all-reduces are big (lesson 37): two very different regimes on the same wire.
 4. **TCP is 10× worse on both counts:** 205 µs and 2 GB/s for all_reduce. If a misconfigured container can't see `/dev/infiniband`, NCCL silently falls back to sockets and everything distributed gets 10× slower. Check the log for `NET/IB` before trusting any multi-node number.

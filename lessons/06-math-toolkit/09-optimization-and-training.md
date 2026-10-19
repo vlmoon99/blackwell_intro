@@ -1,6 +1,6 @@
 # 06.09 · Optimization and training
 
-**Why on the Spark:** fine-tuning and training are the compute-bound jobs where all 84 BF16 TFLOPS matter. But the 128 GB of memory decides *what* you can train at all. This chapter covers the update rules, plus the arithmetic of memory and FLOPs that tells you before you start whether a job fits and how long it takes.
+**Why on the Spark:** fine-tuning and training are the compute-bound jobs where all 90 BF16 TFLOPS matter. But the 128 GB of memory decides *what* you can train at all. This chapter covers the update rules, plus the arithmetic of memory and FLOPs that tells you before you start whether a job fits and how long it takes.
 
 ```bash
 uv run -q lessons/06-math-toolkit/09_optimization_training.py
@@ -72,7 +72,7 @@ clip:    if ‖g‖ > c:  g ← g · c/‖g‖                        (c ≈ 1.0
 
 | Tensor | Precision | Why |
 |---|---|---|
-| Forward / backward matmuls | BF16 (or FP8, lesson 31) | Tensor-core speed (84 vs 16 TFLOPS) |
+| Forward / backward matmuls | BF16 (or FP8, lesson 31) | Tensor-core speed (90 vs 18 TFLOPS) |
 | Master weights | FP32 | `θ + η·Δ` with η·Δ ≈ 1e-6·θ would round away in BF16 (8 mantissa bits ≈ 0.4% steps, chapter 07) |
 | Adam m, v | FP32 (or 8-bit, blockwise) | v holds g², which spans a huge range |
 | Loss, softmax, norms | FP32 | Sums of many terms (chapter 07) |
@@ -174,7 +174,7 @@ LoRA parameters are counted on all 7 linear layers per block (q, k, v, o, gate, 
 | off | 395 ms | 16.5 TFLOP | 41.7 TFLOPS | **50%** |
 | on | 488 ms | 16.5 TFLOP | 33.8 TFLOPS | 40% |
 
-50% MFU is a normal, healthy number. The rest goes to the optimizer step (memory-bound: it reads and writes 16 B/param), LayerNorm, GELU and the casts. Checkpointing costs ~25% more time for 4.3× less activation memory.
+The script divides by 84 TFLOPS, lesson 04's first run; against its re-run (90 TFLOPS) the same steps are 46% and 37%. Either way, 45-50% MFU is a normal, healthy number. The rest goes to the optimizer step (memory-bound: it reads and writes 16 B/param), LayerNorm, GELU and the casts. Checkpointing costs ~25% more time for 4.3× less activation memory.
 
 ## Cheat sheet
 

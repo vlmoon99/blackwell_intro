@@ -53,7 +53,7 @@ What we checked before running anything on the GPU (all four images are arm64):
 
 **One caveat about TTFT.** Every request uses the same prompt, and all four engines cache prompt prefixes by default (vLLM's log: 95.5% prefix-cache hit rate; SGLang: 588 of 589 tokens cached; TensorRT-LLM: block reuse on; llama.cpp: per-slot prompt cache). So TTFT here is mostly *a cache hit plus scheduling*, not a real prefill. Lessons 23 and 26 measure prefill directly. Decode speed, which is most of each request, is unaffected.
 
-The single-user number is compared with the bandwidth bound from lesson 16: 245 GB/s ÷ bytes read per token (weights minus the embedding table: BF16 15.1 GB, FP8 8.3 GB, NVFP4 5.2 GB, GGUF from the file sizes).
+The single-user number is compared with the bandwidth bound from lesson 16: 245 GB/s (its first run; a re-run measured 261, so these bounds are ~6% loose) ÷ bytes read per token (weights minus the embedding table: BF16 15.1 GB, FP8 8.3 GB, NVFP4 5.2 GB, GGUF from the file sizes).
 
 ## 4. Results
 

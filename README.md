@@ -6,13 +6,13 @@ Every lesson is a short README plus scripts you can run. **Every number in this 
 
 ## Headline results (DGX Spark, GB10)
 
-Same 8192³ matmul, same ~85 W of GPU power ([lesson 04](lessons/04-precision-ladder/)):
+Same 8192³ matmul, same ~90 W of GPU power ([lesson 04](lessons/04-precision-ladder/)):
 
 | FP32 | BF16 | FP8 | NVFP4 |
 |---|---|---|---|
-| 16 TFLOPS | 84 TFLOPS | 167 TFLOPS | **296 TFLOPS (18×)** |
+| 18 TFLOPS | 90 TFLOPS | 182 TFLOPS | **324 TFLOPS (18×)** |
 
-But memory bandwidth is only ~217 GB/s ([lesson 02](lessons/02-roofline/)). Chatting with one user is limited by memory, not maths. That's why 4-bit quantization makes LLMs faster on this machine.
+But memory bandwidth is only ~265 GB/s ([lesson 02](lessons/02-roofline/)). Chatting with one user is limited by memory, not maths. That's why 4-bit quantization makes LLMs faster on this machine.
 
 ## Roadmap
 
