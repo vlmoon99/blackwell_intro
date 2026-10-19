@@ -1,0 +1,33 @@
+[
+  {
+    "model": "Qwen3-8B BF16",
+    "setup": "1 Spark",
+    "weights GB": 16.4,
+    "GSM8K": "93.8 \u00b1 2.1",
+    "MMLU": "70.2 \u00b1 2.7",
+    "tok/s 1 user": 13.719854005994861,
+    "tok/s 32 users": 409.1088377369072
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "setup": "1 Spark",
+    "weights GB": 22.0,
+    "GSM8K": "96.0 \u00b1 1.7",
+    "MMLU": "83.8 \u00b1 2.1",
+    "tok/s 1 user": 77.80798787337062,
+    "tok/s 32 users": 492.8959802478655,
+    "GSM8K vs 8B (paired)": "+2.2 \u00b1 2.0",
+    "MMLU vs 8B (paired)": "+13.6 \u00b1 2.5"
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "setup": "2 Sparks, TP=2",
+    "weights GB": 22.0,
+    "GSM8K": "96.2 \u00b1 1.7",
+    "MMLU": "84.1 \u00b1 2.1",
+    "tok/s 1 user": null,
+    "tok/s 32 users": null,
+    "GSM8K vs 8B (paired)": "+2.4 \u00b1 2.0",
+    "MMLU vs 8B (paired)": "+13.9 \u00b1 2.5"
+  }
+]

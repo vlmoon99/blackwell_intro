@@ -1,0 +1,52 @@
+# 38 · Capstone: the biggest model on the Sparks
+
+**Goal:** put the course together on the model it was aiming at from the start (PLAN.md): **Qwen3.6-35B-A3B**, a 35 B-parameter mixture-of-experts with ~3 B active per token, in NVIDIA's NVFP4 checkpoint. Serve it on one Spark and across two (lesson 36), score it with the tasks from lesson 19, and compare it with the 8 B model the whole of Part 7 was built on.
+
+```bash
+bash lessons/38-capstone/run.sh        # 8B BF16 on 1 Spark, the MoE on 1 Spark and on 2 (TP=2): ~45 min
+```
+
+[run.sh](run.sh) reuses lesson 36's launcher and, while each server is up, runs [eval_api.py](eval_api.py): lesson 19's GSM8K (500) and MMLU (1,140) through the OpenAI-compatible API. Lesson 19's harness drives vLLM directly inside one container and can't reach a model split over two machines; a client that only talks HTTP works with any engine and any number of Sparks behind it. It also saves top-20 prompt logprobs on 16 × 1,024 wikitext tokens to compare two servers of the *same* model. Speeds come from lesson 36's runs of the same configurations.
+
+## 1. The model
+
+| | Qwen3-8B (Parts 7-9) | Qwen3.6-35B-A3B NVFP4 |
+|---|---|---|
+| Parameters | 8.2 B, all used for every token | 35 B total, **~3 B active** (8 of 256 experts per layer) |
+| Layers | 36 attention | 40: 30 linear-attention (gated delta-net) + 10 full attention |
+| Checkpoint | 16.4 GB BF16 | **22 GB**: routed experts, shared experts **and `lm_head`** in NVFP4 weight-only (W4A16); all attention and linear-attention projections FP8; **FP8 KV cache** (`hf_quant_config.json`: `MIXED_PRECISION`) |
+| Fits on one Spark? | yes | yes: 20.4 GiB of weights in vLLM, 823k tokens of KV cache at `--gpu-memory-utilization 0.45` |
+
+NVIDIA's recipe is lesson 20's idea at scale: the experts, which are most of the bytes but each sees only a few tokens, go to 4 bits (weights only, so no activation rounding, lesson 20 D). The attention-like layers, which every token passes through, stay at 8. Unlike every 8B checkpoint in lesson 21, even `lm_head` is 4-bit here: with a 248k vocabulary it's 1 GB in BF16, a big share of the ~3 B active parameters' bytes (lesson 17).
+
+## 2. Results
+
+Tables: [capstone.md](results/capstone.md), [tp_kl.md](results/tp_kl.md); raw per model: `results/raw/*.quality.json` (the prompt logprobs, ~9 MB per model, stay in the gitignored `build/`).
+
+| Model | Setup | Weights | GSM8K | MMLU | tok/s, 1 user | tok/s, 32 users |
+|---|---|---|---|---|---|---|
+| Qwen3-8B BF16 | 1 Spark | 16.4 GB | 93.8 ± 2.1 | 70.2 ± 2.7 | 13.7 | 409 |
+| **Qwen3.6-35B-A3B NVFP4** | 1 Spark | 22 GB | **96.0 ± 1.7** | **83.8 ± 2.1** | **77.8** | 493 |
+| Qwen3.6-35B-A3B NVFP4 | 2 Sparks, TP=2 | 22 GB | 96.2 ± 1.7 | 84.1 ± 2.1 | not measured* | 674 (GSM8K run, below) |
+
+\* The 2-Spark MoE server started in only 2 of 8 attempts (lesson 36, "multi-node startup is fragile"), and both successful starts were used for these quality runs; lesson 36's speed benchmark never got a running TP=2 MoE.
+
+Paired against the 8B on the same questions: GSM8K **+2.2 ± 2.0**, MMLU **+13.6 ± 2.5** points (one Spark).
+
+The GSM8K pass doubles as a throughput test: 500 questions, 32 requests in flight, ~175k generated tokens. It took **394 s on one Spark and 261 s on two** (TP=2): 444 vs 674 tok/s, **1.5×**.
+
+Same model, one Spark vs two ([tp_kl.md](results/tp_kl.md)): over 16,368 positions, KL **0.010** (top-20 approximation), the same top token at **95.7%** of positions. Both setups score the same on both tasks.
+
+### What you're seeing
+
+1. **The bigger model wins on every axis that matters here.** 4.3× the parameters, 1.3× the bytes, and it beats the 8B by 13.6 MMLU points and 2.2 GSM8K points, while decoding **5.7× faster for one user** (77.8 vs 13.7 tok/s). Lesson 16's rule explains the speed: a token reads only the ~3 B active parameters, mostly in 4 bits: roughly 2-3 GB per token instead of the 8B's 15 GB (77.8 tok/s × ~2.5 GB ≈ 195 GB/s, 80% of the 245 GB/s bound). Knowledge scales with total parameters, speed with active bytes; an NVFP4 MoE gets both.
+2. **That makes it a one-Spark model.** It loads in 20 GB with room for 823k tokens of KV cache (its FP8 KV cache helps, lesson 26). Two Sparks add **throughput for many users (1.5× at 32)**, not quality, and not much single-user speed: a decode step on one Spark is already only ~13 ms, so TP=2's ~80 small all-reduces per token (lesson 36) take a big bite out of what halving the work saves.
+3. **Splitting a model changes its numbers slightly, not its answers.** TP=2 adds up partial results in a different order, so logits differ in the last bits: KL 0.010 and 4% of top tokens changed, about the size of FP8 vs BF16 in lesson 21. Task scores are identical within noise (+0.2 and +0.3 points). Don't expect bit-identical outputs from a model served a different way.
+4. **The 8B scores 70.2 MMLU here and 71.1 in lesson 19:** 46 questions have no answer letter among the API's top 20 tokens (the API's limit) and count as wrong; lesson 19 looked at the top 100. Same model, same questions: the scoring rule moved it by a point. Compare models only under one rule, as this table does.
+5. **One scoring bug, caught by a sanity check.** The first run gave the 8B 29% on MMLU (chance is 25%). The top-20 list contains both `"A"` and `" A"`, and our scorer kept whichever came last (the lower logprob). An impossible-looking number is a bug until proven otherwise; [eval_api.py](eval_api.py) now keeps the higher of the two.
+
+## Go deeper
+
+- **Our own recipe for this model** is the obvious next step: lesson 20's sensitivity scan per expert and per layer type, then llm-compressor with FP8 for the sensitive groups. It needs the BF16 checkpoint (~70 GB) on the machine that quantizes it and ~2× that in free disk, more than the first Spark has left in this setup. The second Spark has the disk.
+- **A model that needs both Sparks:** 2 × 128 GB holds ~120 B parameters in NVFP4 with room for a KV cache. Lesson 36's finding says to start with PP=2 there (one activation transfer per token per stage boundary), and to expect throughput, not single-user speed, from the second Spark.
+- **Quality without a BF16 reference:** we compared the MoE with a *different* model on tasks, and with *itself* across one vs two Sparks. KL against its own BF16 weights (lesson 19's main metric) would need that 70 GB checkpoint served once, a job where two Sparks are exactly what you need.
