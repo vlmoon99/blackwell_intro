@@ -26,9 +26,10 @@ from common.bench import save_table  # noqa: E402
 RES = pathlib.Path(__file__).resolve().parent / "results"
 
 # --- GB10, measured
-BW = 245e9                      # read bandwidth, lesson 16
-PEAK = {"BF16": 84.1e12, "FP8": 166.5e12, "NVFP4": 296.4e12}   # 8k matmul, lesson 04
-ATTN_PEAK = 84.1e12             # attention runs in BF16 whatever the weight format
+from common.gb10 import READ_GBS, TFLOPS_8K  # noqa: E402  (measured values, one place)
+BW = READ_GBS * 1e9              # read bandwidth, lesson 16
+PEAK = {k: v * 1e12 for k, v in TFLOPS_8K.items()}   # 8k matmul, lesson 04
+ATTN_PEAK = TFLOPS_8K["BF16"] * 1e12   # attention runs in BF16 (lesson 04 peak)
 GPU_MEM_GIB = 121.6             # what CUDA reports on GB10 (unified memory)
 
 # --- Qwen3-8B (config.json)
@@ -82,7 +83,7 @@ def limits(fmt: str, ctx: int) -> dict:
 def main():
     RES.mkdir(exist_ok=True)
     rows = [step(f, u, c) for c in CONTEXTS for f in PEAK for u in USERS]
-    save_table(rows, RES / "napkin", "Napkin decode model: Qwen3-8B on GB10 (245 GB/s; 84 / 166 / 296 TFLOPS)")
+    save_table(rows, RES / "napkin", f"Napkin decode model: Qwen3-8B on GB10 ({READ_GBS:.0f} GB/s; " + " / ".join(f"{v:.0f}" for v in TFLOPS_8K.values()) + " TFLOPS)")
     caps = [capacity(f) for f in PEAK] + [capacity(f, 0.85) for f in PEAK]
     save_table(caps, RES / "napkin_capacity", "KV cache capacity (napkin, BF16 KV cache, 3 GiB overhead assumed)",
                floatfmt=".2f")

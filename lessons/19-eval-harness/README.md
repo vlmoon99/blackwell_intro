@@ -42,9 +42,9 @@ Full tables: [comparison.md](results/comparison.md), [paired.md](results/paired.
 
 | Model | Checkpoint | KL vs BF16 | KL p99 | Top-1 agree | Perplexity | GSM8K | MMLU | Decode tok/s | Bound tok/s | tok/s @ 32 users | TTFT |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| BF16 | 16.4 GB | ref | - | - | 10.19 | 94.0 ± 2.1 | 71.1 ± 2.6 | 14.0 | 16.2 | 398 | 84 ms |
-| FP8 (Qwen) | 9.4 GB | **0.016** | 0.17 | 94.7% | 10.32 | 95.0 ± 1.9 | 70.8 ± 2.6 | 23.1 | 29.6 | 669 | 51 ms |
-| NVFP4 (NVIDIA) | 6.4 GB | **0.120** | 1.28 | 86.0% | 10.50 | 93.4 ± 2.2 | 67.4 ± 2.7 | 39.5 | 47.3 | 1,100 | 35 ms |
+| BF16 | 16.4 GB | ref | - | - | 10.19 | 94.0 ± 2.1 | 71.1 ± 2.6 | 14.0 | 17.2 | 398 | 84 ms |
+| FP8 (Qwen) | 9.4 GB | **0.016** | 0.17 | 94.7% | 10.32 | 95.0 ± 1.9 | 70.8 ± 2.6 | 23.1 | 31.5 | 669 | 51 ms |
+| NVFP4 (NVIDIA) | 6.4 GB | **0.120** | 1.28 | 86.0% | 10.50 | 93.4 ± 2.2 | 67.4 ± 2.7 | 39.5 | 50.4 | 1,100 | 35 ms |
 
 Paired against BF16 on the same questions:
 
@@ -61,7 +61,7 @@ Paired against BF16 on the same questions:
 4. **Benchmarks disagree, and both are right.** NVFP4 loses **3.8 MMLU points**, and the paired interval (± 1.8) excludes zero: a real loss. On GSM8K it's −0.6 ± 1.8: no detectable change. MMLU is one token of recalled fact, decided by small logit differences between four letters. GSM8K generates ~270 tokens of reasoning, and the model can recover from a slightly different word. Knowledge recall is usually the first thing 4-bit quantization costs.
 5. **Unpaired error bars would have hidden it.** 71.1 ± 2.6 vs 67.4 ± 2.7 overlap. Paired, it's 80 questions lost against 37 gained. Always compare on the same questions.
 6. **"BF16 wrong, model right" is never zero.** FP8 *gains* 13 GSM8K questions while losing 8. Quantization doesn't only remove ability; it nudges the model, and some nudges land on the right answer. That's why one prompt (lesson 17's train question) proves nothing.
-7. **Speed follows bytes, now with all the costs in.** Single-user decode is 78-87% of the bandwidth bound (245 GB/s ÷ bytes read per token: all weights except the embedding table, of which one row is read). 245 GB/s is lesson 16's first measurement; against its re-run (261 GB/s) the same speeds are 73-82% of the bound. With 32 users, NVFP4 serves 1,100 tok/s, 2.8× BF16. Time to first token falls too (84 → 35 ms): the 128-token prefill is also mostly weight reading at this size.
+7. **Speed follows bytes, now with all the costs in.** Single-user decode is 73-81% of the bandwidth bound (261 GB/s from lesson 16 ÷ bytes read per token: all weights except the embedding table, of which one row is read). With 32 users, NVFP4 serves 1,100 tok/s, 2.8× BF16. Time to first token falls too (84 → 35 ms): the 128-token prefill is also mostly weight reading at this size.
 8. **The max KL is meaningless; use p99.** FP8's single worst position has KL 34.9: a place where the two models' top-100 lists barely overlap, so the top-k approximation breaks. The 99th percentile (0.17) is the honest "bad case".
 
 ### What it costs to measure

@@ -105,8 +105,9 @@ def plot(pre, dec):
         for B, style in ((1, "--"), (Bmax, "-")):
             pts = [(r["context"], r["KV read GB/s"]) for r in dec if r["method"] == m and r["batch"] == B]
             b.plot(*zip(*pts), "o" + style, label=f"{m}, batch {B}")
-    b.axhline(245, color="gray", lw=1, ls=":")
-    b.annotate("read bandwidth, lesson 16 (245 GB/s)", (DECODE_CTX[0], 250), fontsize=8, color="gray")
+    from common.gb10 import READ_GBS
+    b.axhline(READ_GBS, color="gray", lw=1, ls=":")
+    b.annotate(f"read bandwidth, lesson 16 ({READ_GBS:.0f} GB/s)", (DECODE_CTX[0], READ_GBS + 5), fontsize=8, color="gray")
     b.set_xscale("log", base=2)
     b.set_xlabel("context tokens")
     b.set_ylabel("KV cache read GB/s")

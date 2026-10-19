@@ -23,8 +23,9 @@ import sampling as S  # noqa: E402
 
 RES = HERE / "results"
 QUICK = "--quick" in sys.argv
-BW = 245e9                 # measured read bandwidth, lesson 16
-PEAK_BF16 = 87.1           # best BF16 matmul TFLOPS measured in lesson 02
+from common.gb10 import PEAK_BF16_MATMUL as PEAK_BF16, READ_GBS  # noqa: E402
+BW = READ_GBS * 1e9        # measured read bandwidth, lesson 16
+BOUND = f"bound ms (bytes / {READ_GBS:.0f} GB/s)"
 CONTEXTS = [128] if QUICK else [128, 512, 1024, 2048, 4096]
 PREFILLS = [128] if QUICK else [128, 512, 1024, 2048, 4096]
 ITERS = 3 if QUICK else 20
@@ -51,7 +52,7 @@ def decode_rows(m):
         t_gr = time_cuda(lambda: step(tok, ctx), warmup=3, iters=ITERS)
         for mode, t in (("no cache (recompute all)", t_nc), ("KV cache", t_ca), ("KV cache + CUDA graph", t_gr)):
             rows.append({"context": ctx, "mode": mode, "ms / token": t * 1e3, "tok/s": 1 / t,
-                         "bound ms (bytes / 245 GB/s)": bound_ms, "% of bound": 100 * bound_ms / (t * 1e3),
+                         BOUND: bound_ms, "% of bound": 100 * bound_ms / (t * 1e3),
                          "KV cache read MB": kvb * (ctx + 1) / 1e6})
             print(rows[-1], flush=True)
         del c, step
@@ -65,7 +66,7 @@ def decode_rows(m):
     t = time_cuda(lambda: step(ids[:, ctx:], ctx), warmup=3, iters=ITERS)
     bound_ms = (wb + kvb * (ctx + 1)) / BW * 1e3
     rows.append({"context": ctx, "mode": f"KV cache + CUDA graph, {bucket}-slot bucket", "ms / token": t * 1e3,
-                 "tok/s": 1 / t, "bound ms (bytes / 245 GB/s)": bound_ms, "% of bound": 100 * bound_ms / (t * 1e3),
+                 "tok/s": 1 / t, BOUND: bound_ms, "% of bound": 100 * bound_ms / (t * 1e3),
                  "KV cache read MB": kvb * bucket / 1e6})
     print(rows[-1], flush=True)
     return rows
@@ -133,8 +134,8 @@ def plot(rows):
     for mode, style in (("no cache (recompute all)", "o-"), ("KV cache", "s-"), ("KV cache + CUDA graph", "^-")):
         pts = [(r["context"], r["ms / token"]) for r in rows if r["mode"] == mode]
         ax.plot(*zip(*pts), style, label=mode)
-    pts = sorted({(r["context"], r["bound ms (bytes / 245 GB/s)"]) for r in rows if "bucket" not in r["mode"]})
-    ax.plot(*zip(*pts), "k--", label="bound: (weights + KV cache) / 245 GB/s")
+    pts = sorted({(r["context"], r[BOUND]) for r in rows if "bucket" not in r["mode"]})
+    ax.plot(*zip(*pts), "k--", label=f"bound: (weights + KV cache) / {READ_GBS:.0f} GB/s")
     ax.set_xscale("log", base=2)
     ax.set_yscale("log")
     ax.set_xlabel("context length (tokens already in the conversation)")

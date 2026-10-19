@@ -5,7 +5,7 @@
     "KV MB per user": 37.748736,
     "users where KV read = weight read": 400.01339382595484,
     "per-user cost": "FLOPs",
-    "ceiling tok/s (many users)": 5498.293593272925
+    "ceiling tok/s (many users)": 5903.637472919681
   },
   {
     "format": "FP8",
@@ -13,7 +13,7 @@
     "KV MB per user": 37.748736,
     "users where KV read = weight read": 219.87491183810764,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 6490.283542209201
+    "ceiling tok/s (many users)": 6908.840603298611
   },
   {
     "format": "NVFP4",
@@ -21,7 +21,7 @@
     "KV MB per user": 37.748736,
     "users where KV read = weight read": 137.75295681423611,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 6490.283542209201
+    "ceiling tok/s (many users)": 6908.840603298611
   },
   {
     "format": "BF16",
@@ -29,7 +29,7 @@
     "KV MB per user": 150.994944,
     "users where KV read = weight read": 100.00334845648871,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 1622.5708855523003
+    "ceiling tok/s (many users)": 1727.2101508246528
   },
   {
     "format": "FP8",
@@ -37,7 +37,7 @@
     "KV MB per user": 150.994944,
     "users where KV read = weight read": 54.96872795952691,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 1622.5708855523003
+    "ceiling tok/s (many users)": 1727.2101508246528
   },
   {
     "format": "NVFP4",
@@ -45,7 +45,7 @@
     "KV MB per user": 150.994944,
     "users where KV read = weight read": 34.43823920355903,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 1622.5708855523003
+    "ceiling tok/s (many users)": 1727.2101508246528
   },
   {
     "format": "BF16",
@@ -53,7 +53,7 @@
     "KV MB per user": 603.979776,
     "users where KV read = weight read": 25.000837114122177,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 405.6427213880751
+    "ceiling tok/s (many users)": 431.8025377061632
   },
   {
     "format": "FP8",
@@ -61,7 +61,7 @@
     "KV MB per user": 603.979776,
     "users where KV read = weight read": 13.742181989881727,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 405.6427213880751
+    "ceiling tok/s (many users)": 431.8025377061632
   },
   {
     "format": "NVFP4",
@@ -69,6 +69,6 @@
     "KV MB per user": 603.979776,
     "users where KV read = weight read": 8.609559800889757,
     "per-user cost": "KV bytes",
-    "ceiling tok/s (many users)": 405.6427213880751
+    "ceiling tok/s (many users)": 431.8025377061632
   }
 ]

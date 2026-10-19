@@ -10,7 +10,7 @@
     "GSM8K": "94.0 \u00b1 2.1",
     "MMLU": "71.1 \u00b1 2.6",
     "decode tok/s (1 user)": "14.0",
-    "bound tok/s (BW / bytes per token)": "16.2",
+    "bound tok/s (BW / bytes per token)": "17.2",
     "tok/s @8": "115",
     "tok/s @32": "398",
     "TTFT ms": "84"
@@ -26,7 +26,7 @@
     "GSM8K": "-",
     "MMLU": "-",
     "decode tok/s (1 user)": "-",
-    "bound tok/s (BW / bytes per token)": "16.2",
+    "bound tok/s (BW / bytes per token)": "17.2",
     "tok/s @8": "-",
     "tok/s @32": "-",
     "TTFT ms": "-"
@@ -42,7 +42,7 @@
     "GSM8K": "95.0 \u00b1 1.9",
     "MMLU": "70.8 \u00b1 2.6",
     "decode tok/s (1 user)": "23.1",
-    "bound tok/s (BW / bytes per token)": "29.6",
+    "bound tok/s (BW / bytes per token)": "31.5",
     "tok/s @8": "181",
     "tok/s @32": "669",
     "TTFT ms": "51"
@@ -58,7 +58,7 @@
     "GSM8K": "93.4 \u00b1 2.2",
     "MMLU": "67.4 \u00b1 2.7",
     "decode tok/s (1 user)": "39.5",
-    "bound tok/s (BW / bytes per token)": "47.3",
+    "bound tok/s (BW / bytes per token)": "50.4",
     "tok/s @8": "320",
     "tok/s @32": "1100",
     "TTFT ms": "35"

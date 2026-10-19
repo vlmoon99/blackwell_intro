@@ -38,7 +38,7 @@ RES = HERE / "results"
 RAW = RES / "raw"
 IMAGE = os.environ.get("VLLM_IMAGE", "vllm-node:latest")
 HF_HOME = pathlib.Path(os.environ.get("HF_HOME", pathlib.Path.home() / ".cache" / "huggingface"))
-BW_GBS = 245.0  # measured read bandwidth, lesson 16
+from common.gb10 import READ_GBS as BW_GBS  # noqa: E402  measured read bandwidth, lesson 16
 EMBED_GB = 151936 * 4096 * 2 / 1e9  # embed_tokens (BF16): loaded, but only one row is read per token
 ALL_METRICS = ["logprobs", "gsm8k", "mmlu", "speed"]
 # engine -> (image, command). Lesson 21 adds exllamav3 for EXL3 checkpoints, with a worker that writes the same files.

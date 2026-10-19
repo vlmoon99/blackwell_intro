@@ -53,7 +53,7 @@ What we checked before running anything on the GPU (all four images are arm64):
 
 **One caveat about TTFT.** Every request uses the same prompt, and all four engines cache prompt prefixes by default (vLLM's log: 95.5% prefix-cache hit rate; SGLang: 588 of 589 tokens cached; TensorRT-LLM: block reuse on; llama.cpp: per-slot prompt cache). So TTFT here is mostly *a cache hit plus scheduling*, not a real prefill. Lessons 23 and 26 measure prefill directly. Decode speed, which is most of each request, is unaffected.
 
-The single-user number is compared with the bandwidth bound from lesson 16: 245 GB/s (its first run; a re-run measured 261, so these bounds are ~6% loose) ÷ bytes read per token (weights minus the embedding table: BF16 15.1 GB, FP8 8.3 GB, NVFP4 5.2 GB, GGUF from the file sizes).
+The single-user number is compared with the bandwidth bound from lesson 16: 261 GB/s ÷ bytes read per token (weights minus the embedding table: BF16 15.1 GB, FP8 8.3 GB, NVFP4 5.2 GB, GGUF from the file sizes).
 
 ## 4. Results
 
@@ -63,23 +63,23 @@ Measured on one GB10 with nothing else on the GPU ([engines.md](results/engines.
 
 | Engine | Format | Startup | tok/s (1 user) | % of bound | total tok/s (8) | total tok/s (32) | per-user tok/s (32) | ITL p99 (32) |
 |---|---|---|---|---|---|---|---|---|
-| vLLM | BF16 | 211 s | 13.8 | 85% | 115 | 416 | 13.1 | 81 ms |
-| SGLang | BF16 | 197 s | 13.8 | 85% | 115 | 425 | 13.4 | 80 ms |
-| TensorRT-LLM | BF16 | 141 s | 13.8 | 86% | 115 | 414 | 13.0 | 81 ms |
-| vLLM | FP8 | 211 s | 23.0 | 78% | 182 | 711 | 22.5 | 49 ms |
-| SGLang | FP8 | 218 s | **25.1** | **85%** | **202** | **720** | 22.7 | 49 ms |
+| vLLM | BF16 | 211 s | 13.8 | 80% | 115 | 416 | 13.1 | 81 ms |
+| SGLang | BF16 | 197 s | 13.8 | 80% | 115 | 425 | 13.4 | 80 ms |
+| TensorRT-LLM | BF16 | 141 s | 13.8 | 80% | 115 | 414 | 13.0 | 81 ms |
+| vLLM | FP8 | 211 s | 23.0 | 73% | 182 | 711 | 22.5 | 49 ms |
+| SGLang | FP8 | 218 s | **25.1** | **80%** | **202** | **720** | 22.7 | 49 ms |
 | TensorRT-LLM | FP8 | fails to start | | | | | | |
-| vLLM | NVFP4 | 120 s | 38.4 | 82% | **320** | **1,152** | 36.5 | 31 ms |
-| SGLang | NVFP4 | 172 s | 35.6 | 76% | 292 | 993 | 31.3 | 35 ms |
-| TensorRT-LLM | NVFP4 | 105 s | **39.1** | **83%** | 311 | 1,148 | 36.3 | 31 ms |
-| llama.cpp | Q8_0 (8.7 GB) | 26 s | 26.6 | 87% | 154 | 293 | 10.1 | 769 ms |
-| llama.cpp | Q4_K_M (5.0 GB) | **20 s** | **42.1** | 80% | 214 | 351 | 12.1 | 681 ms |
+| vLLM | NVFP4 | 120 s | 38.4 | 77% | **320** | **1,152** | 36.5 | 31 ms |
+| SGLang | NVFP4 | 172 s | 35.6 | 71% | 292 | 993 | 31.3 | 35 ms |
+| TensorRT-LLM | NVFP4 | 105 s | **39.1** | **78%** | 311 | 1,148 | 36.3 | 31 ms |
+| llama.cpp | Q8_0 (8.7 GB) | 26 s | 26.6 | 82% | 154 | 293 | 10.1 | 769 ms |
+| llama.cpp | Q4_K_M (5.0 GB) | **20 s** | **42.1** | 75% | 214 | 351 | 12.1 | 681 ms |
 
 All 410 timed requests (plus warm-ups) completed with exactly 256 tokens each, no errors.
 
 ### What you're seeing
 
-1. **At BF16 the three big engines are identical**: 13.8 tok/s for one user, 414-425 for 32. One user is pure weight reading, and all three read 15 GB per token at ~85% of the bandwidth. With the same weights and the same memory, there is little left for software to win. The engine choice only starts to matter once the formats and kernels differ.
+1. **At BF16 the three big engines are identical**: 13.8 tok/s for one user, 414-425 for 32. One user is pure weight reading, and all three read 15 GB per token at ~80% of the bandwidth. With the same weights and the same memory, there is little left for software to win. The engine choice only starts to matter once the formats and kernels differ.
 2. **NVFP4: vLLM and TensorRT-LLM tie, SGLang trails by 9-14%.** vLLM uses FlashInfer's CUTLASS FP4 GEMM (`FlashInferCutlassNvFp4LinearKernel`); TensorRT-LLM picks among CUTLASS, cuBLASLt and CUDA-core FP4 kernels by autotuning. SGLang ran with `fp4_gemm_runner_backend: auto`; it most likely chose a slower FP4 kernel for small batches on `sm_121`, but its log doesn't say which, so that's not proven.
 3. **FP8: SGLang is slightly ahead of vLLM** (25.1 vs 23.0 tok/s for one user, 202 vs 182 at 8 users; nearly equal at 32). The checkpoint is Qwen's *block-scaled* FP8 (one scale per 128×128 tile), so this compares each engine's block-FP8 GEMM, a newer and less tuned path than per-tensor FP8 (lesson 18).
 4. **TensorRT-LLM can't run block-FP8 on GB10, and the reason is a version check.** The traceback ends in its own C++ op `trtllm::fp8_block_scaling_gemm_impl`: `RuntimeError: Scale dtype must be Int32`. The Python layer that calls it (`_torch/modules/linear.py`) has a special path for consumer Blackwell, `elif sm_version == 120:`, which transforms the activation scales into the layout this kernel expects (most likely power-of-two exponents packed four to an `int32`). GB10 reports **121**, misses that branch, falls into the generic path that makes FP32 scales, and the kernel rejects them. Same family of bug as lesson 18's wrong "no native FP4" warning: code that lists exact GPU versions instead of families. A one-line fix (`in (120, 121)`) would very likely make it run, but we didn't patch the image.

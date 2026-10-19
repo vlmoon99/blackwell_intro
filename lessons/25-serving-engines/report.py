@@ -14,7 +14,8 @@ sys.path.insert(0, str(ROOT))
 from common.bench import save_table  # noqa: E402
 
 RES = pathlib.Path(__file__).resolve().parent / "results"
-BW = 245.0   # GB/s measured read bandwidth (lesson 16)
+from common.gb10 import READ_GBS  # noqa: E402
+BW = READ_GBS   # GB/s measured read bandwidth (lesson 16)
 # GB read per decoded token at batch 1 (weights without the embedding table, lessons 17 and 19)
 BYTES = {"bf16": 15.14, "fp8": 8.3, "nvfp4": 5.2,
          "q8_0": None, "q4_k_m": None}   # GGUF: filled from the file sizes below
