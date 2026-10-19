@@ -1,0 +1,52 @@
+[
+  {
+    "model": "llmc-nvfp4",
+    "KL vs BF16": 0.11625107121506949,
+    "top-1 agree": 0.8623762829912024,
+    "perplexity": 10.581344248507142,
+    "GSM8K": 93.8,
+    "GSM8K vs BF16": "-0.2 \u00b1 2.0",
+    "MMLU": 69.38596491228071,
+    "MMLU vs BF16": "-1.8 \u00b1 1.8"
+  },
+  {
+    "model": "l32-qat-nvfp4",
+    "KL vs BF16": 0.24274496746968305,
+    "top-1 agree": 0.8206179740957967,
+    "perplexity": 8.516479569526192,
+    "GSM8K": 93.2,
+    "GSM8K vs BF16": "-0.8 \u00b1 2.1",
+    "MMLU": 68.6842105263158,
+    "MMLU vs BF16": "-2.5 \u00b1 1.8"
+  },
+  {
+    "model": "l32-distill-nvfp4",
+    "KL vs BF16": 0.09768453250414785,
+    "top-1 agree": 0.8731060606060606,
+    "perplexity": 10.133675505368435,
+    "GSM8K": 93.2,
+    "GSM8K vs BF16": "-0.8 \u00b1 2.0",
+    "MMLU": 69.47368421052632,
+    "MMLU vs BF16": "-1.7 \u00b1 1.9"
+  },
+  {
+    "model": "l32-qat-merged-bf16",
+    "KL vs BF16": 0.2034060040142038,
+    "top-1 agree": 0.8519978005865103,
+    "perplexity": 8.11851846266644,
+    "GSM8K": null,
+    "GSM8K vs BF16": "-",
+    "MMLU": 72.19298245614036,
+    "MMLU vs BF16": "+1.1 \u00b1 1.5"
+  },
+  {
+    "model": "l32-distill-merged-bf16",
+    "KL vs BF16": 0.024667202638464374,
+    "top-1 agree": 0.9327269672531769,
+    "perplexity": 9.70105072134669,
+    "GSM8K": null,
+    "GSM8K vs BF16": "-",
+    "MMLU": 72.10526315789474,
+    "MMLU vs BF16": "+1.0 \u00b1 1.2"
+  }
+]

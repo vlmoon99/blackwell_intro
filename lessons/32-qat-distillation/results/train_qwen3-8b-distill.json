@@ -1,0 +1,37 @@
+{
+ "tag": "qwen3-8b-distill",
+ "model": "Qwen/Qwen3-8B",
+ "mode": "distill",
+ "steps": 200,
+ "tokens M": 0.8192,
+ "rank": 16,
+ "alpha": 32,
+ "lr": 0.0001,
+ "train s": 2624.1,
+ "tokens/s": 312.18057262846065,
+ "peak memory GB": 38.340453888,
+ "merge max |logit diff|": 0.0,
+ "history": [
+  {
+   "step": 0,
+   "tokens M": 0.0,
+   "KL vs BF16 (wikitext, W4A4 fake)": 0.11761090904474258,
+   "C4 loss W4A4 fake": 2.8500013649463654,
+   "C4 loss BF16": 2.8039698600769043
+  },
+  {
+   "step": 100,
+   "tokens M": 0.4096,
+   "KL vs BF16 (wikitext, W4A4 fake)": 0.10089293867349625,
+   "C4 loss W4A4 fake": 2.8219114243984222,
+   "C4 loss BF16": 2.8039698600769043
+  },
+  {
+   "step": 200,
+   "tokens M": 0.8192,
+   "KL vs BF16 (wikitext, W4A4 fake)": 0.09465041011571884,
+   "C4 loss W4A4 fake": 2.821227602660656,
+   "C4 loss BF16": 2.8039698600769043
+  }
+ ]
+}

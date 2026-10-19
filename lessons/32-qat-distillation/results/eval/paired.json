@@ -1,0 +1,74 @@
+[
+  {
+    "model": "llmc-nvfp4",
+    "task": "gsm8k",
+    "n": 500,
+    "accuracy": "93.8%",
+    "vs BF16 (paired)": "-0.2 \u00b1 2.0 pts",
+    "BF16 right, model wrong": 14,
+    "BF16 wrong, model right": 13
+  },
+  {
+    "model": "llmc-nvfp4",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "69.4%",
+    "vs BF16 (paired)": "-1.8 \u00b1 1.8 pts",
+    "BF16 right, model wrong": 65,
+    "BF16 wrong, model right": 45
+  },
+  {
+    "model": "l32-qat-nvfp4",
+    "task": "gsm8k",
+    "n": 500,
+    "accuracy": "93.2%",
+    "vs BF16 (paired)": "-0.8 \u00b1 2.1 pts",
+    "BF16 right, model wrong": 16,
+    "BF16 wrong, model right": 12
+  },
+  {
+    "model": "l32-qat-nvfp4",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "68.7%",
+    "vs BF16 (paired)": "-2.5 \u00b1 1.8 pts",
+    "BF16 right, model wrong": 71,
+    "BF16 wrong, model right": 43
+  },
+  {
+    "model": "l32-distill-nvfp4",
+    "task": "gsm8k",
+    "n": 500,
+    "accuracy": "93.2%",
+    "vs BF16 (paired)": "-0.8 \u00b1 2.0 pts",
+    "BF16 right, model wrong": 15,
+    "BF16 wrong, model right": 11
+  },
+  {
+    "model": "l32-distill-nvfp4",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "69.5%",
+    "vs BF16 (paired)": "-1.7 \u00b1 1.9 pts",
+    "BF16 right, model wrong": 68,
+    "BF16 wrong, model right": 49
+  },
+  {
+    "model": "l32-qat-merged-bf16",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "72.2%",
+    "vs BF16 (paired)": "+1.1 \u00b1 1.5 pts",
+    "BF16 right, model wrong": 30,
+    "BF16 wrong, model right": 42
+  },
+  {
+    "model": "l32-distill-merged-bf16",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "72.1%",
+    "vs BF16 (paired)": "+1.0 \u00b1 1.2 pts",
+    "BF16 right, model wrong": 18,
+    "BF16 wrong, model right": 29
+  }
+]

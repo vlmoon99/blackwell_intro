@@ -1,0 +1,50 @@
+[
+  {
+    "model": "bf16",
+    "load s": 127.6,
+    "logprobs s": 30.5,
+    "GSM8K s": 123.3,
+    "MMLU s": 25.2,
+    "speed s": 134.4
+  },
+  {
+    "model": "llmc-nvfp4",
+    "load s": 126.7,
+    "logprobs s": 24.1,
+    "GSM8K s": 81.7,
+    "MMLU s": 12.5,
+    "speed s": 50.3
+  },
+  {
+    "model": "l32-qat-nvfp4",
+    "load s": 133.9,
+    "logprobs s": 24.8,
+    "GSM8K s": 68.5,
+    "MMLU s": 12.8,
+    "speed s": 50.8
+  },
+  {
+    "model": "l32-distill-nvfp4",
+    "load s": 133.1,
+    "logprobs s": 24.8,
+    "GSM8K s": 84.4,
+    "MMLU s": 12.7,
+    "speed s": 50.8
+  },
+  {
+    "model": "l32-qat-merged-bf16",
+    "load s": 133.5,
+    "logprobs s": 30.6,
+    "GSM8K s": null,
+    "MMLU s": 25.0,
+    "speed s": null
+  },
+  {
+    "model": "l32-distill-merged-bf16",
+    "load s": 135.0,
+    "logprobs s": 30.5,
+    "GSM8K s": null,
+    "MMLU s": 25.0,
+    "speed s": null
+  }
+]

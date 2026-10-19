@@ -1,0 +1,6 @@
+{
+  "source": "models/qwen3-8b-qat-merged",
+  "checkpoint": "models/qwen3-8b-qat-nvfp4",
+  "quantize s": 786.2,
+  "size on disk GB": 6.4
+}

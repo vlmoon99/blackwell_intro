@@ -1,0 +1,12 @@
+{
+ "reference": "bf16",
+ "settings": {"k": 100, "n_seq": 128, "seq_len": 1024, "gsm8k_n": 500, "gpu_mem": 0.40},
+ "models": [
+  {"name": "bf16", "path": "Qwen/Qwen3-8B"},
+  {"name": "llmc-nvfp4", "path": "models/qwen3-8b-nvfp4"},
+  {"name": "l32-qat-nvfp4", "path": "models/qwen3-8b-qat-nvfp4"},
+  {"name": "l32-distill-nvfp4", "path": "models/qwen3-8b-distill-nvfp4"},
+  {"name": "l32-qat-merged-bf16", "path": "models/qwen3-8b-qat-merged", "metrics": "logprobs,mmlu"},
+  {"name": "l32-distill-merged-bf16", "path": "models/qwen3-8b-distill-merged", "metrics": "logprobs,mmlu"}
+ ]
+}
