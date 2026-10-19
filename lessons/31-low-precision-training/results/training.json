@@ -1,0 +1,112 @@
+[
+  {
+    "variant": "bf16",
+    "linears in low precision": 0,
+    "tokens M": 16.384,
+    "final val loss": 0.6098336517810822,
+    "vs BF16": 0.0,
+    "tokens/s": 46261.934784055935,
+    "speed vs BF16 eager": 1.0,
+    "model TFLOPS": 17.52149240389283,
+    "peak memory GB": 6.762331648
+  },
+  {
+    "variant": "bf16-compiled",
+    "linears in low precision": 0,
+    "tokens M": 16.384,
+    "final val loss": 0.6113144218921661,
+    "vs BF16": 0.00148077011108394,
+    "tokens/s": 94545.14994061274,
+    "speed vs BF16 eager": 2.043692084689841,
+    "model TFLOPS": 35.80853533778895,
+    "peak memory GB": 5.280562688
+  },
+  {
+    "variant": "fp8-ours",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6229111850261688,
+    "vs BF16": 0.013077533245086648,
+    "tokens/s": 29269.95915166399,
+    "speed vs BF16 eager": 0.6327007136275634,
+    "model TFLOPS": 11.085860747762926,
+    "peak memory GB": 6.33415168
+  },
+  {
+    "variant": "fp8-torchao-compiled",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6175159335136413,
+    "vs BF16": 0.0076822817325591375,
+    "tokens/s": 78924.59969884506,
+    "speed vs BF16 eager": 1.706037589375666,
+    "model TFLOPS": 29.89232466300137,
+    "peak memory GB": 4.093608448
+  },
+  {
+    "variant": "nvfp4-fwd",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6186464011669159,
+    "vs BF16": 0.008812749385833762,
+    "tokens/s": 39923.52395136749,
+    "speed vs BF16 eager": 0.8629886349917003,
+    "model TFLOPS": 15.12084881265292,
+    "peak memory GB": 7.912357376
+  },
+  {
+    "variant": "nvfp4-rtn",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6355018854141236,
+    "vs BF16": 0.025668233633041382,
+    "tokens/s": 23454.03716139632,
+    "speed vs BF16 eager": 0.5069834902253094,
+    "model TFLOPS": 8.883107372881835,
+    "peak memory GB": 8.071085568
+  },
+  {
+    "variant": "nvfp4-sr",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6210311472415924,
+    "vs BF16": 0.011197495460510187,
+    "tokens/s": 17646.780090828088,
+    "speed vs BF16 eager": 0.38145356810519754,
+    "model TFLOPS": 6.683635795993035,
+    "peak memory GB": 8.071085568
+  },
+  {
+    "variant": "nvfp4-sr-rht",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6222474038600921,
+    "vs BF16": 0.012413752079009965,
+    "tokens/s": 15003.538451256858,
+    "speed vs BF16 eager": 0.3243171415396096,
+    "model TFLOPS": 5.682520331938506,
+    "peak memory GB": 8.185119744
+  },
+  {
+    "variant": "nvfp4-recipe",
+    "linears in low precision": 32,
+    "tokens M": 16.384,
+    "final val loss": 0.6290370643138885,
+    "vs BF16": 0.01920341253280633,
+    "tokens/s": 14976.70513524368,
+    "speed vs BF16 eager": 0.3237371114103374,
+    "model TFLOPS": 5.672357338434433,
+    "peak memory GB": 8.179483648
+  },
+  {
+    "variant": "nvfp4-recipe-last-bf16",
+    "linears in low precision": 28,
+    "tokens M": 16.384,
+    "final val loss": 0.6256857872009277,
+    "vs BF16": 0.015852135419845537,
+    "tokens/s": 16350.552726035541,
+    "speed vs BF16 eager": 0.35343426085306573,
+    "model TFLOPS": 6.1926957168124686,
+    "peak memory GB": 7.763984896
+  }
+]

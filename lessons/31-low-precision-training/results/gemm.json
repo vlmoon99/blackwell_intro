@@ -1,0 +1,57 @@
+[
+  {
+    "matmul": "tiny GPT qkv (d 768)",
+    "M x K x N": "16384 x 768 x 2304",
+    "BF16 TFLOPS": 63.08585464112678,
+    "FP8 TFLOPS (GEMM only)": 98.43671432592761,
+    "FP8 incl. quantize": 26.717044826832943,
+    "NVFP4 TFLOPS (GEMM only)": 126.46672806997368,
+    "NVFP4 incl. PyTorch quantize": 3.8136696173715623,
+    "FP8 / BF16": 1.560361112422102,
+    "NVFP4 / BF16": 2.0046764649444535
+  },
+  {
+    "matmul": "tiny GPT gate_up",
+    "M x K x N": "16384 x 768 x 4096",
+    "BF16 TFLOPS": 68.66249459755815,
+    "FP8 TFLOPS (GEMM only)": 106.10621563938655,
+    "FP8 incl. quantize": 38.9475301190928,
+    "NVFP4 TFLOPS (GEMM only)": 129.03327944557637,
+    "NVFP4 incl. PyTorch quantize": 5.930460000956669,
+    "FP8 / BF16": 1.5453300416958635,
+    "NVFP4 / BF16": 1.879239608200387
+  },
+  {
+    "matmul": "tiny GPT down",
+    "M x K x N": "16384 x 2048 x 768",
+    "BF16 TFLOPS": 88.50882346472878,
+    "FP8 TFLOPS (GEMM only)": 136.14934409811735,
+    "FP8 incl. quantize": 11.984020313364477,
+    "NVFP4 TFLOPS (GEMM only)": 235.35786042761026,
+    "NVFP4 incl. PyTorch quantize": 1.4184811178792351,
+    "FP8 / BF16": 1.5382573032661944,
+    "NVFP4 / BF16": 2.659145735017047
+  },
+  {
+    "matmul": "Qwen3-8B gate_up (d 4096)",
+    "M x K x N": "8192 x 4096 x 24576",
+    "BF16 TFLOPS": 93.32537742123236,
+    "FP8 TFLOPS (GEMM only)": 156.27224122810443,
+    "FP8 incl. quantize": 70.5070086051507,
+    "NVFP4 TFLOPS (GEMM only)": 306.2345158049142,
+    "NVFP4 incl. PyTorch quantize": 10.841093001699075,
+    "FP8 / BF16": 1.67448817830927,
+    "NVFP4 / BF16": 3.281363807645777
+  },
+  {
+    "matmul": "Qwen3-8B down",
+    "M x K x N": "8192 x 12288 x 4096",
+    "BF16 TFLOPS": 92.7760430995906,
+    "FP8 TFLOPS (GEMM only)": 180.85615140501494,
+    "FP8 incl. quantize": 40.41406829577127,
+    "NVFP4 TFLOPS (GEMM only)": 308.2195436989132,
+    "NVFP4 incl. PyTorch quantize": 5.018467269497705,
+    "FP8 / BF16": 1.9493841875846614,
+    "NVFP4 / BF16": 3.322188933710553
+  }
+]
