@@ -76,8 +76,38 @@ Scoring each one with the harness takes 4-8 minutes ([cost.md](results/eval/cost
 
 ## 4. What didn't work
 
-- **MXFP4 (W4A4 and weights-only):** llm-compressor writes both in seconds, but vLLM 0.23 refuses to load them on GB10: `mm_fp4 does not support backend 'cute-dsl' with capability 121`. vLLM sends dense MXFP4 layers to a FlashInfer CuTe-DSL kernel built for datacenter Blackwell (`sm_100`). The hardware isn't the problem: lessons 09 and 13 ran MXFP4 natively on these tensor cores (Triton `tl.dot_scaled`, CUTLASS). It's the kind of `sm_121` software gap PLAN.md lists under known risks. From lesson 20's simulation, MXFP4 weights would land at about 2.2× NVFP4's KL anyway.
+- **MXFP4 (W4A4 and weights-only):** llm-compressor writes both in seconds, but vLLM 0.23 refuses to load them on GB10: `mm_fp4 does not support backend 'cute-dsl' with capability 121`. vLLM sends dense MXFP4 layers to a FlashInfer CuTe-DSL kernel built for datacenter Blackwell (`sm_100`). The hardware isn't the problem: lessons 09 and 13 ran MXFP4 natively on these tensor cores (Triton `tl.dot_scaled`, CUTLASS). It's the kind of `sm_121` software gap PLAN.md lists under known risks. Section 5 explains why you should still know the format.
 - **own-imatrix-a16** (lesson 20's weights-only importance-weighted NVFP4) loads and produces nonsense in vLLM (KL 2.0). It's left out of the plot; lesson 20 section E has the investigation.
+
+## 5. MXFP4: why it matters even though it lost here
+
+MXFP4 is the **open** 4-bit format: part of the OCP Microscaling (MX) specification, which AMD, Arm, Intel, Meta, Microsoft, NVIDIA and Qualcomm agreed on. NVFP4 is NVIDIA's own variant of the same idea. You'll meet MXFP4 outside this course for three reasons:
+
+1. **Models ship in it.** OpenAI's gpt-oss models (20B and 120B, 2025) store their MoE expert weights in MXFP4, which is how the 120B model fits on a single 80 GB GPU. Running gpt-oss means running MXFP4, whatever your GPU.
+2. **Datacenter hardware runs it natively.** Datacenter Blackwell (B200, GB200, `sm_100`) has block-scaled tensor-core instructions for both MXFP4 and NVFP4, and vLLM's MXFP4 kernels target exactly those chips. AMD's MI355X supports MX formats too. A recipe in MXFP4 moves between vendors; one in NVFP4 stays on NVIDIA.
+3. **It's the baseline NVFP4 improves on**, and seeing why is the clearest way to understand both formats.
+
+The two formats side by side (lesson 15):
+
+| | MXFP4 | NVFP4 |
+|---|---|---|
+| element | FP4 E2M1 (±0, 0.5, 1, 1.5, 2, 3, 4, 6) | same |
+| block size | 32 values | **16** values |
+| block scale | E8M0: a power of two only | **FP8 E4M3**: 3 mantissa bits |
+| extra scale | none | FP32 per tensor |
+| bits per weight | 4.25 | 4.5 |
+| weight error, real Qwen3-8B tensors (lesson 15) | 11.8% | 9.5% |
+| KL vs BF16, whole model, weights only (lesson 20 simulation) | 0.143 | 0.065 |
+
+**Why MXFP4 is 2.2× worse here.** A power-of-two scale puts a block's largest value somewhere between 4 and 8 on the FP4 grid (lesson 15's `mx_quantize`: scale = 2^(⌊log₂ max⌋ − 2)), but the grid ends at 6. Blocks whose largest value lands above 6 get clipped; blocks whose largest value lands near 4 leave the top of the grid unused. With 32 values per block, one outlier also coarsens the grid for 31 neighbours instead of 15. NVFP4 fixes both: smaller blocks and an FP8 scale that lands close to the ideal. It pays 0.25 bit per weight for that.
+
+**What to take away for real deployments:**
+- On NVIDIA Blackwell, for your *own* quantized models: NVFP4 is the more accurate choice at almost the same size (lessons 20-21).
+- For a model *published* in MXFP4 (gpt-oss): run it as shipped. Its weights were trained or calibrated for MXFP4, so re-quantizing them to anything else only adds error.
+- For hardware from several vendors (NVIDIA + AMD): MXFP4 is the common denominator.
+- Moving to datacenter Blackwell, expect both formats to run at full FP4 speed. The difference is accuracy, not speed.
+
+Whether vLLM on GB10 can run gpt-oss's MXFP4 experts (a different code path, MoE kernels, from the dense layers that failed above) is a good follow-up: `vllm serve openai/gpt-oss-20b`, then score it with lesson 19's harness.
 
 ## Go deeper
 
