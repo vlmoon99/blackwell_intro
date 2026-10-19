@@ -1,0 +1,54 @@
+[
+  {
+    "size": "512x512",
+    "steps": 1,
+    "batch": 1,
+    "images/s": 5.162150908444359,
+    "s per call": 0.1937176997991628,
+    "text encoders %": 6.785627751815285,
+    "unet %": 38.014371260475635,
+    "vae decode %": 49.91316648100471,
+    "unet TFLOP per image-step": 1.58877876224,
+    "unet achieved TFLOPS": 21.57477674592402,
+    "peak GPU memory GB": 7.70097664
+  },
+  {
+    "size": "512x512",
+    "steps": 4,
+    "batch": 1,
+    "images/s": 2.4414811049942067,
+    "s per call": 0.4095874418009771,
+    "text encoders %": 3.313010218313013,
+    "unet %": 70.81194172402074,
+    "vae decode %": 23.360731808171153,
+    "unet TFLOP per image-step": 1.58877876224,
+    "unet achieved TFLOPS": 21.911407785668573,
+    "peak GPU memory GB": 7.70097664
+  },
+  {
+    "size": "512x512",
+    "steps": 1,
+    "batch": 4,
+    "images/s": 5.130402562502545,
+    "s per call": 0.7796659133993671,
+    "text encoders %": 2.1393263846779833,
+    "unet %": 23.58922367093967,
+    "vae decode %": 71.52516317791611,
+    "unet TFLOP per image-step": 1.58877876224,
+    "unet achieved TFLOPS": 34.55423012961334,
+    "peak GPU memory GB": 9.210815488
+  },
+  {
+    "size": "1024x1024",
+    "steps": 1,
+    "batch": 1,
+    "images/s": 1.6009703509484436,
+    "s per call": 0.6246211863995995,
+    "text encoders %": 2.189641257324546,
+    "unet %": 30.238266859074884,
+    "vae decode %": 64.94206447610246,
+    "unet TFLOP per image-step": 6.76123639808,
+    "unet achieved TFLOPS": 35.797484887368626,
+    "peak GPU memory GB": 9.61397248
+  }
+]

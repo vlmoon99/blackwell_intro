@@ -1,0 +1,24 @@
+[
+  {
+    "model": "Qwen3-Embedding-0.6B",
+    "params (M)": 595.776512,
+    "dim": 1024,
+    "docs/s (batch 64)": 44.58030194309706,
+    "tokens/s": 14118.95061919581,
+    "\u2248TFLOPS (2\u00b7non-embedding params\u00b7tokens)": 12.437876521253605,
+    "query latency ms (batch 1)": 10.298967361450195,
+    "nDCG@10": 0.702430406841558,
+    "recall@100": 0.9566666666666667
+  },
+  {
+    "model": "bge-m3",
+    "params (M)": 567.754752,
+    "dim": 1024,
+    "docs/s (batch 64)": 181.3198895806769,
+    "tokens/s": 65135.085999018396,
+    "\u2248TFLOPS (2\u00b7non-embedding params\u00b7tokens)": 40.612078370933055,
+    "query latency ms (batch 1)": 6.540775299072266,
+    "nDCG@10": 0.6567244972606784,
+    "recall@100": 0.9036666666666667
+  }
+]

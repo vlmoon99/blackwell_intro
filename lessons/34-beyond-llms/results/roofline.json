@@ -1,0 +1,58 @@
+[
+  {
+    "workload": "LLM decode, 1 user (Qwen3-8B)",
+    "GFLOP per call": 13.9,
+    "weight GB": 13.9,
+    "FLOP per byte": 1.0,
+    "bound by": "memory",
+    "napkin ms per call": 56.734693877551024
+  },
+  {
+    "workload": "LLM decode, 32 users (Qwen3-8B)",
+    "GFLOP per call": 444.8,
+    "weight GB": 13.9,
+    "FLOP per byte": 32.0,
+    "bound by": "memory",
+    "napkin ms per call": 56.734693877551024
+  },
+  {
+    "workload": "LLM prefill, 512 tokens (Qwen3-8B)",
+    "GFLOP per call": 7116.8,
+    "weight GB": 13.9,
+    "FLOP per byte": 512.0,
+    "bound by": "compute",
+    "napkin ms per call": 73.02281591847759
+  },
+  {
+    "workload": "Embedding batch, 64 x 300 tokens (0.6B)",
+    "GFLOP per call": 16896.0,
+    "weight GB": 0.88,
+    "FLOP per byte": 19200.0,
+    "bound by": "compute",
+    "napkin ms per call": 173.3635198064576
+  },
+  {
+    "workload": "Whisper encoder, 30 s audio (0.64B)",
+    "GFLOP per call": 1920.0,
+    "weight GB": 1.28,
+    "FLOP per byte": 1500.0,
+    "bound by": "compute",
+    "napkin ms per call": 19.700399978006544
+  },
+  {
+    "workload": "SDXL UNet, 1 step, 512 px (2.6B)",
+    "GFLOP per call": 1589.0,
+    "weight GB": 5.134,
+    "FLOP per byte": 309.5052590572653,
+    "bound by": "memory",
+    "napkin ms per call": 20.955102040816325
+  },
+  {
+    "workload": "SDXL UNet, 1 step, 1024 px (2.6B)",
+    "GFLOP per call": 6761.23639808,
+    "weight GB": 5.134,
+    "FLOP per byte": 1316.9529408024932,
+    "bound by": "compute",
+    "napkin ms per call": 69.37451113960014
+  }
+]

@@ -1,0 +1,22 @@
+[
+  {
+    "model": "Wan2.1 1.3B, 480p, 81 frames",
+    "latent tokens": 32760,
+    "TFLOP per step (linear)": 85.176,
+    "TFLOP per step (attention)": 197.815468032,
+    "attention share": 0.6990156608171364,
+    "PFLOP total (50 steps, CFG)": 28.2991468032,
+    "minutes at peak": 4.839448880723657,
+    "minutes at 60% of peak": 8.065748134539428
+  },
+  {
+    "model": "Wan2.1 14B, 720p, 81 frames",
+    "latent tokens": 75600,
+    "TFLOP per step (linear)": 2116.8,
+    "TFLOP per step (attention)": 4682.022912,
+    "attention share": 0.6886519876457109,
+    "PFLOP total (50 steps, CFG)": 679.8822912,
+    "minutes at peak": 116.26695377259999,
+    "minutes at 60% of peak": 193.77825628766666
+  }
+]
