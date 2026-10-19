@@ -74,9 +74,24 @@ Several runs in this part failed at startup with
 NCCL WARN Call to ibv_reg_mr_iova2 failed with error Cannot allocate memory
 transport/net_ib/reg.cc:80 (ncclIbRegMrDmaBufInternal) -> 2
 ```
-on Spark-1, while plain RDMA (`ib_write_bw`) on the same device kept working and plenty of memory was free. Every failure came **seconds after the previous NCCL process had exited**; the same commands worked a few minutes later. The failing call is NCCL registering its buffers with the NIC through **DMA-BUF**, so the most likely cause is that the kernel had not yet released the previous process's DMA-BUF registrations (unproven: we didn't find the exact limit). What fixed it for lessons 36-38:
-- `NCCL_DMABUF_ENABLE=0`: NCCL registers memory the classic way. Measured cost: none at 512 MiB (22.6 vs 22.8 GB/s), ~20% at 8 MiB (14.6 vs 18.1 GB/s), +3 µs on small messages ([ib2-nodmabuf.json](results/raw/ib2-nodmabuf.json));
-- a 30-second pause between one distributed job and the next.
+on Spark-1 only, while plain RDMA (`ib_write_bw`) on the same device kept working and plenty of memory was free. Our first guesses (slow release of the previous process's registrations; we added `NCCL_DMABUF_ENABLE=0` and pauses between jobs) only made it rarer.
+
+**The cause, as far as we can tell, is a kernel boot setting** (it matches the reports linked below; confirmed once Spark-1 runs clean with the fix). Both Sparks run kernel `7.0.0-1019-nvidia`. On this kernel, memory reserved at boot for KHO (kexec handover) is released afterwards as *CMA* pageblocks, and pages in those blocks can't be long-term pinned, which is exactly what the NIC needs to register a buffer. Whenever NCCL's buffers happen to land there, registration fails with ENOMEM. Hence "intermittent". The tell-tale sign is in `/proc/meminfo`:
+
+```
+Spark-1:  CmaTotal: 0 kB   CmaFree: 843852 kB     <- CMA pages that "don't exist" but are free
+Spark-2:  CmaTotal: 0 kB   CmaFree:      0 kB
+```
+
+The fix is the boot parameter `kho=off`. NVIDIA ships it as a package, `nvidia-spark-grub-kho` (one file, `/etc/default/grub.d/nvidia-spark-kho.cfg`). Spark-2 had it installed, Spark-1 didn't: the one boot difference we found between the two machines. To fix a Spark:
+
+```bash
+sudo apt install nvidia-spark-grub-kho    # adds kho=off to GRUB_CMDLINE_LINUX_DEFAULT
+sudo update-grub && sudo reboot
+grep kho /proc/cmdline; grep Cma /proc/meminfo   # after reboot: kho=off present, CmaFree 0
+```
+
+The community found the same ([NVIDIA forum thread on 7.0.0-1019](https://forums.developer.nvidia.com/t/dgx-spark-regression-kernel-7-0-0-1019-nvidia-causes-nccl-roce-ibv-reg-mr-iova2-enomem-6-17-0-1032-works/383023?page=2), [KHO/CMA analysis](https://github.com/MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark/issues/259)). The general lesson: when one of two "identical" machines fails, diff them (`uname -r`, `/proc/cmdline`, installed packages) before tuning the software. `NCCL_DMABUF_ENABLE=0` costs ~20% at 8 MiB messages (14.6 vs 18.1 GB/s, [ib2-nodmabuf.json](results/raw/ib2-nodmabuf.json)) and isn't needed once `kho=off` is set.
 
 ## Go deeper
 
