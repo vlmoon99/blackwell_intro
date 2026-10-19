@@ -13,5 +13,10 @@
     "checkpoint": "models/qwen3-8b-own-imatrix-a16-norm3",
     "KL select": 0.06523773819208145,
     "KL check": 0.05966978892683983
+  },
+  {
+    "checkpoint": "models/qwen3-8b-own-imatrix-a16-norm3x",
+    "KL select": 0.06531711295247078,
+    "KL check": 0.05979480594396591
   }
 ]

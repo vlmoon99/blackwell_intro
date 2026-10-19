@@ -54,7 +54,9 @@ def main(name: str):
     # channels. llm-compressor collects E[x^2] during calibration ("imatrix", the name comes from llama.cpp).
     fp4.weights.observer = "imatrix_mse"
     if name == "imatrix-a16":
-        fp4.weights.observer_kwargs = {"norm": 2.0}   # squared error, as in step 1 (the default norm is 3)
+        fp4.weights.observer_kwargs = {"norm": 2.0}
+    if name == "imatrix-a16-norm3x":                  # extras/20-imatrix-norm2: the default value, but set explicitly
+        fp4.weights.observer_kwargs = {"norm": 3.0}   # squared error, as in step 1 (the default norm is 3)
     groups = {"nvfp4_imatrix": fp4}
     if fp8:
         groups["fp8_dynamic"] = preset_name_to_scheme("FP8_DYNAMIC", targets=sorted(fp8))

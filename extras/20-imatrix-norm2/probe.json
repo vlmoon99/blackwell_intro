@@ -1,0 +1,132 @@
+[
+ {
+  "layer": "model.layers.1.mlp.gate_proj",
+  "max importance": 1318.9,
+  "search norm 2": {
+   "plain": 0.012025340460240841,
+   "weighted": 0.002231895923614502,
+   "mean shrink": -10008.788
+  },
+  "search norm 3": {
+   "plain": 0.011061119846999645,
+   "weighted": 0.002605590270832181,
+   "mean shrink": -10378.449
+  },
+  "stored norm2 (broken)": {
+   "plain": 0.011686867102980614,
+   "weighted": 0.08127452433109283
+  },
+  "stored norm3": {
+   "plain": 0.008967243134975433,
+   "weighted": 0.0019236067309975624
+  },
+  "stored max/6 (lesson 18)": {
+   "plain": 0.008960370905697346,
+   "weighted": 0.0024850056506693363
+  }
+ },
+ {
+  "layer": "model.layers.1.mlp.up_proj",
+  "max importance": 1318.9,
+  "search norm 2": {
+   "plain": 0.017677582800388336,
+   "weighted": 0.04370788484811783,
+   "mean shrink": -10227.175
+  },
+  "search norm 3": {
+   "plain": 0.015541860833764076,
+   "weighted": 0.04556906595826149,
+   "mean shrink": -10245.836
+  },
+  "stored norm2 (broken)": {
+   "plain": 0.010363874956965446,
+   "weighted": 0.009226176887750626
+  },
+  "stored norm3": {
+   "plain": 0.009118534624576569,
+   "weighted": 0.010587555356323719
+  },
+  "stored max/6 (lesson 18)": {
+   "plain": 0.009019416756927967,
+   "weighted": 0.016390928998589516
+  }
+ },
+ {
+  "layer": "model.layers.3.mlp.gate_proj",
+  "max importance": 1837.7,
+  "search norm 2": {
+   "plain": 0.010594941675662994,
+   "weighted": 0.001614692504517734,
+   "mean shrink": -22382.641
+  },
+  "search norm 3": {
+   "plain": 0.009792570024728775,
+   "weighted": 0.0017924554413184524,
+   "mean shrink": -22259.975
+  },
+  "stored norm2 (broken)": {
+   "plain": 0.010270623490214348,
+   "weighted": 0.03996169939637184
+  },
+  "stored norm3": {
+   "plain": 0.008902234956622124,
+   "weighted": 0.0017958892276510596
+  },
+  "stored max/6 (lesson 18)": {
+   "plain": 0.00898133683949709,
+   "weighted": 0.002550441073253751
+  }
+ },
+ {
+  "layer": "model.layers.20.mlp.gate_proj",
+  "max importance": 277.0,
+  "search norm 2": {
+   "plain": 0.009622450917959213,
+   "weighted": 0.007778428960591555,
+   "mean shrink": -22668.178
+  },
+  "search norm 3": {
+   "plain": 0.009487312287092209,
+   "weighted": 0.007895027287304401,
+   "mean shrink": -22705.506
+  },
+  "stored norm2 (broken)": {
+   "plain": 0.008828501217067242,
+   "weighted": 0.007543413899838924
+  },
+  "stored norm3": {
+   "plain": 0.008799326606094837,
+   "weighted": 0.0076152244582772255
+  },
+  "stored max/6 (lesson 18)": {
+   "plain": 0.008967237547039986,
+   "weighted": 0.008221392519772053
+  }
+ },
+ {
+  "layer": "model.layers.1.self_attn.k_proj",
+  "max importance": 941.0,
+  "search norm 2": {
+   "plain": 0.010538343340158463,
+   "weighted": 0.004811715334653854,
+   "mean shrink": -14559.016
+  },
+  "search norm 3": {
+   "plain": 0.009909670799970627,
+   "weighted": 0.00500169163569808,
+   "mean shrink": -14559.008
+  },
+  "stored norm2 (broken)": {
+   "plain": 0.009325041435658932,
+   "weighted": 0.01896454207599163
+  },
+  "stored norm3": {
+   "plain": 0.008913007564842701,
+   "weighted": 0.004709397908300161
+  },
+  "stored max/6 (lesson 18)": {
+   "plain": 0.008989013731479645,
+   "weighted": 0.005680444650352001
+  }
+ }
+]

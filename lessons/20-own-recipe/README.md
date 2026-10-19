@@ -134,6 +134,8 @@ Then [check_checkpoint.py](check_checkpoint.py) took vLLM out of the picture: it
 
 **The trigger is `norm: 2`.** With the default norm, the same importance-weighted search works and beats the plain max ÷ 6 scales by 6%, as the simulation predicted (smaller than its 21%, see D). Why squared error goes wrong inside llm-compressor's search, when our own squared-error search (step 1) is fine, is still open: the damage sits on the few high-activation columns of the early `gate_proj` layers. The practical rule: keep a library's defaults unless you have checked the change end to end.
 
+**Why `norm: 2` breaks it** is worked out in [extras/20-imatrix-norm2](../../extras/20-imatrix-norm2/): the search scores block scales without the global scale, and FP8 rounding doesn't cancel, so the shrink factor it picks becomes a 6-14% larger clip once exported. With squared error that lands on the high-activation channels of the early `gate_proj` layers.
+
 The general lesson stands either way: **"it loads" is not "it works"**. Score every checkpoint before you trust it; the harness caught this in the first 30 seconds of its KL measurement.
 
 ## Go deeper
