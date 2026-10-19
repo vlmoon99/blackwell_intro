@@ -51,18 +51,18 @@ But memory bandwidth is only ~217 GB/s ([lesson 02](lessons/02-roofline/)). Chat
 | **Part 8 · Custom inference** ||||
 | 23 | [An inference engine from scratch: decode loop, KV cache, sampling](lessons/23-inference-from-scratch/) | A | ✅ |
 | 24 | [Attention kernels: FlashAttention (online softmax), paged KV cache](lessons/24-attention-kernels/) | B | ✅ |
-| 25 | Serving engines on GB10: vLLM, SGLang, TensorRT-LLM, llama.cpp | A | ⏳ |
-| 26 | Batching and throughput: prefill vs decode, concurrency curves | A | ⏳ |
+| 25 | [Serving engines on GB10: vLLM, SGLang, TensorRT-LLM, llama.cpp](lessons/25-serving-engines/) | A | ✅ |
+| 26 | [Batching and throughput: prefill vs decode, concurrency curves](lessons/26-batching-throughput/) | A | ✅ |
 | 27 | [Speculative decoding: draft models, EAGLE, MTP](lessons/27-speculative-decoding/) | A | ✅ |
 | **Part 9 · Training and fine-tuning** ||||
-| 28 | Train a tiny GPT from scratch, measure MFU | A | ⏳ |
-| 29 | Memory in practice: full fine-tune vs LoRA vs QLoRA on 128 GB | A | ⏳ |
-| 30 | LoRA fine-tune Qwen3-8B on your own data + evaluation | A | ⏳ |
-| 31 | Low-precision training: FP8 and NVFP4 | A/B | ⏳ |
-| 32 | Recover quantization loss: QAT and distillation | A | ⏳ |
-| 33 | Preference and RL tuning: DPO, GRPO | A | ⏳ |
+| 28 | [Train a tiny GPT from scratch, measure MFU](lessons/28-tiny-gpt/) | A | ✅ |
+| 29 | [Memory in practice: full fine-tune vs LoRA vs QLoRA on 128 GB](lessons/29-finetune-memory/) | A | ✅ |
+| 30 | [LoRA fine-tune Qwen3-8B on your own data + evaluation](lessons/30-lora-finetune/) | A | ✅ |
+| 31 | [Low-precision training: FP8 and NVFP4](lessons/31-low-precision-training/) | A/B | ✅ |
+| 32 | [Recover quantization loss: QAT and distillation](lessons/32-qat-distillation/) | A | ✅ |
+| 33 | [Preference and RL tuning: DPO, GRPO](lessons/33-dpo-grpo/) | A | ✅ |
 | **Part 10 · Beyond LLMs** ||||
-| 34 | Diffusion (image/video), embeddings, speech on the Spark | A | ⏳ |
+| 34 | [Diffusion (image/video), embeddings, speech on the Spark](lessons/34-beyond-llms/) | A | ✅ |
 | **Part 11 · Two Sparks** ||||
 | 35 | The CX7 link: NCCL bandwidth and latency between two Sparks | A | ⏳ |
 | 36 | Tensor and pipeline parallel inference: when 2 Sparks beat 1 | A | ⏳ |

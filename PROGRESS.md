@@ -2,7 +2,7 @@
 
 Where the series stands, and how to pick it up again after a break. Updated after every batch of lessons.
 
-**Last update:** 2026-10-18 · **Done:** lessons 00-24 and 27 (26 of 39) · **Running:** 25, 26, 28-34 (written; measurements in progress)
+**Last update:** 2026-10-18 · **Done:** lessons 00-34 (35 of 39) · **Running:** 35-38, two Sparks
 
 ## Status
 
@@ -15,10 +15,10 @@ Where the series stands, and how to pick it up again after a break. Updated afte
 | 5 · CUDA C++ | 10-13 | ✅ done (one manual step open, see below) |
 | 6 · Business | 14 | ✅ done |
 | 7 · Quantization | 15-22 | ✅ done |
-| 8 · Custom inference | 23-27 | 🔨 23, 24, 27 done; 25, 26 measuring |
-| 9 · Training and fine-tuning | 28-33 | 🔨 written, measuring |
-| 10 · Beyond LLMs | 34 | 🔨 written, measuring |
-| 11 · Two Sparks | 35-38 | ⏳ needs the second Spark on and the CX7 link up |
+| 8 · Custom inference | 23-27 | ✅ done |
+| 9 · Training and fine-tuning | 28-33 | ✅ done |
+| 10 · Beyond LLMs | 34 | ✅ done |
+| 11 · Two Sparks | 35-38 | 🔨 running (CX7 link healthy, 194 Gb/s) |
 
 The full list with titles is in [README.md](README.md); the reasoning behind it is in [PLAN.md](PLAN.md).
 
@@ -31,7 +31,7 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 
 ## Current batch
 
-2026-10-18/19, overnight on both Sparks. Lessons 20-24 and 27 are committed. Lessons 25, 26 and 28-34 are written and their scripts pass smoke tests; their READMEs have `RUN_PENDING` markers until the full runs finish.
+2026-10-18/19, overnight on both Sparks: lessons 14-34 written, measured, committed. Lessons 35-38 (two Sparks) are being measured.
 - If interrupted: a lesson without a commit in `git log` is not finished. Its README lists the exact command to run; re-run it on an idle GPU, fill the `RUN_PENDING` spots, commit.
 - Open from lesson 20: `own-imatrix-a16` (llm-compressor `imatrix_mse`, weights-only NVFP4, `norm: 2`) is a broken *file* (KL 2.1 with our own dequantization; every layer's overall error looks normal). Root cause not confirmed; see lesson 20 section E.
 
