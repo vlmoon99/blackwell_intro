@@ -36,6 +36,42 @@ def recipe():
     return cfg
 
 
+def load_lean(repo):
+    """from_pretrained needed ~2x the model's 67 GiB on GB10 (one memory pool for CPU and GPU) and was killed.
+    The checkpoint already stores the experts stacked exactly like the model's parameters, so: build the model
+    directly on the GPU once, then copy the tensors in one at a time. Peak = the model + one tensor."""
+    from huggingface_hub import snapshot_download
+    from safetensors import safe_open
+    from transformers import AutoConfig
+    d = pathlib.Path(snapshot_download(repo))
+    cfg = AutoConfig.from_pretrained(repo)
+    with torch.device("cuda"):
+        model = AutoModelForImageTextToText.from_config(cfg, dtype=torch.bfloat16, experts_implementation="eager")
+    params = dict(model.named_parameters())
+    files = sorted(set(json.loads((d / "model.safetensors.index.json").read_text())["weight_map"].values()))
+    loaded, skipped = set(), []
+    with torch.no_grad():
+        for fn in files:
+            with safe_open(str(d / fn), "pt", device="cuda") as f:
+                for k in f.keys():
+                    if k not in params:
+                        skipped.append(k)             # mtp.* (multi-token prediction head): not part of this class
+                        continue
+                    t = f.get_tensor(k)
+                    assert t.shape == params[k].shape, (k, t.shape, params[k].shape)
+                    params[k].copy_(t)
+                    loaded.add(k)
+                    del t
+            print(f"  {fn}: {len(loaded)}/{len(params)} params, {torch.cuda.memory_allocated() / 2**30:.1f} GiB",
+                  flush=True)
+    missing = [k for k in params if k not in loaded]
+    if "lm_head.weight" in missing and cfg.get_text_config().tie_word_embeddings:
+        missing.remove("lm_head.weight")
+    assert not missing, f"not in the checkpoint: {missing[:5]} ({len(missing)})"
+    print(f"skipped {len(skipped)} checkpoint tensors (e.g. {skipped[:2]})", flush=True)
+    return model.eval()
+
+
 def calib_batches(tok, n, seq_len, bs):
     """Chat text, the same set lessons 18 and 20 calibrate on."""
     ds = load_dataset("HuggingFaceH4/ultrachat_200k", split=f"train_sft[:{n}]")
@@ -60,8 +96,7 @@ def main():
     # experts_implementation="eager": the 256 experts live in two 3-D tensors per layer, and ModelOpt can only
     # quantize them per expert when the forward calls F.linear once per expert (the eager path). The faster
     # grouped_mm path would run fine and silently leave every expert in BF16.
-    model = AutoModelForImageTextToText.from_pretrained(BASE, dtype=torch.bfloat16, device_map="cuda",
-                                                        experts_implementation="eager").eval()
+    model = load_lean(BASE)
     t_load = time.time() - t0
     print(f"loaded in {t_load:.0f}s: {torch.cuda.memory_allocated() / 2**30:.1f} GiB allocated, "
           f"{torch.cuda.memory_reserved() / 2**30:.1f} GiB reserved", flush=True)
