@@ -64,10 +64,10 @@ But memory bandwidth is only ~217 GB/s ([lesson 02](lessons/02-roofline/)). Chat
 | **Part 10 · Beyond LLMs** ||||
 | 34 | [Diffusion (image/video), embeddings, speech on the Spark](lessons/34-beyond-llms/) | A | ✅ |
 | **Part 11 · Two Sparks** ||||
-| 35 | The CX7 link: NCCL bandwidth and latency between two Sparks | A | ⏳ |
-| 36 | Tensor and pipeline parallel inference: when 2 Sparks beat 1 | A | ⏳ |
-| 37 | Distributed training and fine-tuning: DDP, FSDP | A | ⏳ |
-| 38 | Capstone: the biggest model across two Sparks, with your own recipe | A | ⏳ |
+| 35 | [The CX7 link: NCCL bandwidth and latency between two Sparks](lessons/35-cx7-link/) | A | ✅ |
+| 36 | [Tensor and pipeline parallel inference: when 2 Sparks beat 1](lessons/36-parallel-inference/) | A | ✅ |
+| 37 | [Distributed training and fine-tuning: DDP, FSDP](lessons/37-distributed-training/) | A | ✅ |
+| 38 | [Capstone: the biggest model across two Sparks, with your own recipe](lessons/38-capstone/) | A | ✅ |
 
 Levels: **A** = PyTorch only · **B** = Triton (Python-like GPU kernels) · **C** = CUDA C++ / PTX.
 

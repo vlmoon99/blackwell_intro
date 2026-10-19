@@ -2,7 +2,7 @@
 
 Where the series stands, and how to pick it up again after a break. Updated after every batch of lessons.
 
-**Last update:** 2026-10-18 · **Done:** lessons 00-34 (35 of 39) · **Running:** 35-38, two Sparks
+**Last update:** 2026-10-19 · **Done:** all 39 lessons (00-38), with the open items below
 
 ## Status
 
@@ -18,22 +18,24 @@ Where the series stands, and how to pick it up again after a break. Updated afte
 | 8 · Custom inference | 23-27 | ✅ done |
 | 9 · Training and fine-tuning | 28-33 | ✅ done |
 | 10 · Beyond LLMs | 34 | ✅ done |
-| 11 · Two Sparks | 35-38 | 🔨 running (CX7 link healthy, 194 Gb/s) |
+| 11 · Two Sparks | 35-38 | ✅ done (some two-node configs failed to start, see open items) |
 
 The full list with titles is in [README.md](README.md); the reasoning behind it is in [PLAN.md](PLAN.md).
 
 ## Open items
+
+- [ ] **Two-Spark NCCL start-up failures** (lessons 35-38): some runs die with `ibv_reg_mr_iova2 failed with error Cannot allocate memory`, always on Spark-1. Not solved; because of it, MoE TP=2 speed, MoE PP=2 and large-GPT DDP have no numbers.
+- [ ] **Own-recipe quant of the 35B MoE** (lesson 38 next step): needs the ~70 GB BF16 checkpoint; do it on the Spark with free disk.
+- [ ] **Lesson 20's `own-imatrix-a16`** is a broken checkpoint file; root cause not confirmed (section E).
 
 - [ ] **Lesson 13 Nsight Compute numbers.** `ncu` needs root on this machine. Run:
   `uv run -q lessons/13-cutlass-and-profiling/run.py && sudo lessons/13-cutlass-and-profiling/profile.sh`
   then fill the table marked "run profile.sh to fill" in lesson 13's README.
 - [ ] Optional: refresh the lesson 02-05 results with a newer run (a re-run on 2026-10-18 measured 265 GB/s and NVFP4 324 TFLOPS, higher than the committed 217 / 296).
 
-## Current batch
+## Last batch
 
-2026-10-18/19, overnight on both Sparks: lessons 14-34 written, measured, committed. Lessons 35-38 (two Sparks) are being measured.
-- If interrupted: a lesson without a commit in `git log` is not finished. Its README lists the exact command to run; re-run it on an idle GPU, fill the `RUN_PENDING` spots, commit.
-- Open from lesson 20: `own-imatrix-a16` (llm-compressor `imatrix_mse`, weights-only NVFP4, `norm: 2`) is a broken *file* (KL 2.1 with our own dequantization; every layer's overall error looks normal). Root cause not confirmed; see lesson 20 section E.
+2026-10-18/19, overnight on both Sparks: lessons 14-38 written, measured, committed.
 
 ## Planned
 
