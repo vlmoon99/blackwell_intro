@@ -41,14 +41,14 @@
   {
     "chip": "GB10 (DGX Spark) MEASURED",
     "year": 2025,
-    "FP32": 16.4,
-    "TF32": 21.4,
-    "BF16": 84.1,
-    "FP8": 166.5,
-    "FP4": 296.4,
-    "best TFLOPS/W": 3.53,
+    "FP32": 18.2,
+    "TF32": 38.6,
+    "BF16": 90.3,
+    "FP8": 182.2,
+    "FP4": 323.6,
+    "best TFLOPS/W": 3.6,
     "mem GB": 128,
-    "GB/s": 217,
-    "70B@4bit tok/s (upper bound)": 6.2
+    "GB/s": 265,
+    "70B@4bit tok/s (upper bound)": 7.6
   }
 ]

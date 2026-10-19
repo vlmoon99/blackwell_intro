@@ -92,28 +92,34 @@ grep -E 'Compute \(SM\) Throughput|Memory Throughput|DRAM Throughput|Achieved Oc
 
 It profiles one 4096³ launch each of cuBLAS NVFP4, our kernel and CUTLASS. You get `build/ncu_*.ncu-rep` (open them in the Nsight Compute GUI, e.g. on your laptop) and text summaries in `results/ncu_*.txt`.
 
-**Measured** (one 4096³ launch; cuBLAS from a `sudo` run of profile.sh, full text in [ncu_cublas_nvfp4.txt](results/ncu_cublas_nvfp4.txt)):
+**Measured** (one 4096³ launch each, from two `sudo` runs of profile.sh; full text in [cuBLAS](results/ncu_cublas_nvfp4.txt), [ours](results/ncu_ours_nvfp4.txt), [CUTLASS](results/ncu_cutlass_nvfp4.txt)):
 
 | Metric (section) | cuBLAS NVFP4 | ours (v3) | CUTLASS 79a |
 |---|---|---|---|
-| Kernel | `cutlass3x_sm120_bstensorop_..._128x128x256` | | |
-| Duration (SpeedOfLight) | 487 µs | to run | to run |
-| Compute (SM) Throughput % | 61.8 | | |
-| Tensor pipe cycles active % (ComputeWorkloadAnalysis) | **61.8** | | |
-| Memory Throughput % (here: L2) | 60.0 | | |
-| DRAM Throughput % | not exposed on GB10 | | |
-| L2 Hit Rate % | 89.9 | | |
-| Achieved / theoretical occupancy % | 20.8 / 25 | | |
-| Registers per thread · block size | 168 · 384 | | |
-| Top warp stalls (WarpStateStats, sampled) | sleeping 50.8k, math-pipe throttle 23.8k, wait 23.6k, long scoreboard 3.9k | | |
+| Kernel | `cutlass3x_sm120_bstensorop_..._128x128x256` | `gemm_fp4_kernel<16,3,3>` | `GemmUniversal<... MainloopSm120TmaWarpSpecializedBlockScaled ...>` |
+| Duration (SpeedOfLight) | 487 µs | 909 µs | 523 µs |
+| → TFLOPS under ncu (2·4096³ ÷ duration) | 282 | 151 | 263 |
+| Compute (SM) Throughput % | 61.8 | 32.4 | 56.8 |
+| Tensor pipe cycles active % (ComputeWorkloadAnalysis) | **61.8** | **32.4** | **56.8** |
+| Memory Throughput % (here: L2) | 60.0 | 74.5 | 55.5 |
+| DRAM Throughput % | not exposed on GB10 | not exposed | not exposed |
+| L2 Hit Rate % | 89.9 | 95.5 | 91.5 |
+| Achieved / theoretical occupancy % | 20.8 / 25 | 16.2 / 16.7 | 20.9 / 25 |
+| Registers per thread · block size | 168 · 384 | 126 · 256 | 168 · 384 |
+| Shared memory per block | 88 KB | 68 KB | 88 KB |
+| Warp cycles per issued instruction | 16.4 | 21.3 | 18.0 |
+| Top warp stalls (WarpStateStats, sampled) | sleeping 50.8k, math-pipe throttle 23.8k, wait 23.6k, long scoreboard 3.9k | MIO throttle 50.9k, LG throttle 29.8k, math-pipe throttle 29.4k, wait 27.5k, barrier 21.7k | sleeping 48.3k, math-pipe throttle 27.7k, wait 19.6k |
 
-The other two columns: `sudo SKIP_CUBLAS=1 lessons/13-cutlass-and-profiling/profile.sh` (the first run stopped after cuBLAS: this `ncu` writes `.ncu-repz` files, which the script now handles).
+`ncu` locks the clocks, so the TFLOPS row is lower than section 3's stopwatch. The ratios between kernels are what to compare.
 
-What cuBLAS's column already shows:
-- **The counters agree with the stopwatch.** The tensor pipe is busy 61.8% of the time; section 2 timed cuBLAS at about 296 of 473 TFLOPS, 62%. Two independent measurements of the same thing.
-- **It's compute-side, not memory-bound.** 90% of loads hit L2, and no warp waits much on memory (long scoreboard is small). The kernel is limited by feeding the tensor pipe, not by DRAM.
-- **"Sleeping" is the top stall, and that's by design.** This is a warp-specialized CUTLASS kernel: producer warps load tiles with TMA and then sleep on a barrier until the consumer warps free a buffer. The second stall, *math pipe throttle*, is the one you want: warps waiting because the tensor core is busy.
-- **Occupancy is low on purpose:** 168 registers per thread and 88 KB of shared memory per block allow one 384-thread block per SM (25% theoretical). Big tiles, few warps, as the "How to read it" list below says.
+What the table shows:
+- **The counters agree with the stopwatch, for all three.** Tensor pipe busy %, divided into 473 TFLOPS: cuBLAS 61.8% ≈ 292, CUTLASS 56.8% ≈ 269, ours 32.4% ≈ 153. Each is within a few % of the TFLOPS from the measured duration. "Tensor pipe active %" really is "% of the FP4 ceiling".
+- **cuBLAS and CUTLASS are the same kernel family.** Same tile (128×128×256), 384 threads, 168 registers, 88 KB of shared memory, same stall profile. cuBLAS's pick is about 7% faster at this size, and at 8192³ CUTLASS wins (section 3): the differences are in tile scheduling, not in the mainloop.
+- **cuBLAS and CUTLASS: compute-side, not memory-bound.** About 90% of loads hit L2, and warps barely wait on memory (long scoreboard is small). *Sleeping* is the top stall by design: producer warps load tiles with TMA, then sleep on an `mbarrier` until the consumer warps free a buffer. The second stall, *math pipe throttle*, is the one you want: warps waiting because the tensor core is busy.
+- **Ours is limited by issuing loads, not by DRAM.** Our top two stalls are *MIO throttle* (the queue for shared-memory instructions, here our `ldmatrix` fragment loads, is full) and *LG throttle* (the queue for global-memory instructions, here our 16-byte `cp.async` copies, is full). In our kernel every thread issues its own share of the tile copies, so load instructions crowd out MMAs in the issue slots. CUTLASS replaces all those `cp.async`s with one TMA bulk copy per tile, issued by one producer warp. That is the main reason it does about 1.75× the work per cycle.
+- **Our `__syncthreads` costs show up as *barrier* (21.7k samples).** CUTLASS has none: its warps sync through `mbarrier`s per pipeline stage, so consumers start as soon as their own tile lands.
+- **Higher "Memory Throughput %" is not better here.** Ours shows 74.5% (vs 55-60%) at *lower* speed: the L2 is busy serving many small requests, not more useful bytes. Same work, more traffic per FLOP.
+- **Occupancy is low on purpose in all three.** One block per SM (16.7-25% theoretical). Big tiles and few warps, as the "How to read it" list below says. More occupancy would not fix ours; fewer load instructions would.
 
 **How to read it:**
 - **Speed of Light** compares how busy the SMs are vs the memory system, as % of peak. A good FP4 GEMM is high on Compute and moderate on Memory. If Memory is the high one, tiles are being re-fetched (think swizzle, bigger tiles).

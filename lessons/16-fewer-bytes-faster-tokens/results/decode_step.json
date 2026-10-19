@@ -4,10 +4,10 @@
     "weights GB": 13.891534848,
     "batch M": 1,
     "M sent to GPU": 1,
-    "ms / step": 71.91828002929687,
-    "bound ms (bytes / BW)": 56.75928368568421,
-    "% of bound": 78.92191479351642,
-    "tokens/s (all users)": 13.904670684457924,
+    "ms / step": 71.96781616210937,
+    "bound ms (bytes / BW)": 53.26110892295837,
+    "% of bound": 74.00684328531847,
+    "tokens/s (all users)": 13.895099967289186,
     "speed-up vs BF16": 1.0
   },
   {
@@ -15,10 +15,10 @@
     "weights GB": 13.891534848,
     "batch M": 4,
     "M sent to GPU": 4,
-    "ms / step": 58.764660644531254,
-    "bound ms (bytes / BW)": 56.75928368568421,
-    "% of bound": 96.58744398954737,
-    "tokens/s (all users)": 68.06812046777722,
+    "ms / step": 58.09152221679688,
+    "bound ms (bytes / BW)": 53.26110892295837,
+    "% of bound": 91.68482231226191,
+    "tokens/s (all users)": 68.85686322820129,
     "speed-up vs BF16": 1.0
   },
   {
@@ -26,10 +26,10 @@
     "weights GB": 13.891534848,
     "batch M": 16,
     "M sent to GPU": 16,
-    "ms / step": 60.360864257812494,
-    "bound ms (bytes / BW)": 56.75928368568421,
-    "% of bound": 94.03325214704472,
-    "tokens/s (all users)": 265.0724140009165,
+    "ms / step": 58.45197143554688,
+    "bound ms (bytes / BW)": 53.26110892295837,
+    "% of bound": 91.11943979800185,
+    "tokens/s (all users)": 273.729005319225,
     "speed-up vs BF16": 1.0
   },
   {
@@ -37,10 +37,10 @@
     "weights GB": 13.891534848,
     "batch M": 64,
     "M sent to GPU": 64,
-    "ms / step": 65.69011230468749,
-    "bound ms (bytes / BW)": 56.75928368568421,
-    "% of bound": 86.40460747337465,
-    "tokens/s (all users)": 974.2714352983853,
+    "ms / step": 63.05620117187501,
+    "bound ms (bytes / BW)": 53.26110892295837,
+    "% of bound": 84.46609204665259,
+    "tokens/s (all users)": 1014.9675814683545,
     "speed-up vs BF16": 1.0
   },
   {
@@ -48,109 +48,109 @@
     "weights GB": 6.945768432,
     "batch M": 1,
     "M sent to GPU": 1,
-    "ms / step": 40.207333374023435,
-    "bound ms (bytes / BW)": 28.379645961419254,
-    "% of bound": 70.58325827634808,
-    "tokens/s (all users)": 24.871084851552613,
-    "speed-up vs BF16": 1.788685644986364
+    "ms / step": 40.235836791992185,
+    "bound ms (bytes / BW)": 26.630558326221163,
+    "% of bound": 66.18616748023301,
+    "tokens/s (all users)": 24.85346595796467,
+    "speed-up vs BF16": 1.7886496690540445
   },
   {
     "format": "FP8",
     "weights GB": 6.945768432,
     "batch M": 4,
     "M sent to GPU": 4,
-    "ms / step": 29.995968627929685,
-    "bound ms (bytes / BW)": 28.379645961419254,
-    "% of bound": 94.61153368121126,
-    "tokens/s (all users)": 133.35125295055622,
-    "speed-up vs BF16": 1.9590852815406208
+    "ms / step": 30.374993896484376,
+    "bound ms (bytes / BW)": 26.630558326221163,
+    "% of bound": 87.67263762085365,
+    "tokens/s (all users)": 131.68726925943392,
+    "speed-up vs BF16": 1.9124784819634297
   },
   {
     "format": "FP8",
     "weights GB": 6.945768432,
     "batch M": 16,
     "M sent to GPU": 16,
-    "ms / step": 30.208950805664067,
-    "bound ms (bytes / BW)": 28.379645961419254,
-    "% of bound": 93.94449394812538,
-    "tokens/s (all users)": 529.6443462379389,
-    "speed-up vs BF16": 1.9981119055116292
+    "ms / step": 30.407424926757816,
+    "bound ms (bytes / BW)": 26.630558326221163,
+    "% of bound": 87.57913039452052,
+    "tokens/s (all users)": 526.1872729617554,
+    "speed-up vs BF16": 1.9222927155568021
   },
   {
     "format": "FP8",
     "weights GB": 6.945768432,
     "batch M": 64,
     "M sent to GPU": 64,
-    "ms / step": 31.297509765624994,
-    "bound ms (bytes / BW)": 28.379645961419254,
-    "% of bound": 90.67700968525452,
-    "tokens/s (all users)": 2044.891126459305,
-    "speed-up vs BF16": 2.0988926210620416
+    "ms / step": 30.79234924316406,
+    "bound ms (bytes / BW)": 26.630558326221163,
+    "% of bound": 86.48433452063804,
+    "tokens/s (all users)": 2078.4383644975733,
+    "speed-up vs BF16": 2.0477879317984664
   },
   {
     "format": "NVFP4",
     "weights GB": 3.906994176,
     "batch M": 1,
     "M sent to GPU": 1,
-    "ms / step": 18.325375366210938,
-    "bound ms (bytes / BW)": 15.963548536598683,
-    "% of bound": 87.11171377167484,
-    "tokens/s (all users)": 54.56914142363709,
-    "speed-up vs BF16": 3.924518793863436
+    "ms / step": 17.69894714355469,
+    "bound ms (bytes / BW)": 14.979686884582044,
+    "% of bound": 84.63603378824203,
+    "tokens/s (all users)": 56.50053598607211,
+    "speed-up vs BF16": 4.066220186906283
   },
   {
     "format": "NVFP4",
     "weights GB": 3.906994176,
     "batch M": 4,
     "M sent to GPU": 4,
-    "ms / step": 18.449417114257812,
-    "bound ms (bytes / BW)": 15.963548536598683,
-    "% of bound": 86.5260318943191,
-    "tokens/s (all users)": 216.80901760895077,
-    "speed-up vs BF16": 3.1851770861160484
+    "ms / step": 17.87074890136719,
+    "bound ms (bytes / BW)": 14.979686884582044,
+    "% of bound": 83.82237905785826,
+    "tokens/s (all users)": 223.82945572549468,
+    "speed-up vs BF16": 3.250648450012782
   },
   {
     "format": "NVFP4",
     "weights GB": 3.906994176,
     "batch M": 16,
     "M sent to GPU": 16,
-    "ms / step": 18.814512634277346,
-    "bound ms (bytes / BW)": 15.963548536598683,
-    "% of bound": 84.84699469448591,
-    "tokens/s (all users)": 850.4073589900114,
-    "speed-up vs BF16": 3.208207697490056
+    "ms / step": 17.957958984375,
+    "bound ms (bytes / BW)": 14.979686884582044,
+    "% of bound": 83.41530848586794,
+    "tokens/s (all users)": 890.9698487406838,
+    "speed-up vs BF16": 3.254934009282749
   },
   {
     "format": "NVFP4",
     "weights GB": 3.906994176,
     "batch M": 64,
     "M sent to GPU": 64,
-    "ms / step": 19.74830780029297,
-    "bound ms (bytes / BW)": 15.963548536598683,
-    "% of bound": 80.83501988135845,
-    "tokens/s (all users)": 3240.78400272101,
-    "speed-up vs BF16": 3.326366642093403
+    "ms / step": 18.799501037597658,
+    "bound ms (bytes / BW)": 14.979686884582044,
+    "% of bound": 79.6813003420875,
+    "tokens/s (all users)": 3404.3456723667596,
+    "speed-up vs BF16": 3.354142274615008
   },
   {
     "format": "W4A16 naive",
     "weights GB": 3.906994176,
     "batch M": 1,
     "M sent to GPU": 1,
-    "ms / step": 3388.321875,
-    "bound ms (bytes / BW)": 15.963548536598683,
-    "% of bound": 0.4711343587037074,
-    "tokens/s (all users)": 0.2951313472838232,
-    "speed-up vs BF16": 0.02122533887938166
+    "ms / step": 3382.9933593749997,
+    "bound ms (bytes / BW)": 14.979686884582044,
+    "% of bound": 0.44279386014962524,
+    "tokens/s (all users)": 0.2955962054222736,
+    "speed-up vs BF16": 0.021273413370047307
   },
   {
     "format": "W4A16 fused",
     "weights GB": 3.906994176,
     "batch M": 1,
     "M sent to GPU": 1,
-    "ms / step": 16.697616577148438,
-    "bound ms (bytes / BW)": 15.963548536598683,
-    "% of bound": 95.60375555901575,
-    "tokens/s (all users)": 59.88878684449806,
-    "speed-up vs BF16": 4.3070985428974815
+    "ms / step": 17.40564422607422,
+    "bound ms (bytes / BW)": 14.979686884582044,
+    "% of bound": 86.0622375708564,
+    "tokens/s (all users)": 57.452627837926705,
+    "speed-up vs BF16": 4.134740158269997
   }
 ]

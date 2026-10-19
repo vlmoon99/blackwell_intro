@@ -2,11 +2,11 @@
 
 | engine                         |     N |   GFLOPS |   time ms |
 |--------------------------------|-------|----------|-----------|
-| pure Python, 1 core            |   128 |      0.1 |      52.6 |
-| NumPy BLAS, Grace CPU 20 cores |  1024 |    364.6 |       5.9 |
-| NumPy BLAS, Grace CPU 20 cores |  4096 |    704.4 |     195.1 |
-| NumPy BLAS, Grace CPU 20 cores |  8192 |    761.4 |    1444.0 |
-| GPU FP32 (CUDA cores)          |  1024 |  16473.3 |       0.1 |
-| GPU FP32 (CUDA cores)          |  4096 |  16894.8 |       8.1 |
-| GPU FP32 (CUDA cores)          |  8192 |  17817.7 |      61.7 |
-| GPU FP32 (CUDA cores)          | 16384 |  17722.7 |     496.3 |
+| pure Python, 1 core            |   128 |      0.1 |      52.8 |
+| NumPy BLAS, Grace CPU 20 cores |  1024 |    774.6 |       2.8 |
+| NumPy BLAS, Grace CPU 20 cores |  4096 |    804.9 |     170.8 |
+| NumPy BLAS, Grace CPU 20 cores |  8192 |    839.0 |    1310.5 |
+| GPU FP32 (CUDA cores)          |  1024 |  16054.0 |       0.1 |
+| GPU FP32 (CUDA cores)          |  4096 |  18213.1 |       7.5 |
+| GPU FP32 (CUDA cores)          |  8192 |  19536.3 |      56.3 |
+| GPU FP32 (CUDA cores)          | 16384 |  19289.6 |     456.0 |

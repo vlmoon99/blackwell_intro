@@ -15,10 +15,10 @@ To find the duration of the trip in minutes:
    $16:45 - 14:10 = 2$ hours and $35$ minutes
 
 3. Convert to minutes:  
-   $2 \text{ hours} \times 60 + 35 = 120 + 35 = 155$ minutes
+   $2 \text{ hours} \times 60 + 35 \text{ minutes} = 120 + 35 = 155$ minutes
 
 **Answer: 155**  
-**Working:** $16:45 - 14:10 = 2\text{h }35\text{m} = 155\text{ minutes
+**Working:** $16:45 - 14:10 = 2\text{h }35\text{m} = 15
 
 **Write a Python one-liner that returns the squares of the even numbers in a list xs.**
 
@@ -30,7 +30,7 @@ You can use a one-liner with a list comprehension to return the squares of the e
 
 ### Explanation:
 - `x in xs`: Iterates over each element in the list `xs`.
-- `if x % 2 == 0`: Filters to include only even numbers.
+- `if x % 2 == 0`: Filters only the even numbers.
 - `x**2`: Squares the even numbers.
 
 This will return a new list containing the squares of all even numbers in `xs`.

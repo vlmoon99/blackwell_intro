@@ -5,8 +5,8 @@
     "BF16 values per tile row": 32,
     "shared memory per block (KB)": 40,
     "blocks per SM": 2,
-    "TFLOPS 4096\u00b3": 44.23,
-    "% of cuBLAS": 58.7
+    "TFLOPS 4096\u00b3": 44.67,
+    "% of cuBLAS": 59.7
   },
   {
     "stages": 3,
@@ -14,8 +14,8 @@
     "BF16 values per tile row": 32,
     "shared memory per block (KB)": 60,
     "blocks per SM": 1,
-    "TFLOPS 4096\u00b3": 27.52,
-    "% of cuBLAS": 36.5
+    "TFLOPS 4096\u00b3": 28.09,
+    "% of cuBLAS": 37.5
   },
   {
     "stages": 4,
@@ -23,8 +23,8 @@
     "BF16 values per tile row": 32,
     "shared memory per block (KB)": 80,
     "blocks per SM": 1,
-    "TFLOPS 4096\u00b3": 27.52,
-    "% of cuBLAS": 36.5
+    "TFLOPS 4096\u00b3": 27.92,
+    "% of cuBLAS": 37.3
   },
   {
     "stages": 2,
@@ -32,7 +32,7 @@
     "BF16 values per tile row": 64,
     "shared memory per block (KB)": 72,
     "blocks per SM": 1,
-    "TFLOPS 4096\u00b3": 31.58,
-    "% of cuBLAS": 41.9
+    "TFLOPS 4096\u00b3": 31.98,
+    "% of cuBLAS": 42.7
   }
 ]

@@ -2,73 +2,73 @@
   {
     "shape (MxNxK)": "512x512x512",
     "kind": "square",
-    "Triton TFLOPS": 14.946560722185161,
-    "cuBLAS TFLOPS": 40.79268785276603,
-    "Triton % of cuBLAS": 36.640293907898695,
+    "Triton TFLOPS": 15.10535488621677,
+    "cuBLAS TFLOPS": 40.89211229052049,
+    "Triton % of cuBLAS": 36.93953195398629,
     "picked tile (BMxBNxBK, warps, stages)": "128x64x64, 4, 4"
   },
   {
     "shape (MxNxK)": "1024x1024x1024",
     "kind": "square",
-    "Triton TFLOPS": 58.48164981441393,
-    "cuBLAS TFLOPS": 65.25179997923024,
-    "Triton % of cuBLAS": 89.62457715040618,
+    "Triton TFLOPS": 58.043613618269326,
+    "cuBLAS TFLOPS": 65.27845755454777,
+    "Triton % of cuBLAS": 88.91695023548483,
     "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   },
   {
     "shape (MxNxK)": "2048x2048x2048",
     "kind": "square",
-    "Triton TFLOPS": 88.2750047580517,
-    "cuBLAS TFLOPS": 86.34946702400507,
-    "Triton % of cuBLAS": 102.22993586458539,
+    "Triton TFLOPS": 88.16830655639745,
+    "cuBLAS TFLOPS": 90.16524144010728,
+    "Triton % of cuBLAS": 97.78524977938832,
     "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   },
   {
     "shape (MxNxK)": "4096x4096x4096",
     "kind": "square",
-    "Triton TFLOPS": 98.00555062064687,
-    "cuBLAS TFLOPS": 90.72610345166154,
-    "Triton % of cuBLAS": 108.02354216927631,
+    "Triton TFLOPS": 100.79496601148595,
+    "cuBLAS TFLOPS": 92.35169411668015,
+    "Triton % of cuBLAS": 109.14251977244544,
     "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   },
   {
     "shape (MxNxK)": "8192x8192x8192",
     "kind": "square",
-    "Triton TFLOPS": 93.9792891796563,
-    "cuBLAS TFLOPS": 96.36831691683479,
-    "Triton % of cuBLAS": 97.52094068505917,
-    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
+    "Triton TFLOPS": 97.01463250297687,
+    "cuBLAS TFLOPS": 98.56343807835631,
+    "Triton % of cuBLAS": 98.42862058631907,
+    "picked tile (BMxBNxBK, warps, stages)": "128x256x64, 8, 3"
   },
   {
     "shape (MxNxK)": "1x12288x4096",
     "kind": "LLM up-proj",
-    "Triton TFLOPS": 0.2572186916376834,
-    "cuBLAS TFLOPS": 0.23867326155686255,
-    "Triton % of cuBLAS": 107.77021688975516,
-    "picked tile (BMxBNxBK, warps, stages)": "16x256x64, 4, 3"
+    "Triton TFLOPS": 0.25893920112021324,
+    "cuBLAS TFLOPS": 0.22953107775673584,
+    "Triton % of cuBLAS": 112.81226213499727,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   },
   {
     "shape (MxNxK)": "16x12288x4096",
     "kind": "LLM up-proj",
-    "Triton TFLOPS": 4.104765305801664,
-    "cuBLAS TFLOPS": 4.101393568734432,
-    "Triton % of cuBLAS": 100.08220954684613,
-    "picked tile (BMxBNxBK, warps, stages)": "16x256x64, 4, 3"
+    "Triton TFLOPS": 3.958203885975069,
+    "cuBLAS TFLOPS": 3.8744785398215624,
+    "Triton % of cuBLAS": 102.16094489343494,
+    "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   },
   {
     "shape (MxNxK)": "128x12288x4096",
     "kind": "LLM up-proj",
-    "Triton TFLOPS": 30.759942118520016,
-    "cuBLAS TFLOPS": 29.616739702602136,
-    "Triton % of cuBLAS": 103.85998738347773,
+    "Triton TFLOPS": 31.11020550152371,
+    "cuBLAS TFLOPS": 29.669769478669263,
+    "Triton % of cuBLAS": 104.85489455484321,
     "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   },
   {
     "shape (MxNxK)": "4096x12288x4096",
     "kind": "LLM up-proj",
-    "Triton TFLOPS": 101.92481914908879,
-    "cuBLAS TFLOPS": 95.61617705364415,
-    "Triton % of cuBLAS": 106.59788154038544,
+    "Triton TFLOPS": 101.84425483386923,
+    "cuBLAS TFLOPS": 94.45456635822354,
+    "Triton % of cuBLAS": 107.82353755944412,
     "picked tile (BMxBNxBK, warps, stages)": "128x128x32, 4, 4"
   }
 ]

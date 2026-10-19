@@ -2,39 +2,39 @@
   {
     "Format": "BF16",
     "Bits/value": "16",
-    "Triton TFLOPS": 94.0,
-    "torch/cuBLAS TFLOPS": 94.0,
+    "Triton TFLOPS": 96.3,
+    "torch/cuBLAS TFLOPS": 97.2,
     "Error vs exact": "0.29%",
     "Tensor-core instruction": "m16n8k16.row.col.f32.bf16.bf16.f32"
   },
   {
     "Format": "FP8 per-tensor",
     "Bits/value": "8",
-    "Triton TFLOPS": 181.7,
-    "torch/cuBLAS TFLOPS": 192.7,
+    "Triton TFLOPS": 186.7,
+    "torch/cuBLAS TFLOPS": 197.5,
     "Error vs exact": "3.75%",
     "Tensor-core instruction": "m16n8k32.row.col.f32.e4m3.e4m3.f32"
   },
   {
     "Format": "FP8 per-row/col",
     "Bits/value": "8",
-    "Triton TFLOPS": 183.7,
-    "torch/cuBLAS TFLOPS": 57.3,
+    "Triton TFLOPS": 188.0,
+    "torch/cuBLAS TFLOPS": 55.5,
     "Error vs exact": "3.74%",
     "Tensor-core instruction": "m16n8k32.row.col.f32.e4m3.e4m3.f32"
   },
   {
     "Format": "MXFP8",
     "Bits/value": "8 + 8/32",
-    "Triton TFLOPS": 134.2,
-    "torch/cuBLAS TFLOPS": 164.6,
+    "Triton TFLOPS": 135.0,
+    "torch/cuBLAS TFLOPS": 169.7,
     "Error vs exact": "4.15%",
     "Tensor-core instruction": "m16n8k32.row.col.kind::mxf8f6f4.block_scale.scale_vec::1X.f32.e4m3.e4m3.f32.ue8m0"
   },
   {
     "Format": "MXFP4",
     "Bits/value": "4 + 8/32",
-    "Triton TFLOPS": 220.9,
+    "Triton TFLOPS": 225.7,
     "torch/cuBLAS TFLOPS": "refused: Invalid scaling configuration.",
     "Error vs exact": "16.22%",
     "Tensor-core instruction": "m16n8k64.row.col.kind::mxf4nvf4.block_scale.scale_vec::2X.f32.e2m1.e2m1.f32.ue8m0"
@@ -42,7 +42,7 @@
   {
     "Format": "NVFP4, no hints",
     "Bits/value": "4 + 8/16",
-    "Triton TFLOPS": 167.8,
+    "Triton TFLOPS": 169.7,
     "torch/cuBLAS TFLOPS": "\u2013",
     "Error vs exact": "13.41%",
     "Tensor-core instruction": "m16n8k64.row.col.kind::mxf4nvf4.block_scale.scale_vec::4X.f32.e2m1.e2m1.f32.ue4m3"
@@ -50,8 +50,8 @@
   {
     "Format": "NVFP4",
     "Bits/value": "4 + 8/16",
-    "Triton TFLOPS": 232.4,
-    "torch/cuBLAS TFLOPS": 311.5,
+    "Triton TFLOPS": 233.2,
+    "torch/cuBLAS TFLOPS": 322.6,
     "Error vs exact": "13.41%",
     "Tensor-core instruction": "m16n8k64.row.col.kind::mxf4nvf4.block_scale.scale_vec::4X.f32.e2m1.e2m1.f32.ue4m3"
   }
