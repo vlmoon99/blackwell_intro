@@ -1,0 +1,110 @@
+[
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "2 Sparks, PP2",
+    "users": 1,
+    "TTFT ms": 78.95073499821592,
+    "ITL ms": 74.35630699910689,
+    "per-user tok/s": 13.432270701324935,
+    "total tok/s": 13.428898639201336
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "2 Sparks, PP2",
+    "users": 8,
+    "TTFT ms": 192.81133449840127,
+    "ITL ms": 75.31641049718019,
+    "per-user tok/s": 13.133774278149529,
+    "total tok/s": 104.43716018641774
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "2 Sparks, PP2",
+    "users": 32,
+    "TTFT ms": 249.68457149952883,
+    "ITL ms": 82.6961749990005,
+    "per-user tok/s": 12.046554727079453,
+    "total tok/s": 382.41507183171785
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "1 Spark",
+    "users": 1,
+    "TTFT ms": 77.97149300313322,
+    "ITL ms": 72.72359600028722,
+    "per-user tok/s": 13.719854005994861,
+    "total tok/s": 13.715934330158996
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "1 Spark",
+    "users": 8,
+    "TTFT ms": 160.33179799705977,
+    "ITL ms": 69.90764250440407,
+    "per-user tok/s": 14.287814387147748,
+    "total tok/s": 113.28671994401863
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "1 Spark",
+    "users": 32,
+    "TTFT ms": 292.7828545034572,
+    "ITL ms": 77.32099750137422,
+    "per-user tok/s": 12.925937141436847,
+    "total tok/s": 409.1088377369072
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "2 Sparks, TP2",
+    "users": 1,
+    "TTFT ms": 54.9802660025307,
+    "ITL ms": 45.27120599959744,
+    "per-user tok/s": 22.00774272088773,
+    "total tok/s": 21.989254511342082
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "2 Sparks, TP2",
+    "users": 8,
+    "TTFT ms": 207.59696799723315,
+    "ITL ms": 39.33412349942955,
+    "per-user tok/s": 24.7678952674971,
+    "total tok/s": 194.96623674238066
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "GPUs": "2 Sparks, TP2",
+    "users": 32,
+    "TTFT ms": 231.2498940009391,
+    "ITL ms": 47.96868199991877,
+    "per-user tok/s": 20.831001971979898,
+    "total tok/s": 656.579456462694
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "GPUs": "1 Spark",
+    "users": 1,
+    "TTFT ms": 128.33892100024968,
+    "ITL ms": 12.836642003094312,
+    "per-user tok/s": 77.80798787337062,
+    "total tok/s": 75.16529593632691
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "GPUs": "1 Spark",
+    "users": 8,
+    "TTFT ms": 640.4493020017981,
+    "ITL ms": 26.87138599867467,
+    "per-user tok/s": 37.19961184676352,
+    "total tok/s": 272.37843616000674
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "GPUs": "1 Spark",
+    "users": 32,
+    "TTFT ms": 1790.5592295028327,
+    "ITL ms": 54.07893099982175,
+    "per-user tok/s": 17.341174193030497,
+    "total tok/s": 492.8959802478655
+  }
+]

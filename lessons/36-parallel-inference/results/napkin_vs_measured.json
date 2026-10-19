@@ -1,0 +1,62 @@
+[
+  {
+    "model": "Qwen3-8B BF16",
+    "users": 1,
+    "1 Spark ITL ms (measured)": 72.72359600028722,
+    "TP=2 all-reduce time per step ms (napkin)": 1.789148161187768,
+    "TP=2 ITL ms napkin": 38.150946161331376,
+    "TP=2 ITL ms measured": 45.27120599959744,
+    "PP=2 ITL ms napkin (per token)": 72.74389712023549,
+    "PP=2 ITL ms measured": 74.35630699910689
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "users": 8,
+    "1 Spark ITL ms (measured)": 69.90764250440407,
+    "TP=2 all-reduce time per step ms (napkin)": 2.405329708289336,
+    "TP=2 ITL ms napkin": 37.35915096049137,
+    "TP=2 ITL ms measured": 39.33412349942955,
+    "PP=2 ITL ms napkin (per token)": 69.93814831494466,
+    "PP=2 ITL ms measured": 75.31641049718019
+  },
+  {
+    "model": "Qwen3-8B BF16",
+    "users": 32,
+    "1 Spark ITL ms (measured)": 77.32099750137422,
+    "TP=2 all-reduce time per step ms (napkin)": 9.393931072971977,
+    "TP=2 ITL ms napkin": 48.05442982365909,
+    "TP=2 ITL ms measured": 47.96868199991877,
+    "PP=2 ITL ms napkin (per token)": 77.37423123320609,
+    "PP=2 ITL ms measured": 82.6961749990005
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "users": 1,
+    "1 Spark ITL ms (measured)": 12.836642003094312,
+    "TP=2 all-reduce time per step ms (napkin)": 1.4448739679588098,
+    "TP=2 ITL ms napkin": 7.863194969505965,
+    "TP=2 ITL ms measured": null,
+    "PP=2 ITL ms napkin (per token)": 12.856766988960839,
+    "PP=2 ITL ms measured": null
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "users": 8,
+    "1 Spark ITL ms (measured)": 26.87138599867467,
+    "TP=2 all-reduce time per step ms (napkin)": 2.1118959994055335,
+    "TP=2 ITL ms napkin": 15.547588998742867,
+    "TP=2 ITL ms measured": null,
+    "PP=2 ITL ms napkin (per token)": 26.886034958588425,
+    "PP=2 ITL ms measured": null
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4",
+    "users": 32,
+    "1 Spark ITL ms (measured)": 54.07893099982175,
+    "TP=2 all-reduce time per step ms (napkin)": 3.382140805479139,
+    "TP=2 ITL ms napkin": 30.421606305390014,
+    "TP=2 ITL ms measured": null,
+    "PP=2 ITL ms napkin (per token)": 54.14245799984201,
+    "PP=2 ITL ms measured": null
+  }
+]
