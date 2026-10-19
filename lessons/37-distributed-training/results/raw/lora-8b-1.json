@@ -1,0 +1,10 @@
+{
+ "gpus": 1,
+ "steps": 30,
+ "examples per step (all GPUs)": 8,
+ "step s": 6.490509355833395,
+ "tokens/s (all GPUs)": 534.7037974578777,
+ "trainable M": 43.646976,
+ "peak GPU memory GB": 25.311113216,
+ "last loss": 0.15157349407672882
+}

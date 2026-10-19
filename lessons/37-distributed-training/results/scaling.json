@@ -1,0 +1,79 @@
+[
+  {
+    "model": "tiny GPT base (57 M)",
+    "setup": "1 Spark",
+    "tokens/s": 87534.22719713743,
+    "step ms": 93.58624919999177,
+    "scaling vs 1 Spark": 1.0,
+    "efficiency": 1.0,
+    "grad sync adds (ms)": null,
+    "napkin: grads \u00f7 link (ms)": null,
+    "peak GB": 3.083860992
+  },
+  {
+    "model": "tiny GPT base (57 M)",
+    "setup": "2 Sparks, DDP",
+    "tokens/s": 153148.48591078017,
+    "step ms": 106.98114253342888,
+    "scaling vs 1 Spark": 1.7495840291806275,
+    "efficiency": 0.8747920145903137,
+    "grad sync adds (ms)": 13.846561066748095,
+    "napkin: grads \u00f7 link (ms)": 9.426343140495868,
+    "peak GB": 3.424181248
+  },
+  {
+    "model": "tiny GPT base (57 M)",
+    "setup": "2 Sparks, FSDP",
+    "tokens/s": 151400.0424376206,
+    "step ms": 108.21661431667357,
+    "scaling vs 1 Spark": 1.7296096314033802,
+    "efficiency": 0.8648048157016901,
+    "grad sync adds (ms)": null,
+    "napkin: grads \u00f7 link (ms)": 9.426343140495868,
+    "peak GB": 2.449371136
+  },
+  {
+    "model": "tiny GPT large (152 M)",
+    "setup": "1 Spark",
+    "tokens/s": 37973.411671367976,
+    "step ms": 215.72989203329297,
+    "scaling vs 1 Spark": 1.0,
+    "efficiency": 1.0,
+    "grad sync adds (ms)": null,
+    "napkin: grads \u00f7 link (ms)": null,
+    "peak GB": 6.589811712
+  },
+  {
+    "model": "tiny GPT large (152 M)",
+    "setup": "2 Sparks, FSDP",
+    "tokens/s": 63933.11421648299,
+    "step ms": 256.2678230333404,
+    "scaling vs 1 Spark": 1.6836283968840406,
+    "efficiency": 0.8418141984420203,
+    "grad sync adds (ms)": null,
+    "napkin: grads \u00f7 link (ms)": 25.178721322314047,
+    "peak GB": 5.01322496
+  },
+  {
+    "model": "Qwen3-8B LoRA r16 (lesson 30)",
+    "setup": "1 Spark",
+    "tokens/s": 534.7037974578777,
+    "step ms": 6490.509355833395,
+    "scaling vs 1 Spark": 1.0,
+    "efficiency": 1.0,
+    "grad sync adds (ms)": null,
+    "napkin: grads \u00f7 link (ms)": null,
+    "peak GB": 25.311113216
+  },
+  {
+    "model": "Qwen3-8B LoRA r16 (lesson 30)",
+    "setup": "2 Sparks, DDP",
+    "tokens/s": 1050.482426499841,
+    "step ms": 6598.016135399908,
+    "scaling vs 1 Spark": 1.9646062576965235,
+    "efficiency": 0.9823031288482618,
+    "grad sync adds (ms)": null,
+    "napkin: grads \u00f7 link (ms)": 7.214376198347107,
+    "peak GB": 25.485832704
+  }
+]

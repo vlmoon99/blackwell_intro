@@ -1,0 +1,15 @@
+{
+ "size": "large",
+ "mode": "single",
+ "gpus": 1,
+ "params M": 152.331264,
+ "tokens per step (all GPUs)": 8192,
+ "step ms": 215.72989203329297,
+ "step ms without grad sync": null,
+ "tokens/s (all GPUs)": 37973.411671367976,
+ "TFLOPS per GPU": 37.51439636197952,
+ "grad bytes per step (fp32)": 609325056,
+ "peak GPU memory GB": 6.589811712,
+ "final loss": 1.961667537689209,
+ "compiled": true
+}

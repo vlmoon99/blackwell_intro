@@ -1,0 +1,15 @@
+{
+ "size": "base",
+ "mode": "ddp",
+ "gpus": 2,
+ "params M": 57.029376,
+ "tokens per step (all GPUs)": 16384,
+ "step ms": 106.98114253342888,
+ "step ms without grad sync": 93.13458146668079,
+ "tokens/s (all GPUs)": 153148.48591078017,
+ "TFLOPS per GPU": 29.002137989678797,
+ "grad bytes per step (fp32)": 228117504,
+ "peak GPU memory GB": 3.424181248,
+ "final loss": 1.96505606174469,
+ "compiled": true
+}

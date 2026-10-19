@@ -1,0 +1,15 @@
+{
+ "size": "base",
+ "mode": "fsdp",
+ "gpus": 2,
+ "params M": 57.029376,
+ "tokens per step (all GPUs)": 16384,
+ "step ms": 108.21661431667357,
+ "step ms without grad sync": null,
+ "tokens/s (all GPUs)": 151400.0424376206,
+ "TFLOPS per GPU": 28.67103057732561,
+ "grad bytes per step (fp32)": 228117504,
+ "peak GPU memory GB": 2.449371136,
+ "final loss": 1.9385716915130615,
+ "compiled": true
+}
