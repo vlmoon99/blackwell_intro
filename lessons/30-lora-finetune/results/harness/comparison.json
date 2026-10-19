@@ -1,0 +1,34 @@
+[
+  {
+    "model": "bf16",
+    "checkpoint GB": "16.4",
+    "weights in vLLM GiB": "15.3",
+    "KL vs BF16 (mean)": "ref",
+    "KL p99": "-",
+    "top-1 agree": "-",
+    "perplexity": "10.192",
+    "GSM8K": "94.0 \u00b1 2.1",
+    "MMLU": "71.1 \u00b1 2.6",
+    "decode tok/s (1 user)": "14.0",
+    "bound tok/s (BW / bytes per token)": "16.2",
+    "tok/s @8": "115",
+    "tok/s @32": "398",
+    "TTFT ms": "84"
+  },
+  {
+    "model": "banking77-merged",
+    "checkpoint GB": "16.4",
+    "weights in vLLM GiB": "15.3",
+    "KL vs BF16 (mean)": "0.0371",
+    "KL p99": "0.269",
+    "top-1 agree": "93.9%",
+    "perplexity": "9.203",
+    "GSM8K": "93.8 \u00b1 2.1",
+    "MMLU": "75.0 \u00b1 2.5",
+    "decode tok/s (1 user)": "-",
+    "bound tok/s (BW / bytes per token)": "16.2",
+    "tok/s @8": "-",
+    "tok/s @32": "-",
+    "TTFT ms": "-"
+  }
+]

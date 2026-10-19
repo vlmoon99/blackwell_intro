@@ -1,0 +1,18 @@
+[
+  {
+    "model": "bf16",
+    "load s": 127.6,
+    "logprobs s": 30.5,
+    "GSM8K s": 123.3,
+    "MMLU s": 25.2,
+    "speed s": 134.4
+  },
+  {
+    "model": "banking77-merged",
+    "load s": 136.1,
+    "logprobs s": 30.3,
+    "GSM8K s": 118.3,
+    "MMLU s": 24.8,
+    "speed s": null
+  }
+]

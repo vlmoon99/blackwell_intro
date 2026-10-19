@@ -1,0 +1,6 @@
+### Seconds per metric per model (GB10, vLLM in a container)
+
+| model            |   load s |   logprobs s |   GSM8K s |   MMLU s |   speed s |
+|------------------|----------|--------------|-----------|----------|-----------|
+| bf16             |    127.6 |         30.5 |     123.3 |     25.2 |     134.4 |
+| banking77-merged |    136.1 |         30.3 |     118.3 |     24.8 |           |

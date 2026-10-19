@@ -1,0 +1,20 @@
+[
+  {
+    "model": "banking77-merged",
+    "task": "gsm8k",
+    "n": 500,
+    "accuracy": "93.8%",
+    "vs BF16 (paired)": "-0.2 \u00b1 1.8 pts",
+    "BF16 right, model wrong": 11,
+    "BF16 wrong, model right": 10
+  },
+  {
+    "model": "banking77-merged",
+    "task": "mmlu",
+    "n": 1140,
+    "accuracy": "75.0%",
+    "vs BF16 (paired)": "+3.9 \u00b1 2.0 pts",
+    "BF16 right, model wrong": 47,
+    "BF16 wrong, model right": 91
+  }
+]

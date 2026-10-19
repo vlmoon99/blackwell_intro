@@ -1,0 +1,42 @@
+[
+  {
+    "metric": "BANKING77 accuracy (3,076 test msgs)",
+    "base": "62.4 \u00b1 1.7",
+    "after LoRA": "89.7 \u00b1 1.1"
+  },
+  {
+    "metric": "answer is a valid intent name",
+    "base": "97.1%",
+    "after LoRA": "100.0%"
+  },
+  {
+    "metric": "KL vs base on wikitext (nats)",
+    "base": "0 (ref)",
+    "after LoRA": "0.0371"
+  },
+  {
+    "metric": "top-1 agreement with base on wikitext",
+    "base": "100%",
+    "after LoRA": "93.9%"
+  },
+  {
+    "metric": "perplexity, wikitext",
+    "base": "10.192",
+    "after LoRA": "9.203"
+  },
+  {
+    "metric": "GSM8K accuracy",
+    "base": "94.0",
+    "after LoRA": "93.8 (paired -0.2 \u00b1 1.8)"
+  },
+  {
+    "metric": "MMLU accuracy",
+    "base": "71.1",
+    "after LoRA": "75.0 (paired +3.9 \u00b1 2.0)"
+  },
+  {
+    "metric": "training",
+    "base": "-",
+    "after LoRA": "3000 msgs, 46 min, 471 tok/s, peak 25.6 GB, 44 M trainable"
+  }
+]

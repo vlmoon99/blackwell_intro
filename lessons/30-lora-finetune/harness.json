@@ -1,0 +1,8 @@
+{
+  "reference": "bf16",
+  "settings": {"k": 100, "n_seq": 128, "seq_len": 1024, "gsm8k_n": 500, "gpu_mem": 0.40},
+  "models": [
+    {"name": "bf16", "path": "Qwen/Qwen3-8B"},
+    {"name": "banking77-merged", "path": "models/qwen3-8b-banking77-merged", "metrics": "logprobs,gsm8k,mmlu"}
+  ]
+}
