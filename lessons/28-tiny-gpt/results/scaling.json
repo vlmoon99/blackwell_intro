@@ -1,0 +1,34 @@
+[
+  {
+    "model": "tiny",
+    "params M (non-embedding)": 3.229952,
+    "tokens seen M": 24.576,
+    "final val loss": 0.7103439569473267,
+    "bits per byte": 1.0248794646477082,
+    "train minutes": 0.657634687423706
+  },
+  {
+    "model": "small",
+    "params M (non-embedding)": 19.1104,
+    "tokens seen M": 24.576,
+    "final val loss": 0.6041903734207154,
+    "bits per byte": 0.8717217911134256,
+    "train minutes": 4.219555536905925
+  },
+  {
+    "model": "base",
+    "params M (non-embedding)": 56.832768,
+    "tokens seen M": 24.576,
+    "final val loss": 0.565796035528183,
+    "bits per byte": 0.816326699651108,
+    "train minutes": 4.594114629427592
+  },
+  {
+    "model": "base, main run",
+    "params M (non-embedding)": 56.832768,
+    "tokens seen M": 65.536,
+    "final val loss": 0.4991728335618973,
+    "bits per byte": 0.7202031937121588,
+    "train minutes": 12.674585970242818
+  }
+]

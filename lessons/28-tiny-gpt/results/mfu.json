@@ -1,0 +1,47 @@
+[
+  {
+    "setup": "FP32, eager",
+    "model": "base (57 M)",
+    "tokens per step": 8192,
+    "tokens/s": 21907.66105075324,
+    "TFLOPS": 8.297424620902936,
+    "MFU %": 8.51367624058058,
+    "peak memory GB": 5.497028096
+  },
+  {
+    "setup": "BF16 autocast, eager",
+    "model": "base (57 M)",
+    "tokens per step": 8192,
+    "tokens/s": 45599.14672494646,
+    "TFLOPS": 17.27046451244632,
+    "MFU %": 17.720575974018764,
+    "peak memory GB": 3.833233408
+  },
+  {
+    "setup": "BF16, torch.compile",
+    "model": "base (57 M)",
+    "tokens per step": 8192,
+    "tokens/s": 87386.41986489606,
+    "TFLOPS": 33.09719965265849,
+    "MFU %": 33.95979538069331,
+    "peak memory GB": 3.079405056
+  },
+  {
+    "setup": "BF16, compile, batch 64",
+    "model": "base (57 M)",
+    "tokens per step": 32768,
+    "tokens/s": 93593.98840111287,
+    "TFLOPS": 35.448287333311505,
+    "MFU %": 36.37215828133019,
+    "peak memory GB": 9.683926528
+  },
+  {
+    "setup": "BF16, compile, batch 32",
+    "model": "large (152 M)",
+    "tokens per step": 16384,
+    "tokens/s": 40135.91593183065,
+    "TFLOPS": 39.65076068614254,
+    "MFU %": 40.68415859110548,
+    "peak memory GB": 10.926657024
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "setup": "FP32, eager \u00b7 base",
+    "params M": 57.029376,
+    "weights+grads+Adam GB (16 B/param)": 0.912470016,
+    "activations GB (34\u00b7s\u00b7b\u00b7d\u00b7L)": "-",
+    "formula total GB": "-",
+    "measured peak GB": 5.497028096
+  },
+  {
+    "setup": "BF16 autocast, eager \u00b7 base",
+    "params M": 57.029376,
+    "weights+grads+Adam GB (16 B/param)": 0.912470016,
+    "activations GB (34\u00b7s\u00b7b\u00b7d\u00b7L)": 1.711276032,
+    "formula total GB": 2.623746048,
+    "measured peak GB": 3.833233408
+  },
+  {
+    "setup": "BF16, torch.compile \u00b7 base",
+    "params M": 57.029376,
+    "weights+grads+Adam GB (16 B/param)": 0.912470016,
+    "activations GB (34\u00b7s\u00b7b\u00b7d\u00b7L)": 1.711276032,
+    "formula total GB": 2.623746048,
+    "measured peak GB": 3.079405056
+  },
+  {
+    "setup": "BF16, compile, batch 64 \u00b7 base",
+    "params M": 57.029376,
+    "weights+grads+Adam GB (16 B/param)": 0.912470016,
+    "activations GB (34\u00b7s\u00b7b\u00b7d\u00b7L)": 6.845104128,
+    "formula total GB": 7.757574144,
+    "measured peak GB": 9.683926528
+  },
+  {
+    "setup": "BF16, compile, batch 32 \u00b7 large",
+    "params M": 152.331264,
+    "weights+grads+Adam GB (16 B/param)": 2.437300224,
+    "activations GB (34\u00b7s\u00b7b\u00b7d\u00b7L)": 6.845104128,
+    "formula total GB": 9.282404352,
+    "measured peak GB": 10.926657024
+  }
+]

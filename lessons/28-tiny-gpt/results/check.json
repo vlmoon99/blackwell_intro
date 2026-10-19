@@ -1,0 +1,37 @@
+[
+  {
+    "check": "loss at init vs ln(256) = 5.545",
+    "value": "5.638",
+    "ok": true
+  },
+  {
+    "check": "causal: max change before the edited token (must be 0)",
+    "value": "0.00e+00",
+    "ok": true
+  },
+  {
+    "check": "... and after it (must be > 0)",
+    "value": "1.07e+00",
+    "ok": true
+  },
+  {
+    "check": "RoPE: score(10,3) - score(50,43), same distance",
+    "value": "2.86e-06",
+    "ok": true
+  },
+  {
+    "check": "overfit one batch of random bytes, 150 steps, lr 1e-3 (loss \u2192 ~0)",
+    "value": "0.001",
+    "ok": true
+  },
+  {
+    "check": "torch.compile vs eager, max logit diff (BF16)",
+    "value": "7.81e-03",
+    "ok": true
+  },
+  {
+    "check": "parameters (non-embedding) per size",
+    "ok": true,
+    "value": "tiny 3.2 M, small 19.1 M, base 56.8 M, large 152.1 M"
+  }
+]
