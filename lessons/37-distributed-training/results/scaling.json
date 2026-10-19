@@ -45,6 +45,17 @@
   },
   {
     "model": "tiny GPT large (152 M)",
+    "setup": "2 Sparks, DDP",
+    "tokens/s": 64402.70868246079,
+    "step ms": 254.39923778333196,
+    "scaling vs 1 Spark": 1.695994798671739,
+    "efficiency": 0.8479973993358695,
+    "grad sync adds (ms)": 38.89530489999515,
+    "napkin: grads \u00f7 link (ms)": 25.178721322314047,
+    "peak GB": 7.11353088
+  },
+  {
+    "model": "tiny GPT large (152 M)",
     "setup": "2 Sparks, FSDP",
     "tokens/s": 63933.11421648299,
     "step ms": 256.2678230333404,

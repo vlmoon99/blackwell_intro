@@ -35,23 +35,26 @@ Tables: [serving.md](results/serving.md), [napkin_vs_measured.md](results/napkin
 | | **2 Sparks, TP=2** | **45.3 ms** | **22.0 (1.6×)** | **195 (1.7×)** | **657 (1.6×)** |
 | | 2 Sparks, PP=2 | 74.4 ms | 13.4 | 104 | 382 |
 | Qwen3.6-35B-A3B NVFP4 | 1 Spark | 12.8 ms | 77.8 | 272 | 493 |
-| | 2 Sparks, TP=2 | started in 2 of 8 attempts; throughput from lesson 38 below | | | |
-| | 2 Sparks, PP=2 | started twice, then failed every request | | | |
+| | **2 Sparks, TP=2** | **9.1 ms** | **109 (1.4×)** | **388 (1.4×)** | **755 (1.5×)** |
+| | 2 Sparks, PP=2 | 13.1 ms | 75.3 | 286 | 491 |
 
-Napkin vs measured decode step (ITL) for Qwen3-8B:
+Napkin vs measured decode step (ITL):
 
-| Users | 1 Spark | TP=2 napkin | TP=2 measured | PP=2 napkin | PP=2 measured |
-|---|---|---|---|---|---|
-| 1 | 72.7 ms | 38.2 ms | 45.3 ms | 72.7 ms | 74.4 ms |
-| 8 | 69.9 ms | 37.4 ms | 39.3 ms | 69.9 ms | 75.3 ms |
-| 32 | 77.3 ms | 48.1 ms | 48.0 ms | 77.4 ms | 82.7 ms |
+| Model | Users | 1 Spark | TP=2 napkin | TP=2 measured | PP=2 napkin | PP=2 measured |
+|---|---|---|---|---|---|---|
+| Qwen3-8B | 1 | 72.7 ms | 38.2 ms | 45.3 ms | 72.7 ms | 74.4 ms |
+| | 8 | 69.9 ms | 37.4 ms | 39.3 ms | 69.9 ms | 75.3 ms |
+| | 32 | 77.3 ms | 48.1 ms | 48.0 ms | 77.4 ms | 82.7 ms |
+| Qwen3.6-35B-A3B | 1 | 12.8 ms | 7.9 ms | 9.1 ms | 12.9 ms | 13.1 ms |
+| | 8 | 26.9 ms | 15.6 ms | 17.2 ms | 26.9 ms | 24.2 ms |
+| | 32 | 54.1 ms | 30.4 ms | 33.7 ms | 54.1 ms | 52.7 ms |
 
 ### What you're seeing
 
 1. **Tensor parallel makes the 8B 1.6× faster for one user, and 1.6-1.7× for many.** The napkin (half the bytes per GPU + 72 all-reduces at lesson 35's latency) predicts 38 ms per token; measured 45 ms at one user and 39-48 ms at 8-32 users, within 5% where the batch is larger. The ~7 ms extra at batch 1 is likely per-step overhead the napkin ignores: two machines must also agree on every scheduling step, and two GPUs' CUDA graphs launch in lockstep.
 2. **Pipeline parallel gives nothing here, as predicted for one user** (74 vs 73 ms): a token still passes all 36 layers, now on two GPUs one after the other. The napkin's hope for *many* users (both stages busy with different batches) didn't show: 382 vs 409 tok/s at 32 users. vLLM keeps only as many batches in flight as it schedules, and with one engine step at a time stage 2 mostly waits for stage 1. PP is for models that don't fit on one GPU, not for speed.
-3. **Two Sparks beat one when the work is big per token.** For the 8B, a token is 72 ms of reading weights, and halving that pays for 72 small all-reduces many times over. For the MoE, a token is only 12.8 ms on one Spark (3 B active parameters in 4 bits), and the napkin says TP=2 can at best take it to ~8 ms: 80 all-reduces of ~18 µs each are a fixed 1.4 ms, and the rest doesn't shrink perfectly. Lesson 38 measured the MoE's throughput on TP=2 with 32 requests in flight: **1.5×** one Spark (674 vs 444 tok/s over a 500-question run).
-4. **Multi-node startup is fragile on this setup.** Two-Spark starts failed with `ibv_reg_mr_iova2 failed with error Cannot allocate memory` (NCCL registering memory with the NIC, always on Spark-1), even with `NCCL_DMABUF_ENABLE=0` and pauses between runs (lesson 35). Across this lesson and lesson 38: 8B TP=2 and PP=2 started on the first try in the last pass and failed in the two before; the MoE with TP=2 started 2 times in 8; with PP=2 it came up twice and then failed every request with the same error. [serve2.sh](serve2.sh) now retries up to 3 times and probes with a real completion before trusting a "ready" server. The root cause is still open.
+3. **Two Sparks beat one when the work is big per token.** For the 8B, a token is 72 ms of reading weights, and halving that pays for 72 small all-reduces many times over. For the MoE, a token is only 12.8 ms on one Spark (3 B active parameters in 4 bits), and the napkin says TP=2 can at best take it to ~8 ms: 80 all-reduces of ~18 µs each are a fixed 1.4 ms, and the rest doesn't shrink perfectly. Measured: 9.1 ms, so **1.4× for one user** (109 vs 78 tok/s), and 1.5× at 32 users (755 vs 493 tok/s); lesson 38's 500-question run got the same 1.5× (674 vs 444 tok/s). The 8B gains about the same ratio, but from a much slower start: for one user the MoE on one Spark (78 tok/s) is already 3.5× faster than the 8B on two (22 tok/s). PP=2 again changes nothing (13.1 vs 12.8 ms; 491 vs 493 tok/s at 32 users).
+4. **Multi-node startup was fragile, until we found a boot setting.** Two-Spark starts failed with `ibv_reg_mr_iova2 failed with error Cannot allocate memory` (NCCL registering memory with the NIC, always on Spark-1), even with `NCCL_DMABUF_ENABLE=0` and pauses between runs (lesson 35). Across this lesson and lesson 38: 8B TP=2 and PP=2 started on the first try in the last pass and failed in the two before; the MoE with TP=2 started 2 times in 8; with PP=2 it came up twice and then failed every request with the same error. The cause turned out to be one kernel boot parameter missing on Spark-1 (`kho=off`, lesson 35, "When NCCL can't register memory"). After installing it and rebooting, MoE TP=2 and PP=2 both started on the first attempt and served every request. [serve2.sh](serve2.sh) still retries up to 3 times and probes with a real completion before trusting a "ready" server: cheap insurance for any multi-node job.
 
 ## Go deeper
 

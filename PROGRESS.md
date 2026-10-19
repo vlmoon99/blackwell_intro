@@ -24,7 +24,7 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 
 ## Open items
 
-- [ ] **Two-Spark NCCL start-up failures** (lessons 35-38): some runs die with `ibv_reg_mr_iova2 failed with error Cannot allocate memory`, always on Spark-1. Cause found (Spark-1 booted without `kho=off`; fixed 2026-10-19 with `nvidia-spark-grub-kho` + reboot, see lesson 35); the missing runs are being redone; until then MoE TP=2 speed, MoE PP=2 and large-GPT DDP have no numbers.
+- [x] **Two-Spark NCCL start-up failures** (lessons 35-38): fixed 2026-10-19. Spark-1 lacked `kho=off` (`nvidia-spark-grub-kho`); after install + reboot, MoE TP=2, MoE PP=2 and large-GPT DDP all started first try and are measured.
 - [ ] **Own-recipe quant of the 35B MoE** (lesson 38 next step): needs the ~70 GB BF16 checkpoint; do it on the Spark with free disk.
 - [ ] **Lesson 20's `own-imatrix-a16`** is a broken checkpoint file; root cause not confirmed (section E).
 

@@ -35,9 +35,9 @@
     "1 Spark ITL ms (measured)": 12.836642003094312,
     "TP=2 all-reduce time per step ms (napkin)": 1.4448739679588098,
     "TP=2 ITL ms napkin": 7.863194969505965,
-    "TP=2 ITL ms measured": null,
+    "TP=2 ITL ms measured": 9.107496000012816,
     "PP=2 ITL ms napkin (per token)": 12.856766988960839,
-    "PP=2 ITL ms measured": null
+    "PP=2 ITL ms measured": 13.100441000005958
   },
   {
     "model": "Qwen3.6-35B-A3B NVFP4",
@@ -45,9 +45,9 @@
     "1 Spark ITL ms (measured)": 26.87138599867467,
     "TP=2 all-reduce time per step ms (napkin)": 2.1118959994055335,
     "TP=2 ITL ms napkin": 15.547588998742867,
-    "TP=2 ITL ms measured": null,
+    "TP=2 ITL ms measured": 17.19141300000615,
     "PP=2 ITL ms napkin (per token)": 26.886034958588425,
-    "PP=2 ITL ms measured": null
+    "PP=2 ITL ms measured": 24.193614000012076
   },
   {
     "model": "Qwen3.6-35B-A3B NVFP4",
@@ -55,8 +55,8 @@
     "1 Spark ITL ms (measured)": 54.07893099982175,
     "TP=2 all-reduce time per step ms (napkin)": 3.382140805479139,
     "TP=2 ITL ms napkin": 30.421606305390014,
-    "TP=2 ITL ms measured": null,
+    "TP=2 ITL ms measured": 33.69919700000423,
     "PP=2 ITL ms napkin (per token)": 54.14245799984201,
-    "PP=2 ITL ms measured": null
+    "PP=2 ITL ms measured": 52.68813249995219
   }
 ]

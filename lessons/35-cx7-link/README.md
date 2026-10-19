@@ -76,7 +76,7 @@ transport/net_ib/reg.cc:80 (ncclIbRegMrDmaBufInternal) -> 2
 ```
 on Spark-1 only, while plain RDMA (`ib_write_bw`) on the same device kept working and plenty of memory was free. Our first guesses (slow release of the previous process's registrations; we added `NCCL_DMABUF_ENABLE=0` and pauses between jobs) only made it rarer.
 
-**The cause, as far as we can tell, is a kernel boot setting** (it matches the reports linked below; confirmed once Spark-1 runs clean with the fix). Both Sparks run kernel `7.0.0-1019-nvidia`. On this kernel, memory reserved at boot for KHO (kexec handover) is released afterwards as *CMA* pageblocks, and pages in those blocks can't be long-term pinned, which is exactly what the NIC needs to register a buffer. Whenever NCCL's buffers happen to land there, registration fails with ENOMEM. Hence "intermittent". The tell-tale sign is in `/proc/meminfo`:
+**The cause is a kernel boot setting** (it matches the reports linked below, and the fix below made every failing run in lessons 36-37 start on the first try). Both Sparks run kernel `7.0.0-1019-nvidia`. On this kernel, memory reserved at boot for KHO (kexec handover) is released afterwards as *CMA* pageblocks, and pages in those blocks can't be long-term pinned, which is exactly what the NIC needs to register a buffer. Whenever NCCL's buffers happen to land there, registration fails with ENOMEM. Hence "intermittent". The tell-tale sign is in `/proc/meminfo`:
 
 ```
 Spark-1:  CmaTotal: 0 kB   CmaFree: 843852 kB     <- CMA pages that "don't exist" but are free
@@ -90,6 +90,8 @@ sudo apt install nvidia-spark-grub-kho    # adds kho=off to GRUB_CMDLINE_LINUX_D
 sudo update-grub && sudo reboot
 grep kho /proc/cmdline; grep Cma /proc/meminfo   # after reboot: kho=off present, CmaFree 0
 ```
+
+After the fix, Spark-1 shows `CmaFree: 0 kB` too.
 
 The community found the same ([NVIDIA forum thread on 7.0.0-1019](https://forums.developer.nvidia.com/t/dgx-spark-regression-kernel-7-0-0-1019-nvidia-causes-nccl-roce-ibv-reg-mr-iova2-enomem-6-17-0-1032-works/383023?page=2), [KHO/CMA analysis](https://github.com/MiaAI-Lab/DeepSeek-v4-Flash-DSpark-2x-DGX-Spark/issues/259)). The general lesson: when one of two "identical" machines fails, diff them (`uname -r`, `/proc/cmdline`, installed packages) before tuning the software. `NCCL_DMABUF_ENABLE=0` costs ~20% at 8 MiB messages (14.6 vs 18.1 GB/s, [ib2-nodmabuf.json](results/raw/ib2-nodmabuf.json)) and isn't needed once `kho=off` is set.
 

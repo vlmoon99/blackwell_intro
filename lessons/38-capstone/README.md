@@ -27,9 +27,9 @@ Tables: [capstone.md](results/capstone.md), [tp_kl.md](results/tp_kl.md); raw pe
 |---|---|---|---|---|---|---|
 | Qwen3-8B BF16 | 1 Spark | 16.4 GB | 93.8 ± 2.1 | 70.2 ± 2.7 | 13.7 | 409 |
 | **Qwen3.6-35B-A3B NVFP4** | 1 Spark | 22 GB | **96.0 ± 1.7** | **83.8 ± 2.1** | **77.8** | 493 |
-| Qwen3.6-35B-A3B NVFP4 | 2 Sparks, TP=2 | 22 GB | 96.2 ± 1.7 | 84.1 ± 2.1 | not measured* | 674 (GSM8K run, below) |
+| Qwen3.6-35B-A3B NVFP4 | 2 Sparks, TP=2 | 22 GB | 96.2 ± 1.7 | 84.1 ± 2.1 | 109 (lesson 36) | 755 (lesson 36); 674 on the GSM8K run* |
 
-\* The 2-Spark MoE server started in only 2 of 8 attempts (lesson 36, "multi-node startup is fragile"), and both successful starts were used for these quality runs; lesson 36's speed benchmark never got a running TP=2 MoE.
+\* The quality runs were made while the 2-Spark server started in only 2 of 8 attempts; the speed columns came later, after the boot fix in lesson 35. The GSM8K run's 674 tok/s comes from a different workload than lesson 36's benchmark (GSM8K questions and answers instead of a fixed ~589-token prompt and 256 new tokens).
 
 Paired against the 8B on the same questions: GSM8K **+2.2 ± 2.0**, MMLU **+13.6 ± 2.5** points (one Spark).
 

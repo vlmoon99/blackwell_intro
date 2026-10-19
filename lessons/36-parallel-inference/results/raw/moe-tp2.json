@@ -1,0 +1,47 @@
+{
+ "label": "moe-tp2",
+ "model": "nvidia/Qwen3.6-35B-A3B-NVFP4",
+ "parallel": "tp2",
+ "ready_s": 311,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 122.96156100001099,
+   "ITL ms (median)": 9.107496000012816,
+   "ITL ms (p99)": 10.392511999953058,
+   "per-user tok/s": 109.01453712058836,
+   "total tok/s": 103.96573642486074,
+   "wall s": 2.4623497009999937
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 807.4310534999825,
+   "ITL ms (median)": 17.19141300000615,
+   "ITL ms (p99)": 19.780733000004602,
+   "per-user tok/s": 57.16305189127414,
+   "total tok/s": 387.4526840010722,
+   "wall s": 5.2858067180000035
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 1221.9454299999768,
+   "ITL ms (median)": 33.69919700000423,
+   "ITL ms (p99)": 224.46896500002822,
+   "per-user tok/s": 26.706463825520967,
+   "total tok/s": 754.9253360457913,
+   "wall s": 10.85140425000003
+  }
+ ]
+}
