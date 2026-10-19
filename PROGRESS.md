@@ -25,7 +25,7 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 ## Open items
 
 - [x] **Two-Spark NCCL start-up failures** (lessons 35-38): fixed 2026-10-19. Spark-1 lacked `kho=off` (`nvidia-spark-grub-kho`); after install + reboot, MoE TP=2, MoE PP=2 and large-GPT DDP all started first try and are measured.
-- [ ] **Own-recipe quant of the 35B MoE** (lesson 38): BF16 downloaded to both Sparks; loading OOMs, see Changelog.
+- [ ] **Own-recipe quant of the 35B MoE** (lesson 38): loading fixed, quantize + evaluate next, see Changelog.
 - [ ] **Lesson 20's `own-imatrix-a16`** is a broken checkpoint file; located but not confirmed, see Changelog.
 
 
@@ -39,7 +39,7 @@ Done and pushed today:
 **In progress, lesson 38 own-recipe quant of Qwen3.6-35B-A3B** (`lessons/38-capstone/quantize_own.sh`):
 - BF16 `Qwen/Qwen3.6-35B-A3B` (72 GB) is in the HF cache on **both** Sparks (complete, 26 shards).
 - `quantize_own.py` now loads with `experts_implementation="eager"` (otherwise ModelOpt silently skips the 256 fused experts) and asserts the per-expert weight quantizers exist.
-- **Blocker: loading OOMs on one Spark.** earlyoom killed it at 59% of loading: free memory fell to 10% (python RSS ~40 GB on top of the GPU weights). `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` did not help (free memory was 33 GB at 18%), so that run was stopped. Next ideas: load with `device_map="cpu"` and move to GPU layer by layer; or disable the transformers v5 async/parallel loader (check `transformers/core_model_loading.py` for its env switch); or load shard by shard into a meta-initialized model. Watch `grep MemAvailable /proc/meminfo` and `journalctl -k | grep earlyoom`.
+- **Loading fixed (commit 3cc035a):** `from_pretrained` needed ~2x the model and earlyoom killed it (async loader / `expandable_segments` didn't help). `load_lean()` in quantize_own.py builds the model on the GPU once and copies tensors in from the shards (the checkpoint is already in the fused-experts layout): loads in 32 s, 65.4 GiB, ~43 GB left. `memwatch.sh` stops the container below 15 GB free. Calibration started 2026-10-19 11:51 (Spark-2 time); if the power cut killed it, just re-run `bash lessons/38-capstone/quantize_own.sh` on Spark-2 (log ~/bi-38-quant.log).
 - Once it exists (`models/qwen3.6-35b-a3b-own-nvfp4`, built on Spark-2, rsync it to Spark-1's `models/`): `NOBENCH= bash lessons/38-capstone/run.sh bf16-tp2 own-tp1` on Spark-1, then `uv run -q lessons/38-capstone/report.py`. serve2.sh and report.py already know `bf16` and `own`; the report adds a "drift from BF16" KL table for NVIDIA's NVFP4 and ours. Then write README section 3 and remove BF16 from Spark-1 (`~/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B`) to free 72 GB.
 
 **In progress, lesson 20 E (broken `own-imatrix-a16`)**: located (see README E: error sits on the high-activation channels of early `gate_proj`). The run testing `norm: 3` was started on Spark-1 (`bash lessons/20-own-recipe/quantize.sh imatrix-a16-norm3`) and was probably cut by the power cut: re-run it, then `uv run -q --with transformers --with safetensors lessons/20-own-recipe/check_checkpoint.py models/qwen3-8b-nvfp4a16 models/qwen3-8b-own-imatrix-a16 models/qwen3-8b-own-imatrix-a16-norm3`. KL around 0.06 means `norm: 2` is the trigger; around 2 means the A16 path is. The `bi-llmc:0.13.0` image is now on Spark-1 too.
