@@ -13,332 +13,332 @@ https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
 
 A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
 
-gx10-c3c8:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
-gx10-c3c8:1:1 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
-gx10-c3c8:1:1 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to enp1s0f1np1
-gx10-c3c8:1:1 [0] NCCL INFO Bootstrap: Using enp1s0f1np1:192.168.177.1<0>
-gx10-c3c8:1:1 [0] NCCL INFO cudaDriverVersion 13000
-gx10-c3c8:1:1 [0] NCCL INFO NCCL version 2.30.7+cuda13.0
-gx10-c3c8:1:1 [0] NCCL INFO NCCL git version master nccl4py-v0.2.0-578-g5067397
-gx10-c3c8:1:1 [0] NCCL INFO Comm config Blocking set to 1
-gx10-c3c8:1:103 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
-gx10-c3c8:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
-gx10-c3c8:1:1 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
-gx10-c3c8:1:1 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
-gx10-c3c8:1:1 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to enp1s0f1np1
-gx10-c3c8:1:1 [0] NCCL INFO NCCL_IB_HCA set to rocep1s0f1
-gx10-c3c8:1:1 [0] NCCL INFO NET/IB : Using [0]rocep1s0f1:1/RoCE [RO]; OOB enp1s0f1np1:192.168.177.1<0>
-gx10-c3c8:1:1 [0] NCCL INFO Initialized NET plugin IB
-gx10-c3c8:1:1 [0] NCCL INFO Assigned NET plugin IB to comm
-gx10-c3c8:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
-gx10-c3c8:1:1 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
-gx10-c3c8:1:1 [0] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
-gx10-c3c8:1:1 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
-gx10-c3c8:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
-gx10-c3c8:1:1 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
-gx10-c3c8:1:1 [0] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
-gx10-c3c8:1:1 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
-gx10-c3c8:1:1 [0] NCCL INFO Using network IB
-gx10-c3c8:1:1 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
-gx10-c3c8:1:1 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x163ac8e0 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x9081459baaab6a1e - Init START
-gx10-c3c8:1:1 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
-gx10-c3c8:1:1 [0] NCCL INFO Bootstrap timings total 0.008894 (create 0.000032, send 0.000131, recv 0.007364, ring 0.000155, delay 0.000000)
-gx10-c3c8:1:1 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
-gx10-c3c8:1:1 [0] NCCL INFO Rank 0: 1 Net devices
-gx10-c3c8:1:1 [0] NCCL INFO Rank 0: 0 CollNet devices
-gx10-c3c8:1:1 [0] NCCL INFO Local Net device counts across ranks: min 1 max 1
-gx10-c3c8:1:1 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
-gx10-c3c8:1:1 [0] NCCL INFO comm 0x163ac8e0 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 00/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 01/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 02/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 03/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 04/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 05/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 06/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 07/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 08/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 09/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 10/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 11/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 12/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 13/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 14/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 15/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 16/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 17/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 18/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 19/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 20/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 21/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 22/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 23/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 24/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 25/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 26/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 27/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 28/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 29/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 30/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 31/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 32/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 33/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 34/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 35/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 36/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 37/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 38/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 39/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 40/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 41/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 42/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 43/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 44/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 45/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 46/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 47/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 48/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 49/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 50/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 51/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 52/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 53/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 54/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 55/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 56/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 57/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 58/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 59/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 60/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 61/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 62/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 63/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1 [24] 1/-1/-1->0->-1 [25] 1/-1/-1->0->-1 [26] 1/-1/-1->0->-1 [27] 1/-1/-1->0->-1 [28] 1/-1/-1->0->-1 [29] 1/-1/-1->0->-1 [30] 1/-1/-1->0->-1 [31] 1/-1/-1->0->-1 [32] -1/-1/-1->0->1 [33] -1/-1/-1->0->1 [34] -1/-1/-1->0->1 [35] -1/-1/-1->0->1 [36] -1/-1/-1->0->1 [37] -1/-1/-1->0->1 [38] -1/-1/-1->0->1 [39] -1/-1/-1->0->1 [40] -1/-1/-1->0->1 [41] -1/-1/-1->0->1 [42] -1/-1/-1->0->1 [43] -1/-1/-1->0->1 [44] -1/-1/-1->0->1 [45] -1/-1/-1->0->1 [46] -1/-1/-1->0->1 [47] -1/-1/-1->0->1 [48] -1/-1/-1->0->1 [49] -1/-1/-1->0->1 [50] -1/-1/-1->0->1 [51] -1/-1/
-gx10-c3c8:1:1 [0] NCCL INFO P2P Chunksize set to 262144
-gx10-c3c8:1:1 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 2
-gx10-c3c8:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
-gx10-c3c8:1:1 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
-gx10-c3c8:1:1 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
-gx10-c3c8:1:107 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 13
-gx10-c3c8:1:106 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
-gx10-c3c8:1:106 [0] NCCL INFO proxy listening socket at 192.168.177.1<37807>
-gx10-c3c8:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
-gx10-c3c8:1:1 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
-gx10-c3c8:1:1 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
-gx10-c3c8:1:1 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 1 p2p channels per peer
-gx10-c3c8:1:1 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
-gx10-c3c8:1:1 [0] NCCL INFO CC Off, workFifoBytes 1048576
-gx10-c3c8:1:1 [0] NCCL INFO ncclCommInitRankConfig comm 0x163ac8e0 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x9081459baaab6a1e - Init COMPLETE
-gx10-c3c8:1:1 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.19 (kernels 0.13, alloc 0.02, bootstrap 0.01, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.03, rest 0.00)
-gx10-c3c8:1:108 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 4
-gx10-c3c8:1:1 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 02/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 03/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 04/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 05/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 06/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 07/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 08/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 09/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 10/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 11/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 12/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 13/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 14/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 15/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 16/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 17/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 18/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 19/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 20/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 21/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 22/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 23/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 24/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 25/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 26/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 27/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 28/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 29/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 30/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 31/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 32/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 33/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 34/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 35/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 36/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 37/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 38/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 39/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 40/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 41/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 42/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 43/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 44/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 45/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 46/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 47/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 48/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 49/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 50/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 51/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 52/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 53/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 54/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 55/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 56/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 57/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 58/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 59/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 60/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 61/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 62/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 63/0 : 1[0] -> 0[0] [receive] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 24/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 25/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 26/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 27/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 28/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 29/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 30/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] N/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+spark-1:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-env.so) failed: libnccl-env.so: cannot open shared object file: No such file or directory
+spark-1:1:1 [0] NCCL INFO ENV/Plugin: Could not find: libnccl-env.so
+spark-1:1:1 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to enp1s0f1np1
+spark-1:1:1 [0] NCCL INFO Bootstrap: Using enp1s0f1np1:192.168.177.1<0>
+spark-1:1:1 [0] NCCL INFO cudaDriverVersion 13000
+spark-1:1:1 [0] NCCL INFO NCCL version 2.30.7+cuda13.0
+spark-1:1:1 [0] NCCL INFO NCCL git version master nccl4py-v0.2.0-578-g5067397
+spark-1:1:1 [0] NCCL INFO Comm config Blocking set to 1
+spark-1:1:103 [0] NCCL INFO Socket handshake magic 0x564ab9f2fc4b9d6c (built-in default)
+spark-1:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-net.so) failed: libnccl-net.so: cannot open shared object file: No such file or directory
+spark-1:1:1 [0] NCCL INFO NET/Plugin: Could not find: libnccl-net.so
+spark-1:1:1 [0] NCCL INFO NCCL_IB_DISABLE set by environment to 0.
+spark-1:1:1 [0] NCCL INFO NCCL_SOCKET_IFNAME set by environment to enp1s0f1np1
+spark-1:1:1 [0] NCCL INFO NCCL_IB_HCA set to rocep1s0f1
+spark-1:1:1 [0] NCCL INFO NET/IB : Using [0]rocep1s0f1:1/RoCE [RO]; OOB enp1s0f1np1:192.168.177.1<0>
+spark-1:1:1 [0] NCCL INFO Initialized NET plugin IB
+spark-1:1:1 [0] NCCL INFO Assigned NET plugin IB to comm
+spark-1:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-rma.so) failed: libnccl-rma.so: cannot open shared object file: No such file or directory
+spark-1:1:1 [0] NCCL INFO RMA/Plugin: Could not find: libnccl-rma.so
+spark-1:1:1 [0] NCCL INFO RMA/Plugin: Failed to load external plugin libnccl-rma.so, dlHandle: (nil), ncclRma: (nil)
+spark-1:1:1 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+spark-1:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-gin.so) failed: libnccl-gin.so: cannot open shared object file: No such file or directory
+spark-1:1:1 [0] NCCL INFO GIN/Plugin: Could not find: libnccl-gin.so
+spark-1:1:1 [0] NCCL INFO GIN/Plugin: Failed to load external plugin libnccl-gin.so, dlHandle: (nil), ncclGin: (nil)
+spark-1:1:1 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+spark-1:1:1 [0] NCCL INFO Using network IB
+spark-1:1:1 [0] NCCL INFO Loaded NVML from libnvidia-ml.so.1
+spark-1:1:1 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x163ac8e0 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x9081459baaab6a1e - Init START
+spark-1:1:1 [0] NCCL INFO RAS client listening socket at 127.0.0.1<28028>
+spark-1:1:1 [0] NCCL INFO Bootstrap timings total 0.008894 (create 0.000032, send 0.000131, recv 0.007364, ring 0.000155, delay 0.000000)
+spark-1:1:1 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+spark-1:1:1 [0] NCCL INFO Rank 0: 1 Net devices
+spark-1:1:1 [0] NCCL INFO Rank 0: 0 CollNet devices
+spark-1:1:1 [0] NCCL INFO Local Net device counts across ranks: min 1 max 1
+spark-1:1:1 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+spark-1:1:1 [0] NCCL INFO comm 0x163ac8e0 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+spark-1:1:1 [0] NCCL INFO Channel 00/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 01/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 02/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 03/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 04/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 05/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 06/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 07/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 08/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 09/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 10/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 11/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 12/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 13/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 14/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 15/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 16/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 17/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 18/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 19/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 20/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 21/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 22/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 23/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 24/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 25/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 26/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 27/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 28/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 29/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 30/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 31/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 32/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 33/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 34/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 35/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 36/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 37/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 38/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 39/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 40/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 41/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 42/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 43/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 44/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 45/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 46/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 47/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 48/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 49/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 50/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 51/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 52/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 53/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 54/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 55/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 56/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 57/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 58/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 59/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 60/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 61/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 62/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 63/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1 [24] 1/-1/-1->0->-1 [25] 1/-1/-1->0->-1 [26] 1/-1/-1->0->-1 [27] 1/-1/-1->0->-1 [28] 1/-1/-1->0->-1 [29] 1/-1/-1->0->-1 [30] 1/-1/-1->0->-1 [31] 1/-1/-1->0->-1 [32] -1/-1/-1->0->1 [33] -1/-1/-1->0->1 [34] -1/-1/-1->0->1 [35] -1/-1/-1->0->1 [36] -1/-1/-1->0->1 [37] -1/-1/-1->0->1 [38] -1/-1/-1->0->1 [39] -1/-1/-1->0->1 [40] -1/-1/-1->0->1 [41] -1/-1/-1->0->1 [42] -1/-1/-1->0->1 [43] -1/-1/-1->0->1 [44] -1/-1/-1->0->1 [45] -1/-1/-1->0->1 [46] -1/-1/-1->0->1 [47] -1/-1/-1->0->1 [48] -1/-1/-1->0->1 [49] -1/-1/-1->0->1 [50] -1/-1/-1->0->1 [51] -1/-1/
+spark-1:1:1 [0] NCCL INFO P2P Chunksize set to 262144
+spark-1:1:1 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 2
+spark-1:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-profiler.so) failed: libnccl-profiler.so: cannot open shared object file: No such file or directory
+spark-1:1:1 [0] NCCL INFO PROFILER/Plugin: Could not find: libnccl-profiler.so
+spark-1:1:1 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+spark-1:1:107 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 13
+spark-1:1:106 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
+spark-1:1:106 [0] NCCL INFO proxy listening socket at 192.168.177.1<37807>
+spark-1:1:1 [0] NCCL INFO ncclOsDlopen(libnccl-tuner.so) failed: libnccl-tuner.so: cannot open shared object file: No such file or directory
+spark-1:1:1 [0] NCCL INFO TUNER/Plugin: Could not find: libnccl-tuner.so
+spark-1:1:1 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+spark-1:1:1 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 1 p2p channels per peer
+spark-1:1:1 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
+spark-1:1:1 [0] NCCL INFO CC Off, workFifoBytes 1048576
+spark-1:1:1 [0] NCCL INFO ncclCommInitRankConfig comm 0x163ac8e0 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0x9081459baaab6a1e - Init COMPLETE
+spark-1:1:1 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.19 (kernels 0.13, alloc 0.02, bootstrap 0.01, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.03, rest 0.00)
+spark-1:1:108 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 4
+spark-1:1:1 [0] NCCL INFO Channel 00/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 01/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 02/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 03/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 04/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 05/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 06/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 07/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 08/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 09/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 10/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 11/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 12/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 13/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 14/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 15/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 16/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 17/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 18/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 19/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 20/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 21/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 22/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 23/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 24/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 25/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 26/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 27/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 28/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 29/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 30/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 31/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 32/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 33/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 34/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 35/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 36/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 37/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 38/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 39/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 40/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 41/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 42/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 43/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 44/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 45/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 46/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 47/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 48/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 49/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 50/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 51/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 52/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 53/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 54/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 55/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 56/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 57/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 58/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 59/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 60/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 61/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 62/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 63/0 : 1[0] -> 0[0] [receive] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 00/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 01/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 02/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 03/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 04/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 05/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 06/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 07/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 08/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 09/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 10/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 11/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 12/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 13/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 14/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 15/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 16/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 17/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 18/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 19/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 20/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 21/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 22/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 23/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 24/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 25/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 26/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 27/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 28/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 29/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 30/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] N/usr/local/lib/python3.12/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
   return func(*args, **kwargs)
 [rank0]:[W1019 05:19:40.739996986 ProcessGroupNCCL.cpp:4094] Warning: An unbatched P2P op (send/recv) was called on this ProcessGroup with size 2.  In lazy initialization mode, this will result in a new 2-rank NCCL communicator to be created. (function operator())
 CCL INFO Channel 31/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 32/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 33/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 34/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 35/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 36/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 37/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 38/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 39/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 40/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 41/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 42/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 43/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 44/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 45/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 46/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 47/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 48/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 49/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 50/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 51/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 52/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 53/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 54/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 55/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 56/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 57/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 58/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 59/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 60/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 61/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 62/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 63/0 : 0[0] -> 1[0] [send] via NET/IB/0
-gx10-c3c8:1:1 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
-gx10-c3c8:1:1 [0] NCCL INFO Symmetric VA size=124GB
-gx10-c3c8:1:1 [0] NCCL INFO Comm config Blocking set to 1
-gx10-c3c8:1:1 [0] NCCL INFO Initialized NET plugin IB
-gx10-c3c8:1:1 [0] NCCL INFO Assigned NET plugin IB to comm
-gx10-c3c8:1:1 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
-gx10-c3c8:1:1 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
-gx10-c3c8:1:1 [0] NCCL INFO Using network IB
-gx10-c3c8:1:1 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x19014b10 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0xaadcafd660bff7e4 - Init START
-gx10-c3c8:1:1 [0] NCCL INFO Bootstrap timings total 0.005127 (create 0.000018, send 0.000102, recv 0.002341, ring 0.000683, delay 0.000000)
-gx10-c3c8:1:1 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
-gx10-c3c8:1:1 [0] NCCL INFO Rank 0: 1 Net devices
-gx10-c3c8:1:1 [0] NCCL INFO Rank 0: 0 CollNet devices
-gx10-c3c8:1:1 [0] NCCL INFO Local Net device counts across ranks: min 1 max 1
-gx10-c3c8:1:1 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
-gx10-c3c8:1:1 [0] NCCL INFO comm 0x19014b10 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
-gx10-c3c8:1:1 [0] NCCL INFO Channel 00/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 01/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 02/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 03/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 04/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 05/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 06/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 07/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 08/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 09/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 10/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 11/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 12/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 13/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 14/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 15/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 16/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 17/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 18/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 19/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 20/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 21/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 22/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 23/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 24/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 25/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 26/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 27/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 28/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 29/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 30/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 31/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 32/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 33/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 34/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 35/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 36/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 37/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 38/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 39/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 40/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 41/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 42/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 43/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 44/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 45/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 46/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 47/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 48/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 49/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 50/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 51/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 52/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 53/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 54/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 55/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 56/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 57/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 58/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 59/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 6[{'op': 'all_reduce', 'bytes': 8, 'us': 26.903919933829457, 'algbw GB/s': 0.0002973544383002962, 'busbw GB/s': 0.0002973544383002962}, {'op': 'all_gather', 'bytes': 8, 'us': 17.50650000758469, 'algbw GB/s': 0.0004569731240701454, 'busbw GB/s': 0.0002284865620350727}, {'op': 'send/recv', 'bytes': 8, 'us': 24.7820200456772, 'algbw GB/s': 0.00032281468521350274, 'busbw GB/s': 0.00032281468521350274}]
+spark-1:1:1 [0] NCCL INFO Channel 32/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 33/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 34/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 35/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 36/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 37/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 38/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 39/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 40/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 41/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 42/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 43/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 44/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 45/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 46/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 47/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 48/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 49/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 50/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 51/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 52/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 53/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 54/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 55/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 56/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 57/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 58/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 59/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 60/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 61/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 62/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Channel 63/0 : 0[0] -> 1[0] [send] via NET/IB/0
+spark-1:1:1 [0] NCCL INFO Connected all rings, use ring PXN 0 GDR 0
+spark-1:1:1 [0] NCCL INFO Symmetric VA size=124GB
+spark-1:1:1 [0] NCCL INFO Comm config Blocking set to 1
+spark-1:1:1 [0] NCCL INFO Initialized NET plugin IB
+spark-1:1:1 [0] NCCL INFO Assigned NET plugin IB to comm
+spark-1:1:1 [0] NCCL INFO RMA/Plugin: Assigned plugin RMA_IB_PROXY to comm
+spark-1:1:1 [0] NCCL INFO GIN/Plugin: Assigned plugin GIN_IB_GDAKI type 3 to comm
+spark-1:1:1 [0] NCCL INFO Using network IB
+spark-1:1:1 [0] NCCL INFO [Rank 0] ncclCommInitRankConfig comm 0x19014b10 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0xaadcafd660bff7e4 - Init START
+spark-1:1:1 [0] NCCL INFO Bootstrap timings total 0.005127 (create 0.000018, send 0.000102, recv 0.002341, ring 0.000683, delay 0.000000)
+spark-1:1:1 [0] NCCL INFO ncclTopoGetCpuAffinity: Affinity for GPU 0 is empty, ignoring. (GPU affinity =  ; CPU affinity = 0-19).
+spark-1:1:1 [0] NCCL INFO Rank 0: 1 Net devices
+spark-1:1:1 [0] NCCL INFO Rank 0: 0 CollNet devices
+spark-1:1:1 [0] NCCL INFO Local Net device counts across ranks: min 1 max 1
+spark-1:1:1 [0] NCCL INFO Local CollNet device counts across ranks: min 0 max 0
+spark-1:1:1 [0] NCCL INFO comm 0x19014b10 rank 0 nRanks 2 nNodes 2 localRanks 1 localRank 0 MNNVL 0
+spark-1:1:1 [0] NCCL INFO Channel 00/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 01/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 02/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 03/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 04/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 05/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 06/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 07/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 08/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 09/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 10/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 11/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 12/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 13/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 14/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 15/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 16/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 17/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 18/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 19/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 20/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 21/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 22/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 23/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 24/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 25/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 26/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 27/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 28/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 29/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 30/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 31/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 32/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 33/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 34/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 35/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 36/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 37/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 38/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 39/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 40/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 41/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 42/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 43/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 44/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 45/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 46/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 47/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 48/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 49/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 50/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 51/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 52/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 53/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 54/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 55/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 56/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 57/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 58/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 59/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 6[{'op': 'all_reduce', 'bytes': 8, 'us': 26.903919933829457, 'algbw GB/s': 0.0002973544383002962, 'busbw GB/s': 0.0002973544383002962}, {'op': 'all_gather', 'bytes': 8, 'us': 17.50650000758469, 'algbw GB/s': 0.0004569731240701454, 'busbw GB/s': 0.0002284865620350727}, {'op': 'send/recv', 'bytes': 8, 'us': 24.7820200456772, 'algbw GB/s': 0.00032281468521350274, 'busbw GB/s': 0.00032281468521350274}]
 [{'op': 'all_reduce', 'bytes': 32, 'us': 14.905239950167015, 'algbw GB/s': 0.002146895998117859, 'busbw GB/s': 0.002146895998117859}, {'op': 'all_gather', 'bytes': 32, 'us': 12.124440108891577, 'algbw GB/s': 0.00263929713146362, 'busbw GB/s': 0.00131964856573181}, {'op': 'send/recv', 'bytes': 32, 'us': 13.563800021074712, 'algbw GB/s': 0.0023592208636429393, 'busbw GB/s': 0.0023592208636429393}]
 [{'op': 'all_reduce', 'bytes': 128, 'us': 13.027480017626658, 'algbw GB/s': 0.009825384481635075, 'busbw GB/s': 0.009825384481635075}, {'op': 'all_gather', 'bytes': 128, 'us': 12.185240047983825, 'algbw GB/s': 0.010504511974811604, 'busbw GB/s': 0.005252255987405802}, {'op': 'send/recv', 'bytes': 128, 'us': 13.725419994443655, 'algbw GB/s': 0.009325761984100824, 'busbw GB/s': 0.009325761984100824}]
 [{'op': 'all_reduce', 'bytes': 512, 'us': 16.35260006878525, 'algbw GB/s': 0.031310005616619584, 'busbw GB/s': 0.031310005616619584}, {'op': 'all_gather', 'bytes': 512, 'us': 12.759000092046335, 'algbw GB/s': 0.040128536429682206, 'busbw GB/s': 0.020064268214841103}, {'op': 'send/recv', 'bytes': 512, 'us': 13.431960105663165, 'algbw GB/s': 0.03811804055196168, 'busbw GB/s': 0.03811804055196168}]
@@ -353,21 +353,21 @@ gx10-c3c8:1:1 [0] NCCL INFO Channel 6[{'op': 'all_reduce', 'bytes': 8, 'us': 26.
 [{'op': 'all_reduce', 'bytes': 134217728, 'us': 10458.565001317766, 'algbw GB/s': 12.833283340791853, 'busbw GB/s': 12.833283340791853}, {'op': 'all_gather', 'bytes': 134217728, 'us': 7195.779799076263, 'algbw GB/s': 18.65228394248943, 'busbw GB/s': 9.326141971244715}, {'op': 'send/recv', 'bytes': 134217728, 'us': 10218.39939930942, 'algbw GB/s': 13.134907215416803, 'busbw GB/s': 13.134907215416803}]
 [{'op': 'all_reduce', 'bytes': 536870912, 'us': 39363.34220052231, 'algbw GB/s': 13.638854883437114, 'busbw GB/s': 13.638854883437114}, {'op': 'all_gather', 'bytes': 536870912, 'us': 22117.2071993351, 'algbw GB/s': 24.273901635109688, 'busbw GB/s': 12.136950817554844}, {'op': 'send/recv', 'bytes': 536870912, 'us': 40488.817798905075, 'algbw GB/s': 13.259732962974246, 'busbw GB/s': 13.259732962974246}]
 0/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 61/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 62/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Channel 63/64 : 0 1
-gx10-c3c8:1:1 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1 [24] 1/-1/-1->0->-1 [25] 1/-1/-1->0->-1 [26] 1/-1/-1->0->-1 [27] 1/-1/-1->0->-1 [28] 1/-1/-1->0->-1 [29] 1/-1/-1->0->-1 [30] 1/-1/-1->0->-1 [31] 1/-1/-1->0->-1 [32] -1/-1/-1->0->1 [33] -1/-1/-1->0->1 [34] -1/-1/-1->0->1 [35] -1/-1/-1->0->1 [36] -1/-1/-1->0->1 [37] -1/-1/-1->0->1 [38] -1/-1/-1->0->1 [39] -1/-1/-1->0->1 [40] -1/-1/-1->0->1 [41] -1/-1/-1->0->1 [42] -1/-1/-1->0->1 [43] -1/-1/-1->0->1 [44] -1/-1/-1->0->1 [45] -1/-1/-1->0->1 [46] -1/-1/-1->0->1 [47] -1/-1/-1->0->1 [48] -1/-1/-1->0->1 [49] -1/-1/-1->0->1 [50] -1/-1/-1->0->1 [51] -1/-1/
-gx10-c3c8:1:1 [0] NCCL INFO P2P Chunksize set to 262144
-gx10-c3c8:1:1 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 2
-gx10-c3c8:1:1 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
-gx10-c3c8:1:110 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
-gx10-c3c8:1:110 [0] NCCL INFO proxy listening socket at 192.168.177.1<34743>
-gx10-c3c8:1:111 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 13
-gx10-c3c8:1:1 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
-gx10-c3c8:1:1 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 1 p2p channels per peer
-gx10-c3c8:1:1 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
-gx10-c3c8:1:1 [0] NCCL INFO CC Off, workFifoBytes 1048576
-gx10-c3c8:1:1 [0] NCCL INFO ncclCommInitRankConfig comm 0x19014b10 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0xaadcafd660bff7e4 - Init COMPLETE
-gx10-c3c8:1:1 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.04 (kernels 0.00, alloc 0.00, bootstrap 0.01, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.03, rest 0.00)
-gx10-c3c8:1:1 [0] NCCL INFO Channel 32/1 : 0[0] -> 1[0] [send] via NET/IB/0/Shared
-gx10-c3c8:1:112 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 15
+spark-1:1:1 [0] NCCL INFO Channel 61/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 62/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Channel 63/64 : 0 1
+spark-1:1:1 [0] NCCL INFO Trees [0] 1/-1/-1->0->-1 [1] 1/-1/-1->0->-1 [2] 1/-1/-1->0->-1 [3] 1/-1/-1->0->-1 [4] 1/-1/-1->0->-1 [5] 1/-1/-1->0->-1 [6] 1/-1/-1->0->-1 [7] 1/-1/-1->0->-1 [8] 1/-1/-1->0->-1 [9] 1/-1/-1->0->-1 [10] 1/-1/-1->0->-1 [11] 1/-1/-1->0->-1 [12] 1/-1/-1->0->-1 [13] 1/-1/-1->0->-1 [14] 1/-1/-1->0->-1 [15] 1/-1/-1->0->-1 [16] 1/-1/-1->0->-1 [17] 1/-1/-1->0->-1 [18] 1/-1/-1->0->-1 [19] 1/-1/-1->0->-1 [20] 1/-1/-1->0->-1 [21] 1/-1/-1->0->-1 [22] 1/-1/-1->0->-1 [23] 1/-1/-1->0->-1 [24] 1/-1/-1->0->-1 [25] 1/-1/-1->0->-1 [26] 1/-1/-1->0->-1 [27] 1/-1/-1->0->-1 [28] 1/-1/-1->0->-1 [29] 1/-1/-1->0->-1 [30] 1/-1/-1->0->-1 [31] 1/-1/-1->0->-1 [32] -1/-1/-1->0->1 [33] -1/-1/-1->0->1 [34] -1/-1/-1->0->1 [35] -1/-1/-1->0->1 [36] -1/-1/-1->0->1 [37] -1/-1/-1->0->1 [38] -1/-1/-1->0->1 [39] -1/-1/-1->0->1 [40] -1/-1/-1->0->1 [41] -1/-1/-1->0->1 [42] -1/-1/-1->0->1 [43] -1/-1/-1->0->1 [44] -1/-1/-1->0->1 [45] -1/-1/-1->0->1 [46] -1/-1/-1->0->1 [47] -1/-1/-1->0->1 [48] -1/-1/-1->0->1 [49] -1/-1/-1->0->1 [50] -1/-1/-1->0->1 [51] -1/-1/
+spark-1:1:1 [0] NCCL INFO P2P Chunksize set to 262144
+spark-1:1:1 [0] NCCL INFO Tuning P2P operations with maxP2pPeers = 2
+spark-1:1:1 [0] NCCL INFO Check P2P Type isAllDirectP2p 1 directMode 0 isAllCudaP2p 1
+spark-1:1:110 [0] NCCL INFO [Proxy Service] Device 0 CPU core 10
+spark-1:1:110 [0] NCCL INFO proxy listening socket at 192.168.177.1<34743>
+spark-1:1:111 [0] NCCL INFO [Proxy Service UDS] Device 0 CPU core 13
+spark-1:1:1 [0] NCCL INFO threadThresholds 8/8/64 | 16/8/64 | 512 | 512
+spark-1:1:1 [0] NCCL INFO 64 coll channels, 64 collnet channels, 0 nvls channels, 64 p2p channels, 1 p2p channels per peer
+spark-1:1:1 [0] NCCL INFO Symmetric memory is not supported. cuMemEnable 1, globalGinSupport 0, cuMemGdrSupport 0
+spark-1:1:1 [0] NCCL INFO CC Off, workFifoBytes 1048576
+spark-1:1:1 [0] NCCL INFO ncclCommInitRankConfig comm 0x19014b10 rank 0 nranks 2 cudaDev 0 nvmlDev 0 busId f01000 commId 0xaadcafd660bff7e4 - Init COMPLETE
+spark-1:1:1 [0] NCCL INFO Init timings - ncclCommInitRankConfig: rank 0 nranks 2 total 0.04 (kernels 0.00, alloc 0.00, bootstrap 0.01, allgathers 0.00, topo 0.00, graphs 0.00, connections 0.03, rest 0.00)
+spark-1:1:1 [0] NCCL INFO Channel 32/1 : 0[0] -> 1[0] [send] via NET/IB/0/Shared
+spark-1:1:112 [0] NCCL INFO [Proxy Progress] Device 0 CPU core 15
