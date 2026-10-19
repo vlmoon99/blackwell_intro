@@ -29,14 +29,18 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 - [x] **Lesson 20's `own-imatrix-a16`**: `norm: 2` in llm-compressor's imatrix_mse is the trigger; `norm: 3` works (KL 0.060).
 
 
-## Changelog / how to resume (2026-10-19, written before a power cut)
+## Changelog / how to resume
+
+2026-10-19 afternoon: extra 38-middle-recipe measured and written up; lesson 38 section 3 corrected (Marlin is not the difference, the bytes are).
+
+### 2026-10-19, written before a power cut
 
 Done and pushed today:
 - Spark-1 got `kho=off` (`nvidia-spark-grub-kho`); the two-Spark NCCL ENOMEM is gone. Lessons 36-37 now have MoE TP=2/PP=2 and large-GPT DDP numbers.
 - Lesson 02-17 re-run results committed; every README re-numbered to them. Lesson 13 Nsight Compute table complete.
 - GLM-5.3-Flash weights deleted on both Sparks (not needed; the Sparks are cloud-only). Spark-1 disk: ~300 GB free.
 
-**Lesson 38 own-recipe quant, done (README section 3):** ours (experts NVFP4 W4A16, attention BF16) drifts 37% less from the BF16 original than NVIDIA's (KL 0.025 vs 0.041, top-1 93% vs 90%), same GSM8K/MMLU within noise, but half the single-user speed (39.6 vs 77.8 tok/s; BF16 attention bytes + vLLM picks the Marlin kernel for our single-algo checkpoint, not for NVIDIA's MIXED_PRECISION one; split not measured). Optional next: a middle recipe (attention FP8) and exporting ours as MIXED_PRECISION to see if vLLM then avoids Marlin. The loader fix is `load_lean()` in quantize_own.py. The BF16 copy on Spark-1 was deleted afterwards (Spark-2 keeps it; rsync back over the link for `bf16-tp2`).
+**Lesson 38 own-recipe quant, done (README section 3):** ours (experts NVFP4 W4A16, attention BF16) drifts 37% less from the BF16 original than NVIDIA's (KL 0.025 vs 0.041, top-1 93% vs 90%), same GSM8K/MMLU within noise, but half the single-user speed (39.6 vs 77.8 tok/s). Middle recipe done (extras/38-middle-recipe): attention FP8 → KL 0.030, 61.2 tok/s (1 user), 520 tok/s (32 users). The Marlin guess was wrong: vLLM uses Marlin for all three checkpoints, NVIDIA's included; the per-token weight bytes (attention + `lm_head`) explain the speed gap. Optional next: middle + `lm_head` NVFP4. The loader fix is `load_lean()` in quantize_own.py. The BF16 copy on Spark-1 was deleted afterwards (Spark-2 keeps it; rsync back over the link for `bf16-tp2`).
 
 **Lesson 20 E, done:** `norm: 2` is the trigger (KL 2.10). The same recipe with the default `norm: 3` gives KL 0.060 (baseline 0.064). Why squared error breaks inside llm-compressor's search is still open (optional).
 

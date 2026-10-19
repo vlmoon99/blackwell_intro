@@ -27,6 +27,21 @@ from modelopt.torch.export import export_hf_checkpoint
 BASE = "Qwen/Qwen3.6-35B-A3B"
 
 
+def recipe_mid():
+    """Extra (extras/38-middle-recipe): experts NVFP4 weights-only as before, but the attention and linear-attention
+    projections in FP8 (weights and inputs, per tensor), which is NVIDIA's choice: half of BF16's bytes per token.
+    lm_head, router, vision stay BF16; KV cache BF16 (NVIDIA's is FP8)."""
+    cfg = copy.deepcopy(mtq.W4A16_NVFP4_CFG)
+    fp8 = {"num_bits": (4, 3), "axis": None}
+    for part in ("*self_attn*", "*linear_attn*"):
+        cfg["quant_cfg"].append({"quantizer_name": part + "weight_quantizer", "cfg": fp8, "enable": True})
+        cfg["quant_cfg"].append({"quantizer_name": part + "input_quantizer", "cfg": fp8, "enable": True})
+    for pattern in ("*linear_attn.in_proj_a*", "*linear_attn.in_proj_b*", "*linear_attn.conv1d*", "*visual*",
+                    "*lm_head*", "*mlp.gate*", "*shared_expert_gate*", "*mtp*"):
+        cfg["quant_cfg"].append({"quantizer_name": pattern, "enable": False})
+    return cfg
+
+
 def recipe():
     """W4A16_NVFP4 (NVFP4 weights, blocks of 16, BF16 activations: what NVIDIA uses for the experts), then switch
     the attention layers back off. quant_cfg is an ordered list of rules; later rules override earlier ones."""
@@ -84,6 +99,7 @@ def calib_batches(tok, n, seq_len, bs):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
+    ap.add_argument("--recipe", choices=("own", "mid"), default="own")
     ap.add_argument("--calib-size", type=int, default=256)
     ap.add_argument("--seq-len", type=int, default=1024)
     ap.add_argument("--batch-size", type=int, default=4)
@@ -109,7 +125,7 @@ def main():
 
     torch.cuda.reset_peak_memory_stats()
     t0 = time.time()
-    model = mtq.quantize(model, recipe(), forward_loop)
+    model = mtq.quantize(model, recipe() if args.recipe == "own" else recipe_mid(), forward_loop)
     t_q = time.time() - t0
     from modelopt.torch.quantization.nn import TensorQuantizer
     enabled = sum(1 for n, q in model.named_modules()
@@ -135,7 +151,8 @@ def main():
         print("processor not saved:", e)
     t_x = time.time() - t0
     size = sum(f.stat().st_size for f in pathlib.Path(args.out).glob("*.safetensors")) / 1e9
-    stats = {"base": BASE, "recipe": "experts + shared experts NVFP4 W4A16; attention, router, vision, lm_head BF16; KV BF16",
+    stats = {"base": BASE, "recipe": {"own": "experts + shared experts NVFP4 W4A16; attention, router, vision, lm_head BF16; KV BF16",
+                                       "mid": "experts + shared experts NVFP4 W4A16; attention + linear-attention projections FP8 (W8A8); router, vision, lm_head BF16; KV BF16"}[args.recipe],
              "calib": f"{args.calib_size} x {args.seq_len} tokens ultrachat", "load_s": round(t_load, 1),
              "quantize_s": round(t_q, 1), "export_s": round(t_x, 1), "weight_quantizers_enabled": enabled,
              "peak_gpu_GB": round(torch.cuda.max_memory_allocated() / 1e9, 1), "size_GB": round(size, 2),

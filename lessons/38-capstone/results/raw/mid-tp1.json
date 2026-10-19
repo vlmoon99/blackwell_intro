@@ -1,0 +1,47 @@
+{
+ "label": "mid-tp1",
+ "model": "/work/models/qwen3.6-35b-a3b-mid-nvfp4",
+ "parallel": "tp1",
+ "ready_s": 372,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 504.3810160004796,
+   "ITL ms (median)": 16.305505999298475,
+   "ITL ms (p99)": 17.708221999782836,
+   "per-user tok/s": 61.238205271912534,
+   "total tok/s": 54.83341839142259,
+   "wall s": 4.66868576700017
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 636.0717380002825,
+   "ITL ms (median)": 25.199209000220435,
+   "ITL ms (p99)": 30.396426000152132,
+   "per-user tok/s": 38.15036481682766,
+   "total tok/s": 278.7099165311235,
+   "wall s": 7.348141843999656
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 1847.1638050004913,
+   "ITL ms (median)": 50.49952899980781,
+   "ITL ms (p99)": 301.0042810001323,
+   "per-user tok/s": 18.517537547772108,
+   "total tok/s": 520.2820491210291,
+   "wall s": 15.745305866000308
+  }
+ ]
+}
