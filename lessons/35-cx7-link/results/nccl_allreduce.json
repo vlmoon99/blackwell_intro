@@ -1,0 +1,296 @@
+[
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "8 B",
+    "time (\u00b5s)": 16.775979893282056,
+    "busbw (GB/s)": 0.0004768722930577427
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "32 B",
+    "time (\u00b5s)": 15.434219967573881,
+    "busbw (GB/s)": 0.0020733150147678055
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "128 B",
+    "time (\u00b5s)": 13.579519873019308,
+    "busbw (GB/s)": 0.009425959179478716
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "512 B",
+    "time (\u00b5s)": 16.458860045531765,
+    "busbw (GB/s)": 0.03110786522174707
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "2 KiB",
+    "time (\u00b5s)": 13.127020065439865,
+    "busbw (GB/s)": 0.15601408314990453
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "8 KiB",
+    "time (\u00b5s)": 24.849280016496778,
+    "busbw (GB/s)": 0.32966749920164884
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "32 KiB",
+    "time (\u00b5s)": 26.398699992569163,
+    "busbw (GB/s)": 1.2412732448652282
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "128 KiB",
+    "time (\u00b5s)": 42.27676006848924,
+    "busbw (GB/s)": 3.1003321869429117
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "512 KiB",
+    "time (\u00b5s)": 402.6503198838327,
+    "busbw (GB/s)": 1.3020925952604747
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "2 MiB",
+    "time (\u00b5s)": 301.9965999556007,
+    "busbw (GB/s)": 6.94429010230023
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "8 MiB",
+    "time (\u00b5s)": 463.73330005735625,
+    "busbw (GB/s)": 18.089293994980444
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "32 MiB",
+    "time (\u00b5s)": 1495.6766499381047,
+    "busbw (GB/s)": 22.434282170139234
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "128 MiB",
+    "time (\u00b5s)": 6992.894799623173,
+    "busbw (GB/s)": 19.19344303695697
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "message": "512 MiB",
+    "time (\u00b5s)": 23535.018600523472,
+    "busbw (GB/s)": 22.81157797717053
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "8 B",
+    "time (\u00b5s)": 26.903919933829457,
+    "busbw (GB/s)": 0.0002973544383002962
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "32 B",
+    "time (\u00b5s)": 14.905239950167015,
+    "busbw (GB/s)": 0.002146895998117859
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "128 B",
+    "time (\u00b5s)": 13.027480017626658,
+    "busbw (GB/s)": 0.009825384481635075
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "512 B",
+    "time (\u00b5s)": 16.35260006878525,
+    "busbw (GB/s)": 0.031310005616619584
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "2 KiB",
+    "time (\u00b5s)": 17.372120055370033,
+    "busbw (GB/s)": 0.1178900441323468
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "8 KiB",
+    "time (\u00b5s)": 20.86844004224986,
+    "busbw (GB/s)": 0.3925544977686223
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "32 KiB",
+    "time (\u00b5s)": 22.6223400386516,
+    "busbw (GB/s)": 1.4484796861869258
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "128 KiB",
+    "time (\u00b5s)": 42.24981996230781,
+    "busbw (GB/s)": 3.1023090776938886
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "512 KiB",
+    "time (\u00b5s)": 304.49618003331125,
+    "busbw (GB/s)": 1.7218212719208628
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "2 MiB",
+    "time (\u00b5s)": 315.3023499180563,
+    "busbw (GB/s)": 6.651241262696036
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "8 MiB",
+    "time (\u00b5s)": 758.8156498968601,
+    "busbw (GB/s)": 11.054869520864782
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "32 MiB",
+    "time (\u00b5s)": 2598.710150050465,
+    "busbw (GB/s)": 12.911956340859483
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "128 MiB",
+    "time (\u00b5s)": 10458.565001317766,
+    "busbw (GB/s)": 12.833283340791853
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "message": "512 MiB",
+    "time (\u00b5s)": 39363.34220052231,
+    "busbw (GB/s)": 13.638854883437114
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "8 B",
+    "time (\u00b5s)": 204.9857800011523,
+    "busbw (GB/s)": 3.902709739160945e-05
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "32 B",
+    "time (\u00b5s)": 237.69999999785796,
+    "busbw (GB/s)": 0.0001346234749696608
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "128 B",
+    "time (\u00b5s)": 234.05712010571733,
+    "busbw (GB/s)": 0.000546875053158758
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "512 B",
+    "time (\u00b5s)": 248.22000006679446,
+    "busbw (GB/s)": 0.0020626863260906616
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "2 KiB",
+    "time (\u00b5s)": 88.5266599652823,
+    "busbw (GB/s)": 0.023134273910290624
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "8 KiB",
+    "time (\u00b5s)": 212.3467400087975,
+    "busbw (GB/s)": 0.03857841189208088
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "32 KiB",
+    "time (\u00b5s)": 612.4632600403856,
+    "busbw (GB/s)": 0.05350198475225973
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "128 KiB",
+    "time (\u00b5s)": 609.0901599964127,
+    "busbw (GB/s)": 0.21519310047755813
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "512 KiB",
+    "time (\u00b5s)": 1568.0303200497292,
+    "busbw (GB/s)": 0.33436088148051407
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "2 MiB",
+    "time (\u00b5s)": 2697.1822499035625,
+    "busbw (GB/s)": 0.7775344065366675
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "8 MiB",
+    "time (\u00b5s)": 5512.477899901569,
+    "busbw (GB/s)": 1.5217490486718843
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "32 MiB",
+    "time (\u00b5s)": 18310.690150246955,
+    "busbw (GB/s)": 1.8325050407533356
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "128 MiB",
+    "time (\u00b5s)": 68599.20499991858,
+    "busbw (GB/s)": 1.9565493215287157
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "message": "512 MiB",
+    "time (\u00b5s)": 271380.45559986494,
+    "busbw (GB/s)": 1.9782961555329748
+  }
+]

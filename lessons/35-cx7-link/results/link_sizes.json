@@ -1,0 +1,209 @@
+[
+  {
+    "message": "2 B",
+    "bytes": 2,
+    "write BW, 1 QP (Gb/s)": 0.079596,
+    "write BW, 4 QP (Gb/s)": 0.096947,
+    "GB/s (4 QP)": 0.012118375,
+    "write latency typical (\u00b5s)": 1.9,
+    "read latency typical (\u00b5s)": 3.54
+  },
+  {
+    "message": "4 B",
+    "bytes": 4,
+    "write BW, 1 QP (Gb/s)": 0.23,
+    "write BW, 4 QP (Gb/s)": 0.25,
+    "GB/s (4 QP)": 0.03125,
+    "write latency typical (\u00b5s)": 1.86,
+    "read latency typical (\u00b5s)": 3.5
+  },
+  {
+    "message": "8 B",
+    "bytes": 8,
+    "write BW, 1 QP (Gb/s)": 0.56,
+    "write BW, 4 QP (Gb/s)": 0.52,
+    "GB/s (4 QP)": 0.065,
+    "write latency typical (\u00b5s)": 1.86,
+    "read latency typical (\u00b5s)": 3.38
+  },
+  {
+    "message": "16 B",
+    "bytes": 16,
+    "write BW, 1 QP (Gb/s)": 0.81,
+    "write BW, 4 QP (Gb/s)": 1.1,
+    "GB/s (4 QP)": 0.1375,
+    "write latency typical (\u00b5s)": 1.86,
+    "read latency typical (\u00b5s)": 3.46
+  },
+  {
+    "message": "32 B",
+    "bytes": 32,
+    "write BW, 1 QP (Gb/s)": 1.78,
+    "write BW, 4 QP (Gb/s)": 1.99,
+    "GB/s (4 QP)": 0.24875,
+    "write latency typical (\u00b5s)": 1.9,
+    "read latency typical (\u00b5s)": 3.55
+  },
+  {
+    "message": "64 B",
+    "bytes": 64,
+    "write BW, 1 QP (Gb/s)": 3.75,
+    "write BW, 4 QP (Gb/s)": 4.02,
+    "GB/s (4 QP)": 0.5025,
+    "write latency typical (\u00b5s)": 1.88,
+    "read latency typical (\u00b5s)": 3.25
+  },
+  {
+    "message": "128 B",
+    "bytes": 128,
+    "write BW, 1 QP (Gb/s)": 6.51,
+    "write BW, 4 QP (Gb/s)": 9.59,
+    "GB/s (4 QP)": 1.19875,
+    "write latency typical (\u00b5s)": 1.59,
+    "read latency typical (\u00b5s)": 3.36
+  },
+  {
+    "message": "256 B",
+    "bytes": 256,
+    "write BW, 1 QP (Gb/s)": 11.63,
+    "write BW, 4 QP (Gb/s)": 16.27,
+    "GB/s (4 QP)": 2.03375,
+    "write latency typical (\u00b5s)": 2.46,
+    "read latency typical (\u00b5s)": 3.5
+  },
+  {
+    "message": "512 B",
+    "bytes": 512,
+    "write BW, 1 QP (Gb/s)": 23.98,
+    "write BW, 4 QP (Gb/s)": 33.02,
+    "GB/s (4 QP)": 4.1275,
+    "write latency typical (\u00b5s)": 3.06,
+    "read latency typical (\u00b5s)": 3.58
+  },
+  {
+    "message": "1 KiB",
+    "bytes": 1024,
+    "write BW, 1 QP (Gb/s)": 61.37,
+    "write BW, 4 QP (Gb/s)": 68.17,
+    "GB/s (4 QP)": 8.52125,
+    "write latency typical (\u00b5s)": 3.01,
+    "read latency typical (\u00b5s)": 3.66
+  },
+  {
+    "message": "2 KiB",
+    "bytes": 2048,
+    "write BW, 1 QP (Gb/s)": 71.3,
+    "write BW, 4 QP (Gb/s)": 99.49,
+    "GB/s (4 QP)": 12.43625,
+    "write latency typical (\u00b5s)": 3.42,
+    "read latency typical (\u00b5s)": 3.68
+  },
+  {
+    "message": "4 KiB",
+    "bytes": 4096,
+    "write BW, 1 QP (Gb/s)": 78.52,
+    "write BW, 4 QP (Gb/s)": 100.77,
+    "GB/s (4 QP)": 12.59625,
+    "write latency typical (\u00b5s)": 3.43,
+    "read latency typical (\u00b5s)": 4.4
+  },
+  {
+    "message": "8 KiB",
+    "bytes": 8192,
+    "write BW, 1 QP (Gb/s)": 92.38,
+    "write BW, 4 QP (Gb/s)": 102.59,
+    "GB/s (4 QP)": 12.82375,
+    "write latency typical (\u00b5s)": 4.1,
+    "read latency typical (\u00b5s)": 4.64
+  },
+  {
+    "message": "16 KiB",
+    "bytes": 16384,
+    "write BW, 1 QP (Gb/s)": 101.66,
+    "write BW, 4 QP (Gb/s)": 107.5,
+    "GB/s (4 QP)": 13.4375,
+    "write latency typical (\u00b5s)": 5.16,
+    "read latency typical (\u00b5s)": 5.97
+  },
+  {
+    "message": "32 KiB",
+    "bytes": 32768,
+    "write BW, 1 QP (Gb/s)": 103.71,
+    "write BW, 4 QP (Gb/s)": 106.05,
+    "GB/s (4 QP)": 13.25625,
+    "write latency typical (\u00b5s)": 6.46,
+    "read latency typical (\u00b5s)": 6.96
+  },
+  {
+    "message": "64 KiB",
+    "bytes": 65536,
+    "write BW, 1 QP (Gb/s)": 104.98,
+    "write BW, 4 QP (Gb/s)": 107.04,
+    "GB/s (4 QP)": 13.38,
+    "write latency typical (\u00b5s)": 9.08,
+    "read latency typical (\u00b5s)": 9.65
+  },
+  {
+    "message": "128 KiB",
+    "bytes": 131072,
+    "write BW, 1 QP (Gb/s)": 102.53,
+    "write BW, 4 QP (Gb/s)": 104.3,
+    "GB/s (4 QP)": 13.0375,
+    "write latency typical (\u00b5s)": 14.18,
+    "read latency typical (\u00b5s)": 14.83
+  },
+  {
+    "message": "256 KiB",
+    "bytes": 262144,
+    "write BW, 1 QP (Gb/s)": 102.32,
+    "write BW, 4 QP (Gb/s)": 105.66,
+    "GB/s (4 QP)": 13.2075,
+    "write latency typical (\u00b5s)": 26.02,
+    "read latency typical (\u00b5s)": 26.45
+  },
+  {
+    "message": "512 KiB",
+    "bytes": 524288,
+    "write BW, 1 QP (Gb/s)": 101.81,
+    "write BW, 4 QP (Gb/s)": 105.11,
+    "GB/s (4 QP)": 13.13875,
+    "write latency typical (\u00b5s)": 44.53,
+    "read latency typical (\u00b5s)": 44.61
+  },
+  {
+    "message": "1 MiB",
+    "bytes": 1048576,
+    "write BW, 1 QP (Gb/s)": 100.73,
+    "write BW, 4 QP (Gb/s)": 105.29,
+    "GB/s (4 QP)": 13.16125,
+    "write latency typical (\u00b5s)": 84.28,
+    "read latency typical (\u00b5s)": 83.09
+  },
+  {
+    "message": "2 MiB",
+    "bytes": 2097152,
+    "write BW, 1 QP (Gb/s)": 101.02,
+    "write BW, 4 QP (Gb/s)": 105.04,
+    "GB/s (4 QP)": 13.13,
+    "write latency typical (\u00b5s)": 164.21,
+    "read latency typical (\u00b5s)": 160.06
+  },
+  {
+    "message": "4 MiB",
+    "bytes": 4194304,
+    "write BW, 1 QP (Gb/s)": 100.42,
+    "write BW, 4 QP (Gb/s)": 105.15,
+    "GB/s (4 QP)": 13.14375,
+    "write latency typical (\u00b5s)": 324.89,
+    "read latency typical (\u00b5s)": 314.09
+  },
+  {
+    "message": "8 MiB",
+    "bytes": 8388608,
+    "write BW, 1 QP (Gb/s)": 100.44,
+    "write BW, 4 QP (Gb/s)": 105.14,
+    "GB/s (4 QP)": 13.1425,
+    "write latency typical (\u00b5s)": 645.51,
+    "read latency typical (\u00b5s)": 621.9
+  }
+]

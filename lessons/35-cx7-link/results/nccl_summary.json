@@ -1,0 +1,83 @@
+[
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_reduce",
+    "8 B latency (\u00b5s)": 16.775979893282056,
+    "8 MiB busbw (GB/s)": 18.089293994980444,
+    "peak busbw (GB/s)": 22.81157797717053,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 182.49262381736423
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "all_gather",
+    "8 B latency (\u00b5s)": 13.751039950875565,
+    "8 MiB busbw (GB/s)": 15.805908162217065,
+    "peak busbw (GB/s)": 19.072294916736183,
+    "peak at": "32 MiB",
+    "peak (Gb/s)": 152.57835933388947
+  },
+  {
+    "transport": "NCCL RDMA, both rails",
+    "op": "send/recv",
+    "8 B latency (\u00b5s)": 22.86079994519241,
+    "8 MiB busbw (GB/s)": 21.291588480630143,
+    "peak busbw (GB/s)": 23.492511915075013,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 187.9400953206001
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_reduce",
+    "8 B latency (\u00b5s)": 26.903919933829457,
+    "8 MiB busbw (GB/s)": 11.054869520864782,
+    "peak busbw (GB/s)": 13.638854883437114,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 109.11083906749691
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "all_gather",
+    "8 B latency (\u00b5s)": 17.50650000758469,
+    "8 MiB busbw (GB/s)": 11.126801464168336,
+    "peak busbw (GB/s)": 12.136950817554844,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 97.09560654043875
+  },
+  {
+    "transport": "NCCL RDMA, one rail",
+    "op": "send/recv",
+    "8 B latency (\u00b5s)": 24.7820200456772,
+    "8 MiB busbw (GB/s)": 12.582435758137933,
+    "peak busbw (GB/s)": 13.259732962974246,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 106.07786370379397
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_reduce",
+    "8 B latency (\u00b5s)": 204.9857800011523,
+    "8 MiB busbw (GB/s)": 1.5217490486718843,
+    "peak busbw (GB/s)": 1.9782961555329748,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 15.826369244263798
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "all_gather",
+    "8 B latency (\u00b5s)": 28.549420094350353,
+    "8 MiB busbw (GB/s)": 1.535958891702263,
+    "peak busbw (GB/s)": 1.939645673429748,
+    "peak at": "512 MiB",
+    "peak (Gb/s)": 15.517165387437984
+  },
+  {
+    "transport": "NCCL TCP sockets",
+    "op": "send/recv",
+    "8 B latency (\u00b5s)": 22.77758001582697,
+    "8 MiB busbw (GB/s)": 4.553562801898306,
+    "peak busbw (GB/s)": 5.127926000007744,
+    "peak at": "2 MiB",
+    "peak (Gb/s)": 41.02340800006195
+  }
+]

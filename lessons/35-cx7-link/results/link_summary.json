@@ -1,0 +1,26 @@
+[
+  {
+    "path": "RDMA write, 1 rail, best size",
+    "Gb/s": 107.5,
+    "GB/s": 13.4375,
+    "small-message latency (\u00b5s)": 1.9
+  },
+  {
+    "path": "RDMA write, both rails at once (sum)",
+    "Gb/s": 193.61,
+    "GB/s": 24.20125,
+    "small-message latency (\u00b5s)": null
+  },
+  {
+    "path": "TCP, one stream, python sockets",
+    "Gb/s": 16.3,
+    "GB/s": 2.0375,
+    "small-message latency (\u00b5s)": null
+  },
+  {
+    "path": "ping (kernel ICMP round trip \u00f7 2)",
+    "Gb/s": null,
+    "GB/s": null,
+    "small-message latency (\u00b5s)": 467.0
+  }
+]
