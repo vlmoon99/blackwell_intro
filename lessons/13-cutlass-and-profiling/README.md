@@ -92,18 +92,28 @@ grep -E 'Compute \(SM\) Throughput|Memory Throughput|DRAM Throughput|Achieved Oc
 
 It profiles one 4096³ launch each of cuBLAS NVFP4, our kernel and CUTLASS. You get `build/ncu_*.ncu-rep` (open them in the Nsight Compute GUI, e.g. on your laptop) and text summaries in `results/ncu_*.txt`.
 
-**Run profile.sh to fill:**
+**Measured** (one 4096³ launch; cuBLAS from a `sudo` run of profile.sh, full text in [ncu_cublas_nvfp4.txt](results/ncu_cublas_nvfp4.txt)):
 
 | Metric (section) | cuBLAS NVFP4 | ours (v3) | CUTLASS 79a |
 |---|---|---|---|
-| Duration (SpeedOfLight) | | | |
-| Compute (SM) Throughput % (SpeedOfLight) | | | |
-| Memory Throughput % (SpeedOfLight) | | | |
-| DRAM Throughput % (SpeedOfLight) | | | |
-| L2 Hit Rate % (MemoryWorkloadAnalysis) | | | |
-| Achieved Occupancy % (Occupancy) | | | |
-| Registers Per Thread (LaunchStats) | | | |
-| Top warp stall reason (WarpStateStats) | | | |
+| Kernel | `cutlass3x_sm120_bstensorop_..._128x128x256` | | |
+| Duration (SpeedOfLight) | 487 µs | to run | to run |
+| Compute (SM) Throughput % | 61.8 | | |
+| Tensor pipe cycles active % (ComputeWorkloadAnalysis) | **61.8** | | |
+| Memory Throughput % (here: L2) | 60.0 | | |
+| DRAM Throughput % | not exposed on GB10 | | |
+| L2 Hit Rate % | 89.9 | | |
+| Achieved / theoretical occupancy % | 20.8 / 25 | | |
+| Registers per thread · block size | 168 · 384 | | |
+| Top warp stalls (WarpStateStats, sampled) | sleeping 50.8k, math-pipe throttle 23.8k, wait 23.6k, long scoreboard 3.9k | | |
+
+The other two columns: `sudo SKIP_CUBLAS=1 lessons/13-cutlass-and-profiling/profile.sh` (the first run stopped after cuBLAS: this `ncu` writes `.ncu-repz` files, which the script now handles).
+
+What cuBLAS's column already shows:
+- **The counters agree with the stopwatch.** The tensor pipe is busy 61.8% of the time; section 2 timed cuBLAS at about 296 of 473 TFLOPS, 62%. Two independent measurements of the same thing.
+- **It's compute-side, not memory-bound.** 90% of loads hit L2, and no warp waits much on memory (long scoreboard is small). The kernel is limited by feeding the tensor pipe, not by DRAM.
+- **"Sleeping" is the top stall, and that's by design.** This is a warp-specialized CUTLASS kernel: producer warps load tiles with TMA and then sleep on a barrier until the consumer warps free a buffer. The second stall, *math pipe throttle*, is the one you want: warps waiting because the tensor core is busy.
+- **Occupancy is low on purpose:** 168 registers per thread and 88 KB of shared memory per block allow one 384-thread block per SM (25% theoretical). Big tiles, few warps, as the "How to read it" list below says.
 
 **How to read it:**
 - **Speed of Light** compares how busy the SMs are vs the memory system, as % of peak. A good FP4 GEMM is high on Compute and moderate on Memory. If Memory is the high one, tiles are being re-fetched (think swizzle, bigger tiles).
