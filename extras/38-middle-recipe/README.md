@@ -7,6 +7,7 @@ Lesson 38 built two 4-bit checkpoints of Qwen3.6-35B-A3B. Ours (attention in BF1
     OUT=models/qwen3.6-35b-a3b-mid-nvfp4 bash lessons/38-capstone/quantize_own.sh --recipe mid   # ~10 min, needs the BF16 model
     NOBENCH= bash lessons/38-capstone/run.sh mid-tp1                                              # score + speed, ~25 min
     python3 extras/38-middle-recipe/bytes_per_token.py                                            # the bytes model below
+    # section 5: the same with --recipe midlm, OUT=models/qwen3.6-35b-a3b-midlm-nvfp4, run.sh midlm-tp1
 
 ## 1. The recipe
 
@@ -20,7 +21,8 @@ All on one Spark, scored by lesson 38's harness against the BF16 original served
 |---|---|---|---|---|---|---|---|---|---|---|
 | Ours (lesson 38) | BF16 | BF16 | BF16 | 23.7 GB | 95.4 ± 1.8 | 84.1 ± 2.1 | **0.025** | **93.1%** | 39.6 | 462 |
 | **Middle (this extra)** | FP8 | BF16 | BF16 | 22.5 GB | 96.0 ± 1.7 | 84.0 ± 2.1 | 0.030 | 92.2% | 61.2 | **520** |
-| NVIDIA | FP8 | NVFP4 | FP8 | 22.0 GB | 96.0 ± 1.7 | 83.8 ± 2.1 | 0.041 | 90.3% | **77.8** | 493 |
+| NVIDIA | FP8 | NVFP4 | FP8 | 22.0 GB | 96.0 ± 1.7 | 83.8 ± 2.1 | 0.041 | 90.3% | 77.8 | 493 |
+| Middle + NVFP4 `lm_head` (section 5) | FP8 | NVFP4 | BF16 | 21.7 GB | 95.4 ± 1.8 | 84.1 ± 2.1 | 0.040 | 90.6% | **79.3** | 506 |
 
 1. **Quality lands in between, closer to ours.** Rounding attention to FP8 costs KL 0.005; NVIDIA's further choices (`lm_head` in 4 bits, FP8 KV cache) cost 0.011 more. The tasks still can't tell any of them apart.
 2. **Single-user speed is 1.5× ours** (61 vs 40 tok/s), but still below NVIDIA's.
@@ -43,6 +45,7 @@ For one user, a decode step is bandwidth-bound. It reads every attention weight,
 | Ours | 2.57 GB | 1.02 GB | 0.57 GB | **4.26 GB** | 16.4 ms | 25.2 ms | 1.54 |
 | Middle | 1.29 GB | 1.02 GB | 0.57 GB | **2.99 GB** | 11.4 ms | 16.3 ms | 1.42 |
 | NVIDIA | 1.34 GB | 0.29 GB | 0.62 GB | **2.37 GB** | 9.1 ms | 12.8 ms | 1.42 |
+| Middle + NVFP4 `lm_head` | 1.29 GB | 0.29 GB | 0.57 GB | **2.25 GB** | 8.6 ms | 12.6 ms | 1.46 |
 
 ([bytes_per_token.json](bytes_per_token.json))
 
@@ -54,4 +57,28 @@ For one user, a decode step is bandwidth-bound. It reads every attention weight,
 
 - **In a sparse MoE, the dense parts set the single-user speed.** The experts are 80% of the file but only 0.57 GB per token. Attention and `lm_head` are what every token reads in full, so they're also where precision costs the most speed.
 - **Measure the per-token bytes before blaming a kernel.** One division (bytes ÷ measured bandwidth) predicted all three checkpoints to within a constant factor, and showed that the "different kernel" story was wrong.
-- **The next recipe is obvious:** the middle recipe plus `lm_head` in NVFP4 (or FP8: 0.51 GB). Expect about NVIDIA's speed, with KL somewhere between 0.030 and 0.041. That says how much of NVIDIA's extra drift is `lm_head` and how much is the FP8 KV cache.
+- **The next recipe was obvious:** the middle recipe plus `lm_head` in NVFP4. Section 5 measures it.
+
+## 5. The last step: `lm_head` in NVFP4
+
+`recipe_midlm()` in [quantize_own.py](../../lessons/38-capstone/quantize_own.py) is the middle recipe plus one more rule: `lm_head` gets NVFP4 weights-only, blocks of 16 (`W4A16_NVFP4`), the exact format of NVIDIA's `lm_head`. ModelOpt enabled 20,731 weight quantizers, one more than the middle recipe. The file shrank by 0.73 GB (22.46 → 21.73 GB), exactly the bytes the table above predicted.
+
+| Step | Changed | KL vs BF16 | Top-1 agree | tok/s, 1 user |
+|---|---|---|---|---|
+| Ours | everything but the experts BF16 | 0.025 | 93.1% | 39.6 |
+| Middle | + attention FP8 | 0.030 (+0.005) | 92.2% | 61.2 |
+| Middle + NVFP4 `lm_head` | + `lm_head` NVFP4 | 0.040 (+0.010) | 90.6% | 79.3 |
+| NVIDIA | + FP8 KV cache | 0.041 (+0.001) | 90.3% | 77.8 |
+
+1. **Speed: NVIDIA's, as predicted.** 79.3 vs 77.8 tok/s for one user, 12.6 vs 12.8 ms per token. The bytes model (2.25 vs 2.37 GB per token) called it, and the efficiency stays at 1.4-1.5× the bound.
+2. **Quality: NVIDIA's too.** KL 0.040 vs 0.041. So nearly all of NVIDIA's extra drift over the middle recipe comes from the 4-bit `lm_head`, and the FP8 KV cache adds almost nothing at these short contexts (a few hundred tokens; at long contexts the KV cache would weigh more).
+3. **`lm_head` is the most expensive layer to round, per byte.** Attention FP8 saved 1.28 GB per token for +0.005 KL; `lm_head` NVFP4 saved 0.73 GB for +0.010, about 3.5× the drift per gigabyte saved. That makes sense: `lm_head` writes the logits directly, so its rounding errors land on the output distribution with no later layer to absorb them.
+4. **The tasks still can't tell any of them apart** (GSM8K 95.4 ± 1.8, MMLU 84.1 ± 2.1), and 32-user throughput stays in the same ~500 tok/s band (506).
+
+**So the summary of lesson 38's comparison:** you have rebuilt NVIDIA's recipe from its parts and measured what each part costs. You choose by what matters to you:
+
+- Speed first (chat, one user): middle + NVFP4 `lm_head`, or NVIDIA's own. They are the same thing.
+- Closest to the original while still fast: the middle recipe (KL 0.030, 61 tok/s).
+- Closest to the original at any speed: ours (KL 0.025, 40 tok/s).
+
+**Untested in-between:** `lm_head` in FP8 (0.51 GB, about 72 tok/s predicted by the bytes model). If FP8 rounds `lm_head` as gently as it rounds attention, it would keep most of the middle recipe's quality at about 90% of NVIDIA's speed.

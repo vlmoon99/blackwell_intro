@@ -31,6 +31,8 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 
 ## Changelog / how to resume
 
+2026-10-19 evening: extra 38-middle-recipe section 5 (`lm_head` NVFP4) measured: same speed and drift as NVIDIA's checkpoint.
+
 2026-10-19 afternoon: extra 38-middle-recipe measured and written up; lesson 38 section 3 corrected (Marlin is not the difference, the bytes are).
 
 ### 2026-10-19, written before a power cut
@@ -40,7 +42,7 @@ Done and pushed today:
 - Lesson 02-17 re-run results committed; every README re-numbered to them. Lesson 13 Nsight Compute table complete.
 - GLM-5.3-Flash weights deleted on both Sparks (not needed; the Sparks are cloud-only). Spark-1 disk: ~300 GB free.
 
-**Lesson 38 own-recipe quant, done (README section 3):** ours (experts NVFP4 W4A16, attention BF16) drifts 37% less from the BF16 original than NVIDIA's (KL 0.025 vs 0.041, top-1 93% vs 90%), same GSM8K/MMLU within noise, but half the single-user speed (39.6 vs 77.8 tok/s). Middle recipe done (extras/38-middle-recipe): attention FP8 → KL 0.030, 61.2 tok/s (1 user), 520 tok/s (32 users). The Marlin guess was wrong: vLLM uses Marlin for all three checkpoints, NVIDIA's included; the per-token weight bytes (attention + `lm_head`) explain the speed gap. Optional next: middle + `lm_head` NVFP4. The loader fix is `load_lean()` in quantize_own.py. The BF16 copy on Spark-1 was deleted afterwards (Spark-2 keeps it; rsync back over the link for `bf16-tp2`).
+**Lesson 38 own-recipe quant, done (README section 3):** ours (experts NVFP4 W4A16, attention BF16) drifts 37% less from the BF16 original than NVIDIA's (KL 0.025 vs 0.041, top-1 93% vs 90%), same GSM8K/MMLU within noise, but half the single-user speed (39.6 vs 77.8 tok/s). Middle recipe done (extras/38-middle-recipe): attention FP8 → KL 0.030, 61.2 tok/s (1 user), 520 tok/s (32 users). The Marlin guess was wrong: vLLM uses Marlin for all three checkpoints, NVIDIA's included; the per-token weight bytes (attention + `lm_head`) explain the speed gap. Middle + `lm_head` NVFP4 done (extras/38-middle-recipe section 5): 79.3 tok/s, KL 0.040 = NVIDIA's speed and drift; the 4-bit `lm_head` is NVIDIA's extra drift, FP8 KV adds ~0. Optional next: `lm_head` FP8 (~72 tok/s predicted). The loader fix is `load_lean()` in quantize_own.py. The BF16 copy on Spark-1 was deleted afterwards (Spark-2 keeps it; rsync back over the link for `bf16-tp2`).
 
 **Lesson 20 E, done:** `norm: 2` is the trigger (KL 2.10). The same recipe with the default `norm: 3` gives KL 0.060 (baseline 0.064). Why squared error breaks inside llm-compressor's search is still open (optional).
 

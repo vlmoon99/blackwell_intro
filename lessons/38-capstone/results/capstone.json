@@ -62,5 +62,16 @@
     "tok/s 32 users": 520.2820491210291,
     "GSM8K vs 8B (paired)": "+2.2 \u00b1 2.0",
     "MMLU vs 8B (paired)": "+13.9 \u00b1 2.5"
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4 + FP8 attention + NVFP4 lm_head (extra)",
+    "setup": "1 Spark",
+    "weights GB": 21.73,
+    "GSM8K": "95.4 \u00b1 1.8",
+    "MMLU": "84.1 \u00b1 2.1",
+    "tok/s 1 user": 79.27620227928489,
+    "tok/s 32 users": 505.53613011034383,
+    "GSM8K vs 8B (paired)": "+1.6 \u00b1 1.9",
+    "MMLU vs 8B (paired)": "+13.9 \u00b1 2.5"
   }
 ]

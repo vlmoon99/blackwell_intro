@@ -18,9 +18,11 @@ from common.gb10 import READ_GBS  # noqa: E402
 HF = pathlib.Path.home() / ".cache/huggingface/hub"
 CKPT = {"own-tp1": ROOT / "models/qwen3.6-35b-a3b-own-nvfp4",
         "mid-tp1": ROOT / "models/qwen3.6-35b-a3b-mid-nvfp4",
+        "midlm-tp1": ROOT / "models/qwen3.6-35b-a3b-midlm-nvfp4",
         "moe-tp1": next(iter(sorted(HF.glob("models--nvidia--Qwen3.6-35B-A3B-NVFP4/snapshots/*"))), None)}
 SPEED = {"own-tp1": ROOT / "lessons/38-capstone/results/raw/own-tp1.json",
          "mid-tp1": ROOT / "lessons/38-capstone/results/raw/mid-tp1.json",
+         "midlm-tp1": ROOT / "lessons/38-capstone/results/raw/midlm-tp1.json",
          "moe-tp1": ROOT / "lessons/36-parallel-inference/results/raw/moe-tp1.json"}
 ACTIVE = 8 / 256   # routed experts used per token (num_experts_per_tok / num_experts)
 
