@@ -33,7 +33,7 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 
 2026-10-18/19, overnight on both Sparks. Lessons 20-24 and 27 are committed. Lessons 25, 26 and 28-34 are written and their scripts pass smoke tests; their READMEs have `RUN_PENDING` markers until the full runs finish.
 - If interrupted: a lesson without a commit in `git log` is not finished. Its README lists the exact command to run; re-run it on an idle GPU, fill the `RUN_PENDING` spots, commit.
-- Open from lesson 20: `own-imatrix-a16` loads in vLLM but is broken; `check_checkpoint.py` decides whether the file or vLLM's Marlin FP4 path is at fault.
+- Open from lesson 20: `own-imatrix-a16` (llm-compressor `imatrix_mse`, weights-only NVFP4, `norm: 2`) is a broken *file* (KL 2.1 with our own dequantization; every layer's overall error looks normal). Root cause not confirmed; see lesson 20 section E.
 
 ## Planned
 

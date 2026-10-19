@@ -117,7 +117,14 @@ To explain the gap, [activations.py](activations.py) adds activation quantizatio
 - q/k/v and gate/up share one global scale, as vLLM's fused layers need;
 - `config.json` differs from the working one only in the observer's name, and listing the layers by name or as `Linear` makes no difference.
 
-Next check, queued: [check_checkpoint.py](check_checkpoint.py) loads the stored FP4 values and scales with *our* dequantization into the plain PyTorch model and measures the exact KL. If it comes out near the simulation (≈0.045), the file is fine and vLLM's weights-only FP4 (Marlin) path is at fault; if not, the file is. Result: pending.
+Then [check_checkpoint.py](check_checkpoint.py) took vLLM out of the picture: it loads the stored FP4 values and scales with *our* dequantization (lesson 15's format) into the plain PyTorch model and measures the exact KL ([checkpoint_check.md](results/checkpoint_check.md)):
+
+| Checkpoint, dequantized by us | KL check |
+|---|---|
+| llmc-nvfp4a16 (lesson 18, scale = max ÷ 6) | 0.064 |
+| own-imatrix-a16 | **2.10** |
+
+**The file is broken; vLLM is innocent.** The working checkpoint reproduces the simulation (0.065) and vLLM (0.0655) exactly, so the check itself is sound. Yet every layer of the broken one has a normal *overall* error (9.3-11.5%). The only way both are true is that the error sits in the wrong *place*: on the input channels with large activations, the ones that matter most. That's what an importance-weighted search would do if the weights were applied the wrong way round. **Root cause not confirmed**: the next step is to compute each layer's error weighted by E[x²] for both checkpoints, or to re-run with `observer_kwargs: {strict: true}` and the default `norm: 3` to see which setting breaks it.
 
 The general lesson stands either way: **"it loads" is not "it works"**. Score every checkpoint before you trust it; the harness caught this in the first 30 seconds of its KL measurement.
 

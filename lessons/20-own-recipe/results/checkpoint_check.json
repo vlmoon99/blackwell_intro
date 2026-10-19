@@ -1,0 +1,12 @@
+[
+  {
+    "checkpoint": "models/qwen3-8b-nvfp4a16",
+    "KL select": 0.0753624215722084,
+    "KL check": 0.06376741081476212
+  },
+  {
+    "checkpoint": "models/qwen3-8b-own-imatrix-a16",
+    "KL select": 2.2524609565734863,
+    "KL check": 2.10212904214859
+  }
+]
