@@ -45,8 +45,34 @@ Same model, one Spark vs two ([tp_kl.md](results/tp_kl.md)): over 16,368 positio
 4. **The 8B scores 70.2 MMLU here and 71.1 in lesson 19:** 46 questions have no answer letter among the API's top 20 tokens (the API's limit) and count as wrong; lesson 19 looked at the top 100. Same model, same questions: the scoring rule moved it by a point. Compare models only under one rule, as this table does.
 5. **One scoring bug, caught by a sanity check.** The first run gave the 8B 29% on MMLU (chance is 25%). The top-20 list contains both `"A"` and `" A"`, and our scorer kept whichever came last (the lower logprob). An impossible-looking number is a bug until proven otherwise; [eval_api.py](eval_api.py) now keeps the higher of the two.
 
+## 3. Our own recipe vs NVIDIA's, measured against the original
+
+Lesson 20's lesson at 35B scale: the experts hold almost all the bytes, the attention layers see every token. So our recipe ([quantize_own.py](quantize_own.py), ModelOpt): **experts and shared experts NVFP4 weights-only, everything else (attention, linear attention, router, vision, `lm_head`) left in BF16**, KV cache BF16. NVIDIA's keeps attention in FP8 and quantizes `lm_head` too.
+
+    bash lessons/38-capstone/quantize_own.sh                       # on the Spark with the BF16 model (~10 min)
+    NOBENCH= bash lessons/38-capstone/run.sh own-tp1 bf16-tp2      # score + speed, ours and the original
+
+The original BF16 model (72 GB) is served across both Sparks (TP=2): it is the reference that both 4-bit checkpoints are measured against, the KL that section 2 could not compute.
+
+| Model | Setup | Weights | GSM8K | MMLU | KL vs BF16 | Top-1 agree | tok/s, 1 user | tok/s, 32 users |
+|---|---|---|---|---|---|---|---|---|
+| BF16 original | 2 Sparks, TP=2 | 71.9 GB | 95.6 ± 1.8 | 84.5 ± 2.1 | 0 | 100% | 50.4 | 436 |
+| NVFP4 (NVIDIA) | 1 Spark | 22.0 GB | 96.0 ± 1.7 | 83.8 ± 2.1 | 0.041 | 90.3% | **77.8** | **493** |
+| **NVFP4 (ours)** | 1 Spark | 23.7 GB | 95.4 ± 1.8 | 84.1 ± 2.1 | **0.025** | **93.1%** | 39.6 | 462 |
+
+Tables: [capstone.md](results/capstone.md), [vs_bf16_kl.md](results/vs_bf16_kl.md), quantization stats: [quant_own.json](results/quant_own.json).
+
+### What you're seeing
+
+1. **Ours drifts 37% less from the original** (KL 0.025 vs 0.041, top-1 agreement 93% vs 90%), for 1.7 GB more. Keeping attention in BF16 is exactly what lesson 20 predicted: the layers every token passes through are the expensive ones to round.
+2. **The tasks can't tell the three apart.** GSM8K and MMLU differ by less than their ±2 points of noise, BF16 included. On a strong model, task accuracy is a blunt instrument; KL sees the difference (lesson 19).
+3. **But ours is half as fast for one user** (39.6 vs 77.8 tok/s). Both checkpoints store the routed experts the same way (NVFP4 weights-only, `W4A16_NVFP4`), so the experts' bytes are not the difference. Two others are: our attention and linear-attention weights are BF16, 2× the bytes of NVIDIA's FP8, read for every token (and NVIDIA's KV cache is FP8 too); and vLLM picked a different kernel. For ours it logs *"weight-only FP4 compression will be used leveraging the Marlin kernel"*; for NVIDIA's checkpoint, which describes each layer separately (`MIXED_PRECISION` in `hf_quant_config.json`), it doesn't. How much each of the two contributes is not measured yet. At 32 users the gap is small (462 vs 493): there the work is compute-bound and shared across the batch.
+4. **The BF16 original on two Sparks is slower than 4-bit on one** (50 vs 78 tok/s for one user): 4-bit needs 4× fewer bytes per token, more than two machines' bandwidth makes up for (lesson 36's TP=2 gain was 1.4×).
+5. **Practical choice:** NVIDIA's checkpoint for speed (chat, one user at a time), ours when output must stay closest to the original (evaluation, distillation targets, long agent runs where small drifts compound). A middle recipe, attention in FP8 like NVIDIA and `lm_head` in BF16, is the next experiment.
+
+**Getting it to load at all** took a detour worth knowing: `from_pretrained` needed about twice the model's 67 GiB on GB10's shared memory, and `earlyoom` killed it at 59%. The checkpoint already stores the experts stacked the way the model holds them, so `load_lean()` builds the model on the GPU once and copies tensors in one by one: 32 s, 65 GiB, no spike. And ModelOpt needs `experts_implementation="eager"`, or it silently leaves all 256 experts in BF16 (the script asserts 20,600 per-expert quantizers).
+
 ## Go deeper
 
-- **Our own recipe for this model** is the obvious next step: lesson 20's sensitivity scan per expert and per layer type, then llm-compressor with FP8 for the sensitive groups. It needs the BF16 checkpoint (~70 GB) on the machine that quantizes it and ~2× that in free disk, more than the first Spark has left in this setup. The second Spark has the disk.
+- **A middle recipe:** attention in FP8 (NVIDIA's choice, half the bytes of ours) with `lm_head` and the router in BF16. Expect KL between 0.025 and 0.041 and most of NVIDIA's single-user speed. Lesson 20's per-layer sensitivity scan would say which attention layers can go to FP8 first.
 - **A model that needs both Sparks:** 2 × 128 GB holds ~120 B parameters in NVFP4 with room for a KV cache. Lesson 36's finding says to start with PP=2 there (one activation transfer per token per stage boundary), and to expect throughput, not single-user speed, from the second Spark.
-- **Quality without a BF16 reference:** we compared the MoE with a *different* model on tasks, and with *itself* across one vs two Sparks. KL against its own BF16 weights (lesson 19's main metric) would need that 70 GB checkpoint served once, a job where two Sparks are exactly what you need.

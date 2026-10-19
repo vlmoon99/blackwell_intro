@@ -9,6 +9,17 @@
     "tok/s 32 users": 409.1088377369072
   },
   {
+    "model": "Qwen3.6-35B-A3B BF16 (original)",
+    "setup": "2 Sparks, TP=2",
+    "weights GB": 71.9,
+    "GSM8K": "95.6 \u00b1 1.8",
+    "MMLU": "84.5 \u00b1 2.1",
+    "tok/s 1 user": 50.40892204852297,
+    "tok/s 32 users": 435.5134366059443,
+    "GSM8K vs 8B (paired)": "+1.8 \u00b1 1.9",
+    "MMLU vs 8B (paired)": "+14.3 \u00b1 2.5"
+  },
+  {
     "model": "Qwen3.6-35B-A3B NVFP4 (NVIDIA)",
     "setup": "1 Spark",
     "weights GB": 22.0,
@@ -28,6 +39,17 @@
     "tok/s 1 user": 109.01453712058836,
     "tok/s 32 users": 754.9253360457913,
     "GSM8K vs 8B (paired)": "+2.4 \u00b1 2.0",
+    "MMLU vs 8B (paired)": "+13.9 \u00b1 2.5"
+  },
+  {
+    "model": "Qwen3.6-35B-A3B NVFP4 (ours)",
+    "setup": "1 Spark",
+    "weights GB": 23.74,
+    "GSM8K": "95.4 \u00b1 1.8",
+    "MMLU": "84.1 \u00b1 2.1",
+    "tok/s 1 user": 39.57320083769966,
+    "tok/s 32 users": 462.19404595641646,
+    "GSM8K vs 8B (paired)": "+1.6 \u00b1 2.0",
     "MMLU vs 8B (paired)": "+13.9 \u00b1 2.5"
   }
 ]

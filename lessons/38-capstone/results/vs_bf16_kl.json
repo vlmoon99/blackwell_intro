@@ -1,0 +1,16 @@
+[
+  {
+    "compared with BF16": "Qwen3.6-35B-A3B NVFP4 (NVIDIA), 1 Spark",
+    "positions": 16368,
+    "KL mean": 0.040750571647339084,
+    "KL p99": 0.41504011809073005,
+    "top-1 agree": "90.26%"
+  },
+  {
+    "compared with BF16": "Qwen3.6-35B-A3B NVFP4 (ours), 1 Spark",
+    "positions": 16368,
+    "KL mean": 0.025490319016593863,
+    "KL p99": 0.3023825771449187,
+    "top-1 agree": "93.08%"
+  }
+]

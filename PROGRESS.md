@@ -25,7 +25,7 @@ The full list with titles is in [README.md](README.md); the reasoning behind it 
 ## Open items
 
 - [x] **Two-Spark NCCL start-up failures** (lessons 35-38): fixed 2026-10-19. Spark-1 lacked `kho=off` (`nvidia-spark-grub-kho`); after install + reboot, MoE TP=2, MoE PP=2 and large-GPT DDP all started first try and are measured.
-- [ ] **Own-recipe quant of the 35B MoE** (lesson 38): loading fixed, quantize + evaluate next, see Changelog.
+- [x] **Own-recipe quant of the 35B MoE** (lesson 38): done, section 3.
 - [x] **Lesson 20's `own-imatrix-a16`**: `norm: 2` in llm-compressor's imatrix_mse is the trigger; `norm: 3` works (KL 0.060).
 
 
@@ -36,11 +36,7 @@ Done and pushed today:
 - Lesson 02-17 re-run results committed; every README re-numbered to them. Lesson 13 Nsight Compute table complete.
 - GLM-5.3-Flash weights deleted on both Sparks (not needed; the Sparks are cloud-only). Spark-1 disk: ~300 GB free.
 
-**In progress, lesson 38 own-recipe quant of Qwen3.6-35B-A3B** (`lessons/38-capstone/quantize_own.sh`):
-- BF16 `Qwen/Qwen3.6-35B-A3B` (72 GB) is in the HF cache on **both** Sparks (complete, 26 shards).
-- `quantize_own.py` now loads with `experts_implementation="eager"` (otherwise ModelOpt silently skips the 256 fused experts) and asserts the per-expert weight quantizers exist.
-- **Quantized (2026-10-19):** `models/qwen3.6-35b-a3b-own-nvfp4` on Spark-2 (23.7 GB, 20,600 per-expert weight quantizers, load 32 s, calibrate 6 min, export 2.5 min; stats in results/quant_own.json). Loader fix: `load_lean()` (from_pretrained needed ~2x memory and was killed by earlyoom). Copied to Spark-1 `models/`; vLLM loads it (`modelopt_fp4`, Marlin weight-only FP4 kernel, 22.2 GiB). Evaluation started 2026-10-19 09:03 UTC: `NOBENCH= bash lessons/38-capstone/run.sh own-tp1 bf16-tp2` (finished configs are skipped on re-run, since results/raw/<label>.json marks them done).
-- Once it exists (`models/qwen3.6-35b-a3b-own-nvfp4`, built on Spark-2, rsync it to Spark-1's `models/`): `NOBENCH= bash lessons/38-capstone/run.sh bf16-tp2 own-tp1` on Spark-1, then `uv run -q lessons/38-capstone/report.py`. serve2.sh and report.py already know `bf16` and `own`; the report adds a "drift from BF16" KL table for NVIDIA's NVFP4 and ours. Then write README section 3 and remove BF16 from Spark-1 (`~/.cache/huggingface/hub/models--Qwen--Qwen3.6-35B-A3B`) to free 72 GB.
+**Lesson 38 own-recipe quant, done (README section 3):** ours (experts NVFP4 W4A16, attention BF16) drifts 37% less from the BF16 original than NVIDIA's (KL 0.025 vs 0.041, top-1 93% vs 90%), same GSM8K/MMLU within noise, but half the single-user speed (39.6 vs 77.8 tok/s; BF16 attention bytes + vLLM picks the Marlin kernel for our single-algo checkpoint, not for NVIDIA's MIXED_PRECISION one; split not measured). Optional next: a middle recipe (attention FP8) and exporting ours as MIXED_PRECISION to see if vLLM then avoids Marlin. The loader fix is `load_lean()` in quantize_own.py. The BF16 copy on Spark-1 was deleted afterwards (Spark-2 keeps it; rsync back over the link for `bf16-tp2`).
 
 **Lesson 20 E, done:** `norm: 2` is the trigger (KL 2.10). The same recipe with the default `norm: 3` gives KL 0.060 (baseline 0.064). Why squared error breaks inside llm-compressor's search is still open (optional).
 
