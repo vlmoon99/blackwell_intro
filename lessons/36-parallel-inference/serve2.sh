@@ -21,7 +21,9 @@ DOCKER="docker run -d --gpus all --network host --ipc host --device /dev/infinib
   -e NCCL_IB_DISABLE=0 -e NCCL_IB_HCA=rocep1s0f1,roceP2p1s0f1 -e NCCL_SOCKET_IFNAME=enp1s0f1np1 -e NCCL_DMABUF_ENABLE=0 \
   -e GLOO_SOCKET_IFNAME=enp1s0f1np1 -e VLLM_HOST_IP"
 
-declare -A MODEL=( [8b]=Qwen/Qwen3-8B [moe]=nvidia/Qwen3.6-35B-A3B-NVFP4 )
+# bf16 and own: lesson 38 (the original weights, ~67 GiB, and our own NVFP4 export, which lives in the repo's models/)
+declare -A MODEL=( [8b]=Qwen/Qwen3-8B [moe]=nvidia/Qwen3.6-35B-A3B-NVFP4 [bf16]=Qwen/Qwen3.6-35B-A3B
+                   [own]=/work/models/qwen3.6-35b-a3b-own-nvfp4 )
 
 # NCCL_DMABUF_ENABLE=0 and the pause after each stop: right after a previous NCCL process exits, registering
 # memory with the RDMA device via DMA-BUF can fail ("ibv_reg_mr_iova2 ... Cannot allocate memory", lesson 35).

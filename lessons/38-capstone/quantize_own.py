@@ -31,7 +31,7 @@ def recipe():
     """W4A16_NVFP4 (NVFP4 weights, blocks of 16, BF16 activations: what NVIDIA uses for the experts), then switch
     the attention layers back off. quant_cfg is an ordered list of rules; later rules override earlier ones."""
     cfg = copy.deepcopy(mtq.W4A16_NVFP4_CFG)
-    for pattern in ("*self_attn*", "*linear_attn*", "*visual*", "*lm_head*"):
+    for pattern in ("*self_attn*", "*linear_attn*", "*visual*", "*lm_head*", "*mlp.gate*", "*shared_expert_gate*", "*mtp*"):
         cfg["quant_cfg"].append({"quantizer_name": pattern, "enable": False})
     return cfg
 
@@ -57,8 +57,14 @@ def main():
     t0 = time.time()
     tok = AutoTokenizer.from_pretrained(BASE)
     tok.pad_token = tok.pad_token or tok.eos_token
-    model = AutoModelForImageTextToText.from_pretrained(BASE, dtype=torch.bfloat16, device_map="cuda").eval()
+    # experts_implementation="eager": the 256 experts live in two 3-D tensors per layer, and ModelOpt can only
+    # quantize them per expert when the forward calls F.linear once per expert (the eager path). The faster
+    # grouped_mm path would run fine and silently leave every expert in BF16.
+    model = AutoModelForImageTextToText.from_pretrained(BASE, dtype=torch.bfloat16, device_map="cuda",
+                                                        experts_implementation="eager").eval()
     t_load = time.time() - t0
+    print(f"loaded in {t_load:.0f}s: {torch.cuda.memory_allocated() / 2**30:.1f} GiB allocated, "
+          f"{torch.cuda.memory_reserved() / 2**30:.1f} GiB reserved", flush=True)
     batches = list(calib_batches(tok, args.calib_size, args.seq_len, args.batch_size))
 
     def forward_loop(m):
@@ -70,7 +76,11 @@ def main():
     t0 = time.time()
     model = mtq.quantize(model, recipe(), forward_loop)
     t_q = time.time() - t0
-    enabled = sum(1 for n, q in model.named_modules() if n.endswith("weight_quantizer") and q.is_enabled)
+    from modelopt.torch.quantization.nn import TensorQuantizer
+    enabled = sum(1 for n, q in model.named_modules()
+                  if "weight_quantizer" in n and isinstance(q, TensorQuantizer) and q.is_enabled)
+    print("weight quantizers enabled:", enabled, flush=True)
+    assert enabled > 40 * 256, "experts were not quantized (expected one weight quantizer per expert)"
     mtq.print_quant_summary(model) if hasattr(mtq, "print_quant_summary") else None
 
     msg = [{"role": "user", "content": "In one sentence, what is a mixture-of-experts model?"}]

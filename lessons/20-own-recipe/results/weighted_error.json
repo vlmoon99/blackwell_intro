@@ -1,0 +1,16 @@
+[
+  {
+    "checkpoint": "models/qwen3-8b-nvfp4a16",
+    "plain rel. error (mean)": 0.008981709723316487,
+    "E[x\u00b2]-weighted rel. error (mean)": 0.00882458054328463,
+    "weighted (max)": 0.018004875630140305,
+    "layer with max": "model.layers.4.mlp.up_proj"
+  },
+  {
+    "checkpoint": "models/qwen3-8b-own-imatrix-a16",
+    "plain rel. error (mean)": 0.009142892941507318,
+    "E[x\u00b2]-weighted rel. error (mean)": 0.00957534631685583,
+    "weighted (max)": 0.0828869417309761,
+    "layer with max": "model.layers.1.mlp.gate_proj"
+  }
+]

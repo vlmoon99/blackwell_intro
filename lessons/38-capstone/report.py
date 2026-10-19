@@ -13,8 +13,22 @@ SPEED = ROOT / "lessons/36-parallel-inference/results/raw"
 sys.path.insert(0, str(ROOT))
 from common.bench import save_table  # noqa: E402
 
-NAME = {"8b-tp1": ("Qwen3-8B BF16", "1 Spark", 16.4), "moe-tp1": ("Qwen3.6-35B-A3B NVFP4", "1 Spark", 22.0),
-        "moe-tp2": ("Qwen3.6-35B-A3B NVFP4", "2 Sparks, TP=2", 22.0)}
+OWN = RES / "quant_own.json"
+own_gb = json.loads(OWN.read_text())["size_GB"] if OWN.exists() else None
+NAME = {"8b-tp1": ("Qwen3-8B BF16", "1 Spark", 16.4),
+        "bf16-tp2": ("Qwen3.6-35B-A3B BF16 (original)", "2 Sparks, TP=2", 71.9),
+        "moe-tp1": ("Qwen3.6-35B-A3B NVFP4 (NVIDIA)", "1 Spark", 22.0),
+        "moe-tp2": ("Qwen3.6-35B-A3B NVFP4 (NVIDIA)", "2 Sparks, TP=2", 22.0),
+        "own-tp1": ("Qwen3.6-35B-A3B NVFP4 (ours)", "1 Spark", own_gb)}
+
+
+def speed(k):
+    """Lesson 25's benchmark for this config: our own run if we made one, else lesson 36's."""
+    for d in (RAW, SPEED):
+        f = d / f"{k}.json"
+        if f.exists() and "rounds" in (j := json.loads(f.read_text())):
+            return j
+    return None
 q = {k: json.loads((RAW / f"{k}.quality.json").read_text()) for k in NAME if (RAW / f"{k}.quality.json").exists()}
 
 
@@ -33,7 +47,7 @@ for k, (name, setup, gb) in NAME.items():
     if k not in q:
         continue
     r = q[k]
-    sp = json.loads((SPEED / f"{k}.json").read_text()) if (SPEED / f"{k}.json").exists() else None
+    sp = speed(k)
     by_u = {x["users"]: x for x in sp["rounds"]} if sp else {}
     row = {"model": name, "setup": setup, "weights GB": gb,
            "GSM8K": f"{100 * r['gsm8k']['accuracy']:.1f} ± {100 * ci(r['gsm8k']['accuracy'], r['gsm8k']['n']):.1f}",
@@ -46,10 +60,10 @@ for k, (name, setup, gb) in NAME.items():
     rows.append(row)
 save_table(rows, RES / "capstone", "Capstone: the biggest model, one Spark vs two, vs the 8B in BF16", floatfmt=".1f")
 
-# KL(one Spark || two Sparks) for the same NVFP4 model, over the top-20 tokens of the one-Spark run
-LP = {k: HERE / "build" / f"{k}.logprobs.json" for k in ("moe-tp1", "moe-tp2")}
-if all(p.exists() for p in LP.values()):
-    a, b = (json.loads(LP[k].read_text())["top20"] for k in ("moe-tp1", "moe-tp2"))
+# KL(P || Q) over P's top-20 tokens at every position of 16 x 1,024 wikitext tokens (eval_api.py's logprobs);
+# tokens missing from Q's top 20 get Q's 20th logprob, so the KL is a slight underestimate.
+def kl(ref, other):
+    a, b = (json.loads((HERE / "build" / f"{k}.logprobs.json").read_text())["top20"] for k in (ref, other))
     kls, agree, n = [], 0, 0
     for sa, sb in zip(a, b):
         for pa, pb in zip(sa[1:], sb[1:]):
@@ -58,6 +72,16 @@ if all(p.exists() for p in LP.values()):
             agree += max(pa, key=pa.get) == max(pb, key=pb.get)
             n += 1
     kls.sort()
-    save_table([{"positions": n, "KL mean": statistics.mean(kls), "KL p99": kls[int(0.99 * n)],
-                 "top-1 agree": f"{100 * agree / n:.2f}%"}], RES / "tp_kl",
+    return {"positions": n, "KL mean": statistics.mean(kls), "KL p99": kls[int(0.99 * n)],
+            "top-1 agree": f"{100 * agree / n:.2f}%"}
+
+
+have = {p.name.split(".")[0] for p in (HERE / "build").glob("*.logprobs.json")}
+if {"moe-tp1", "moe-tp2"} <= have:
+    save_table([kl("moe-tp1", "moe-tp2")], RES / "tp_kl",
                "Same NVFP4 model on one Spark vs two (TP=2): KL over the top 20 tokens", floatfmt=".5f")
+rows = [{"compared with BF16": NAME[k][0] + ", " + NAME[k][1], **kl("bf16-tp2", k)}
+        for k in ("moe-tp1", "own-tp1") if {"bf16-tp2", k} <= have]
+if rows:
+    save_table(rows, RES / "vs_bf16_kl", "How far each 4-bit checkpoint drifts from the original BF16 weights "
+               "(KL(BF16 || NVFP4), top 20 tokens)", floatfmt=".5f")

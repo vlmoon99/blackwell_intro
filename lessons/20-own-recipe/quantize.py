@@ -4,6 +4,7 @@ Runs inside the bi-llmc image from lesson 18 (see quantize.sh):
     python3 lessons/20-own-recipe/quantize.py imatrix      # NVFP4 W4A4, block scales by importance-weighted search
     python3 lessons/20-own-recipe/quantize.py mixed        # the same, plus FP8 for the groups in fp8_groups.json
     python3 lessons/20-own-recipe/quantize.py imatrix-a16  # weights-only NVFP4 with the same search (experiment D)
+    python3 lessons/20-own-recipe/quantize.py imatrix-a16-norm3  # the same with llm-compressor's default norm (E)
 
 Lesson 18's `nvfp4` is the baseline: same format, scale = amax / 6 ("minmax").
 """
@@ -47,11 +48,12 @@ def main(name: str):
     # Exact module names as targets: no regex overlaps, every linear in exactly one group.
     fp4_names = [n for n in linears if n not in fp8]
     # imatrix-a16: weights-only NVFP4 (activations stay BF16), to isolate the weight recipe (experiment D)
-    fp4 = preset_name_to_scheme("NVFP4A16" if name.endswith("a16") else "NVFP4", targets=fp4_names)
+    a16 = "a16" in name
+    fp4 = preset_name_to_scheme("NVFP4A16" if a16 else "NVFP4", targets=fp4_names)
     # Step 1, experiment B: search each block's scale for the smallest error weighted by E[x^2] of its input
     # channels. llm-compressor collects E[x^2] during calibration ("imatrix", the name comes from llama.cpp).
     fp4.weights.observer = "imatrix_mse"
-    if name.endswith("a16"):
+    if name == "imatrix-a16":
         fp4.weights.observer_kwargs = {"norm": 2.0}   # squared error, as in step 1 (the default norm is 3)
     groups = {"nvfp4_imatrix": fp4}
     if fp8:
@@ -68,7 +70,8 @@ def main(name: str):
     tok.save_pretrained(out)
     size = sum(f.stat().st_size for f in out.glob("*.safetensors")) / 1e9
     report = {"name": f"own-{name}", "checkpoint": str(out.relative_to(ROOT)), "nvfp4 linears": len(fp4_names),
-              "fp8 linears": len(fp8), "weight observer (nvfp4)": "imatrix_mse", "activations": "BF16" if name.endswith("a16") else "NVFP4", "quantize s": round(t_q, 1),
+              "fp8 linears": len(fp8), "weight observer (nvfp4)": "imatrix_mse", "activations": "BF16" if a16 else "NVFP4",
+              "observer kwargs": dict(fp4.weights.observer_kwargs or {}), "quantize s": round(t_q, 1),
               "size on disk GB": round(size, 2)}
     RES.mkdir(exist_ok=True)
     (RES / f"quant_own-{name}.json").write_text(json.dumps(report, indent=2))
