@@ -1,0 +1,48 @@
+{
+ "label": "vllm-fp8",
+ "model": "Qwen/Qwen3-8B-FP8",
+ "engine": "vllm",
+ "format": "fp8",
+ "startup s": 211,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 52.95119999937015,
+   "ITL ms (median)": 43.3317300012277,
+   "ITL ms (p99)": 45.80383299980895,
+   "per-user tok/s": 23.018123199970407,
+   "total tok/s": 22.998218692469933,
+   "wall s": 11.13129688099798
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 101.09895350069564,
+   "ITL ms (median)": 43.359375500585884,
+   "ITL ms (p99)": 47.519469997496344,
+   "per-user tok/s": 22.982659397835214,
+   "total tok/s": 182.2360047609209,
+   "wall s": 11.238174381000135
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 182.15194050026184,
+   "ITL ms (median)": 44.42207150168542,
+   "ITL ms (p99)": 49.03009299960104,
+   "per-user tok/s": 22.49029466127913,
+   "total tok/s": 710.8750760259671,
+   "wall s": 11.523825038002542
+  }
+ ]
+}

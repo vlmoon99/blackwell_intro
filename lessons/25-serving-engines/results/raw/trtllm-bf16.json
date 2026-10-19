@@ -1,0 +1,48 @@
+{
+ "label": "trtllm-bf16",
+ "model": "Qwen/Qwen3-8B",
+ "engine": "trtllm",
+ "format": "bf16",
+ "startup s": 141,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 90.08471400011331,
+   "ITL ms (median)": 71.96105999901192,
+   "ITL ms (p99)": 75.02206099889008,
+   "per-user tok/s": 13.831301432184613,
+   "total tok/s": 13.817848483353378,
+   "wall s": 18.52676270899974
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 184.03233299977728,
+   "ITL ms (median)": 69.09126800019294,
+   "ITL ms (p99)": 71.71108900001855,
+   "per-user tok/s": 14.450412963011724,
+   "total tok/s": 114.63051480788926,
+   "wall s": 17.866097901001922
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 229.76577950066712,
+   "ITL ms (median)": 76.59295700068469,
+   "ITL ms (p99)": 80.94930999868666,
+   "per-user tok/s": 13.041560048182433,
+   "total tok/s": 414.0009365399885,
+   "wall s": 19.78739485099868
+  }
+ ]
+}

@@ -1,0 +1,48 @@
+{
+ "label": "sglang-nvfp4",
+ "model": "nvidia/Qwen3-8B-NVFP4",
+ "engine": "sglang",
+ "format": "nvfp4",
+ "startup s": 172,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 38.382687998819165,
+   "ITL ms (median)": 28.069427000446012,
+   "ITL ms (p99)": 29.939213996840408,
+   "per-user tok/s": 35.576459063842,
+   "total tok/s": 35.52333632861652,
+   "wall s": 7.206530310999369
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 120.52297949958302,
+   "ITL ms (median)": 26.999675001206924,
+   "ITL ms (p99)": 29.094715999235632,
+   "per-user tok/s": 36.99845025104895,
+   "total tok/s": 291.9887265666829,
+   "wall s": 7.013969423001981
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 86.98718049890886,
+   "ITL ms (median)": 31.706495999969775,
+   "ITL ms (p99)": 35.12811900145607,
+   "per-user tok/s": 31.268059478464604,
+   "total tok/s": 993.43045025336,
+   "wall s": 8.246173647999967
+  }
+ ]
+}

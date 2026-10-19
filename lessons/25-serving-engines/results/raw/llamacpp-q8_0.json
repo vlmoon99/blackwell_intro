@@ -1,0 +1,48 @@
+{
+ "label": "llamacpp-q8_0",
+ "model": "/hf/hub/models--Qwen--Qwen3-8B-GGUF/snapshots/7c41481f57cb95916b40956ab2f0b139b296d974/Qwen3-8B-Q8_0.gguf",
+ "engine": "llamacpp",
+ "format": "q8_0",
+ "startup s": 26,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 1066.7624969973986,
+   "ITL ms (median)": 37.50144500008901,
+   "ITL ms (p99)": 39.93487499974435,
+   "per-user tok/s": 26.56885577122631,
+   "total tok/s": 24.004651139703917,
+   "wall s": 10.664599894000276
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 822.8493834994879,
+   "ITL ms (median)": 47.174226499919314,
+   "ITL ms (p99)": 51.133264001691714,
+   "per-user tok/s": 20.570250600604517,
+   "total tok/s": 154.40977914142195,
+   "wall s": 13.263408647999313
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 2459.6024149996083,
+   "ITL ms (median)": 76.25658000142721,
+   "ITL ms (p99)": 768.5553400006029,
+   "per-user tok/s": 10.065785759374766,
+   "total tok/s": 292.51394875520464,
+   "wall s": 28.00550207899869
+  }
+ ]
+}

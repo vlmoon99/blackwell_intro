@@ -1,0 +1,48 @@
+{
+ "label": "sglang-fp8",
+ "model": "Qwen/Qwen3-8B-FP8",
+ "engine": "sglang",
+ "format": "fp8",
+ "startup s": 218,
+ "rounds": [
+  {
+   "users": 1,
+   "ok": 1,
+   "errors": [],
+   "tokens per request": 256,
+   "chunks per request": 256,
+   "TTFT ms (median)": 49.99955300081638,
+   "ITL ms (median)": 39.92771599951084,
+   "ITL ms (p99)": 42.012879999674624,
+   "per-user tok/s": 25.067363651685632,
+   "total tok/s": 25.04213000647022,
+   "wall s": 10.222772581000754
+  },
+  {
+   "users": 8,
+   "ok": 8,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 124.17602949790307,
+   "ITL ms (median)": 39.32693549904798,
+   "ITL ms (p99)": 41.967138000472914,
+   "per-user tok/s": 25.406538096370063,
+   "total tok/s": 201.52306365014428,
+   "wall s": 10.162608501999784
+  },
+  {
+   "users": 32,
+   "ok": 32,
+   "errors": [],
+   "tokens per request": 256.0,
+   "chunks per request": 256.0,
+   "TTFT ms (median)": 141.03989000068395,
+   "ITL ms (median)": 43.73448449769057,
+   "ITL ms (p99)": 48.749739999038866,
+   "per-user tok/s": 22.70481713867776,
+   "total tok/s": 720.0325330176024,
+   "wall s": 11.37726369899974
+  }
+ ]
+}
